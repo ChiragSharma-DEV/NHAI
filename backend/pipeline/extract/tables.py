@@ -416,6 +416,7 @@ def extract_facts_from_table(
                         unit=dim_parsed.get("unit"),
                         attrs={
                         **dim_parsed,
+                        "dimension_name": "dimension",
                         "table_id": table_id,
                         "row": r_rec.row_idx,
                         "doc_kind": kind.value,

@@ -11,6 +11,13 @@ Local-first technical appraisal assistant for Detailed Project Reports (DPRs). I
 Prerequisites: **Python 3.11+**, **Node.js 20+**, and optionally **Tesseract OCR** (on `PATH`) for scanned PDFs and **ODAFileConverter** (on `PATH`) for `.dwg` conversion.
 
 ```powershell
+# Quickest unified launch (Git Bash / WSL): starts backend on 8000 and frontend on 5173
+bash scripts/dev.sh
+```
+
+Or run manually in PowerShell:
+
+```powershell
 # 1. Create and activate Python virtual environment
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -104,6 +111,6 @@ Defined in [CONTRACT.md](CONTRACT.md):
 
 ## Licence
 
-**Project code**: Proposed **MIT License** for original source code developed for NHAI Hackathon 8.0 (no `LICENSE` file has been added yet pending team/organiser confirmation; see [submission/OPEN_ITEMS.md](submission/OPEN_ITEMS.md)).
+**Project licence**: **GNU Affero General Public License v3.0 (AGPL-3.0)** — see [LICENSE](LICENSE).
 
-**Third-party procurement notice (PyMuPDF)**: The backend PDF text and page-rendering layer uses **PyMuPDF (`pymupdf`)**, which is distributed under **AGPL-3.0** (unless a commercial licence is obtained from Artifex). Before deploying or distributing this software as a networked service outside hackathon evaluation, procurement must either acquire a commercial PyMuPDF licence or swap PDF rendering/text extraction to permissive alternatives such as `pdfium` / `pypdf` + `pdfplumber`.
+**Rationale and procurement option**: The backend PDF pipeline (`pipeline/ingest`, `pipeline/render`, `pipeline/extract`) depends on **PyMuPDF (`pymupdf`)**, which is distributed under **GNU AGPL-3.0**. Aligning the combined repository under AGPL-3.0 satisfies copyleft obligations for distribution and networked deployment. If NHAI procurement requires a permissive **MIT** codebase instead, either replace `pymupdf` with permissive PDF libraries (`pypdfium2` + `pdfplumber` + `pypdf`) or purchase a commercial Artifex PyMuPDF licence before deployment (documented in [submission/04_technical_documentation.md](submission/04_technical_documentation.md#6-licensing-options-and-decision)).

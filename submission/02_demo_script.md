@@ -1,13 +1,22 @@
 # 3-Minute Demo Script — DPR Review Assistant (NHAI Hackathon 8.0)
 
 **Total duration**: 3 minutes (180 seconds)  
-**Opening rule**: Start directly on the **Workbench** view with an already-processed run open on an observation that renders a highlighted bounding box on the DPR/Schedule page.
+**Opening rule**: Open directly on a **cross-document finding** reconciling **Schedule against Drawing or BOQ** (`P1-*` rule) in the **Workbench** view so the rendered page highlight appears immediately. **Audit** and **Export** steps follow after the evidence inspection and officer decision gate.
+
+> **Sample restriction**: Demo runs use local `data/sample/` files strictly for NHAI Hackathon 8.0 evaluation; per the Hackathon Notice, sample DPR material is not shared or published outside the hackathon.
 
 ---
 
 ## Pre-Demo Startup Commands
 
-Run these commands from the repository root (`NHAI/`) before presenting:
+From the repository root (`NHAI/`):
+
+```bash
+# Unified launch (Git Bash / WSL): starts backend on 8000 and frontend on 5173
+bash scripts/dev.sh
+```
+
+Or in two PowerShell terminals:
 
 ```powershell
 # Terminal 1: Start FastAPI backend on port 8000
@@ -20,82 +29,77 @@ $env:VITE_USE_MOCKS="false"
 npm run dev
 ```
 
-*(When `scripts/dev.sh` is added by QA, `./scripts/dev.sh` will launch both servers together.)*
-
-Open `http://localhost:5173/runs/<RUN_ID>/workbench` (or `http://localhost:5173` with `VITE_USE_MOCKS=true` if demonstrating offline UI mocks).
+Open `http://localhost:5173/runs/<RUN_ID>/workbench` (or `http://localhost:5173` with `VITE_USE_MOCKS=true` for mock demo mode).
 
 ---
 
 ## 3-Minute Click Path
 
-### 0:00 – 0:35 | Opening: Observation with Live Page Highlight
+### 0:00 – 0:45 | Opening: Cross-Document Finding with Live Page Highlight (Schedule vs Drawing / BOQ)
 - **Screen**: Workbench 3-pane layout (`Observations` queue on left, `ObservationDetail` in centre, `PageViewer` on right).
-- **Click**: Select the first **Critical** observation that links to a PDF/schedule bounding box (for example, a missing structure or design-parameter finding).
+- **Click**: Select a **Cross-Document** (`Cross-Doc`) observation reconciling the **Technical Schedule against Drawing or BOQ** (e.g., `P1-STRUCT-MISSING-IN-DRAWING`, `P1-COUNT-MISMATCH`, or `P1-SPAN-DIM-MISMATCH`).
 - **Show**:
-  - `PageViewer` jumps automatically to the exact document and 1-based page number.
-  - The cited `Evidence` bounding box (`[x0, y0, x1, y1]`) is highlighted, while non-selected boxes on the same page are dimmed.
-  - Point out `AI Generated` (`ai_generated: true`), structured **Expected vs Found** values, and the cited `ClauseRef` badge (`verified` vs unverified warning).
-- **Talk track**: *"Every observation is grounded in exact page coordinates or spreadsheet rows. Nothing is unattributed."*
+  - `PageViewer` opens directly to the cited Schedule page (1-based) and highlights the exact extracted row bounding box (`[x0, y0, x1, y1]`) while dimming non-selected boxes on the page.
+  - Click the second `EV-...` pill on the finding to jump `PageViewer` to the corresponding Drawing/BOQ or DPR evidence reference (`Expected vs Found`).
+  - Point out `AI-generated, pending officer review` (`ai_generated = true`), rule ID, and clause reference status (`verified` or `clause to be verified`).
+- **Talk track**: *"We open on a cross-document discrepancy between the technical schedule and the drawing or BOQ. Every finding is anchored to exact page coordinates or spreadsheet rows."*
 
-### 0:35 – 1:10 | Cross-Document Evidence Jump & Reconciliation Matrix
-- **Click**: Click the second `EV-...` pill on a cross-document observation (`P1-*`) to jump `PageViewer` between the Schedule page and the DPR Main Report page.
-- **Click**: Open **Reconciliation** in the top navigation bar (`/runs/<RUN_ID>/reconciliation`).
-- **Show**: Structure and BOQ reconciliation table showing `Match`, `Mismatch`, and `Missing in Source` statuses across uploaded documents.
+### 0:45 – 1:15 | Cross-Document Reconciliation Matrix
+- **Click**: Select **Reconciliation** in the top navigation bar (`/runs/<RUN_ID>/reconciliation`).
+- **Show**: Structure and BOQ reconciliation table displaying `Match`, `Mismatch`, and `Missing in Source` statuses across Schedule, Drawing, DPR Text, and BOQ documents.
 - **Click**: Return to **Workbench** via the top navigation bar.
 
-### 1:10 – 1:55 | Human-in-the-Loop Decision Gate & Precedents
-- **Click**: In the header role selector, confirm role is set to **Analyst**.
-- **Action**: Select an open **Critical** observation and attempt to click **Reject** or **Override** (or test via API).
+### 1:15 – 1:55 | Human-in-the-Loop Decision Gate & Precedents
+- **Click**: Confirm header role selector (`Acting as`) is set to **Analyst**.
+- **Action**: Select an open **Critical** cross-document observation (e.g., `P1-STRUCT-MISSING-IN-DRAWING`).
 - **Show**:
-  - The UI locks decision controls on `critical` items for non-approvers and explains why (`Approver` role required; API enforces `403 FORBIDDEN`).
-- **Click**: Switch the header role selector to **Approver**.
-- **Action**: Select **Override** (`O`), choose new severity `Major`, enter a justification of at least 10 characters (e.g., `"Verified site constraint memo; downgrade pending revision."`), and submit.
-- **Show**: Status updates to `Overridden`, and the **Precedents** panel displays matched prior decisions (`rule_id + structure_type` or `rule_id`).
-- **Action**: Select a **Major** or **Minor** item and click **Accept** (`A`).
+  - Decision controls (`Accept`, `Reject`, `Override`) are locked for non-approvers on `critical` items with an inline notice (`Approver` role required; API enforces `403 FORBIDDEN`).
+- **Click**: Switch `Acting as` to **Approver**.
+- **Action**: Click **Override** (`O`), choose new severity `Major`, enter a reason of at least 10 characters (e.g., `"Verified site alignment note; downgrade pending revised GAD."`), and submit.
+- **Show**: Status transitions to `Overridden`, and the **Precedents** card lists matched historical decisions (`rule_id + structure_type` or `rule_id`).
+- **Action**: Select a `Major` BOQ/Schedule item and click **Accept** (`A`).
 
-### 1:55 – 2:30 | Tamper-Evident Audit Ledger & Verify Action
+### 1:55 – 2:25 | Tamper-Evident Audit Ledger & Verify Action
 - **Click**: Open **Audit** in the top navigation bar (`/audit`).
 - **Click**: Click **Verify Chain** (`POST /api/audit/verify`).
-- **Show**: Green status banner confirming `chain_valid: true` across sequential `AUD-<seq>` entries (`prev_hash` → SHA-256 `hash`).
-- **Optional live tamper check (CLI)**: Show how modifying one row in `backend/storage/app.db` breaks the chain on the next **Verify Chain** click (`chain_valid: false`, reporting `first_broken_seq`).
+- **Show**: Green chain-status banner confirming `chain_valid: true` across sequential `AUD-<seq>` entries (`prev_hash` -> SHA-256 `hash`), including the decisions just recorded.
+- **Optional tamper check (CLI)**: Show that modifying one row in `backend/storage/app.db` causes **Verify Chain** to return `chain_valid: false` with the exact `first_broken_seq`.
 
-### 2:30 – 3:00 | Coverage Certificate & Annexure Export
+### 2:25 – 3:00 | Coverage Certificate & PDF / XLSX Annexure Export
 - **Click**: Open **Coverage** in the top navigation bar (`/runs/<RUN_ID>/coverage`).
-- **Show**: Overall coverage percentage, per-document breakdown (`checked / total`), rule-by-unit-kind matrix, and explicit **Unchecked** list grouped by reason (`unreadable_scan`, `parse_failed`, `no_applicable_rule`, `out_of_scope`).
-- **Click**: Open **Export** (`/runs/<RUN_ID>/export`), then click **Export PDF** and **Export XLSX** (`GET /api/runs/{run_id}/export?format=pdf|xlsx`).
+- **Show**: Overall coverage percentage, per-document breakdown (`checked / total`), rule-by-unit-kind heatmap, and the **Unchecked** list grouped by `unchecked_reason` (`unreadable_scan`, `parse_failed`, `no_applicable_rule`, `out_of_scope`).
+- **Click**: Open **Export** in the top navigation bar (`/runs/<RUN_ID>/export`), then click **Export PDF** and **Export XLSX** (`GET /api/runs/{run_id}/export?format=pdf|xlsx`).
 - **Show**: Downloaded `DPR_review_<run_short_id>.pdf` and `DPR_review_<run_short_id>.xlsx` containing observations, evidence citations, officer decisions, and the coverage certificate.
 
 ---
 
 ## Fallback Plan (Pre-Recorded Clip + Exact CLI Commands)
 
-If a live server or screen share fails during judging:
+If a live UI server cannot be used during judging:
 
-1. **Play pre-recorded fallback video**:
-   - Location: `submission/demo/demo_fallback.mp4` (see [submission/demo/README.md](demo/README.md) and [submission/OPEN_ITEMS.md](OPEN_ITEMS.md) for recording status).
-2. **UI Mock Fallback (zero backend required)**:
+1. **Pre-recorded fallback clip**:
+   - Play `submission/demo/demo_fallback.mp4` (see [submission/demo/README.md](demo/README.md) and [submission/OPEN_ITEMS.md](OPEN_ITEMS.md)).
+2. **Offline UI Mock Mode (no backend required)**:
    ```powershell
    cd frontend
    $env:VITE_USE_MOCKS="true"
    npm run dev
    ```
-   Open `http://localhost:5173` to run the full click path against the built-in MSW mock handlers (`frontend/src/mocks/`).
+   Open `http://localhost:5173` and follow the same click path starting on the cross-document observation in `Workbench` (`MSW` handlers in `frontend/src/mocks/`).
 3. **API CLI Fallback (verify backend directly on port 8000)**:
    ```powershell
-   # Health check
+   # Health check & E2E smoke test
    Invoke-RestMethod http://localhost:8000/api/health
 
-   # Create run, upload sample pack, trigger processing
+   # Create run, upload pack, trigger processing
    $run = Invoke-RestMethod -Method Post http://localhost:8000/api/runs -ContentType "application/json" -Body '{"name":"Demo Run"}'
-   curl.exe -X POST "http://localhost:8000/api/runs/$($run.id)/documents" -F "files=@data/sample/technical_schedule.pdf"
+   curl.exe -X POST "http://localhost:8000/api/runs/$($run.id)/documents" -F "files=@data/sample/<schedule_or_dpr_file>"
    Invoke-RestMethod -Method Post "http://localhost:8000/api/runs/$($run.id)/process"
 
-   # Inspect observations, coverage, and verify audit ledger
-   Invoke-RestMethod "http://localhost:8000/api/runs/$($run.id)/observations"
+   # Inspect cross-document observations, coverage, verify audit chain, and export annexures
+   Invoke-RestMethod "http://localhost:8000/api/runs/$($run.id)/observations?category=cross_document"
    Invoke-RestMethod "http://localhost:8000/api/runs/$($run.id)/coverage"
    Invoke-RestMethod -Method Post http://localhost:8000/api/audit/verify
-
-   # Download PDF & XLSX annexures
    curl.exe -o "DPR_review.pdf"  "http://localhost:8000/api/runs/$($run.id)/export?format=pdf"
    curl.exe -o "DPR_review.xlsx" "http://localhost:8000/api/runs/$($run.id)/export?format=xlsx"
    ```

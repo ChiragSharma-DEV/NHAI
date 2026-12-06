@@ -153,6 +153,7 @@ def extract_dxf(
                             unit=dim_parsed.get("unit"),
                             attrs={
                                 **dim_parsed,
+                                "dimension_name": "dimension",
                                 "source": "dxf",
                                 "layer": layer,
                                 "structure_id": sid,

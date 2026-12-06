@@ -29,7 +29,7 @@ Every `Observation` returned by `GET /api/runs/{run_id}/observations` and export
 
 ## Seeded Run Findings & Page Reference Table
 
-To be populated directly from the seeded run export once `DPR_review_<run_short_id>.pdf` and `DPR_review_<run_short_id>.xlsx` are generated (zero synthetic or mock findings are substituted here; sample DPR content is restricted to permitted evidence excerpts under the hackathon terms).
+To be populated directly from the seeded run export once `DPR_review_<run_short_id>.pdf` and `DPR_review_<run_short_id>.xlsx` are generated (zero synthetic or mock findings are substituted here). Per `docs/source/Hackathon Notice.pdf`: *"The sample DPR material is provided solely for the purpose of this Hackathon. It shall not be shared, published or used for any other purpose."* Only minimal evidence snippets needed to explain each finding's page reference may appear here.
 
 | Observation ID | Rule ID | Severity | Source Document(s) | Page / Sheet / Row Reference | Evidence ID(s) |
 | --- | --- | --- | --- | --- | --- |

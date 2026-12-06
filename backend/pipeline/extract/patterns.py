@@ -228,17 +228,22 @@ def format_chainage(metres: int) -> str:
     return f"KM {metres // 1000}+{metres % 1000:03d}"
 
 
-def extract_chainages_from_text(text: str) -> list[tuple[int, str]]:
-    """Find all chainages in free text and return (metres, raw_substring)."""
+def extract_chainages_with_offsets(text: str) -> list[tuple[int, str, int, int]]:
+    """Find all chainages in free text and return (metres, raw_substring, start, end)."""
     if not text:
         return []
-    results: list[tuple[int, str]] = []
+    results: list[tuple[int, str, int, int]] = []
     for match in _CHAINAGE_SPAN_RE.finditer(text):
         raw = match.group(0).strip()
         val = parse_chainage(raw)
         if val is not None and 0 <= val <= 5_000_000:
-            results.append((val, raw))
+            results.append((val, raw, match.start(), match.end()))
     return results
+
+
+def extract_chainages_from_text(text: str) -> list[tuple[int, str]]:
+    """Find all chainages in free text and return (metres, raw_substring)."""
+    return [(val, raw) for val, raw, _, _ in extract_chainages_with_offsets(text)]
 
 
 def extract_structure_ids_with_offsets(text: str) -> list[tuple[str, int, int]]:

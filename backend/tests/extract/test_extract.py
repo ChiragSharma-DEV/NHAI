@@ -227,3 +227,132 @@ def test_cli_output(fx: dict[str, Path], capsys: pytest.CaptureFixture[str], mon
     assert rc2 == 0
     out2 = capsys.readouterr().out
     assert "Pages Without Text Layer: 1" in out2
+
+
+def test_doc_kind_and_boq_total_type_attrs(fx: dict[str, Path], monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("pipeline.extract.pdf_extract._try_ocr_page", lambda page, dpi=200: None)
+    cases = [
+        (fx["dpr"], DocKind.dpr_report),
+        (fx["schedule_merged"], DocKind.schedule),
+        (fx["boq_pdf"], DocKind.boq),
+        (fx["boq_xlsx"], DocKind.boq),
+        (fx["reference"], DocKind.reference),
+        (fx["scanned"], DocKind.other),
+        (fx["dxf"], DocKind.drawing),
+    ]
+    for path, dk in cases:
+        facts, evs = extract_document(path, "DOC-aaaa0011", dk)
+        assert evs
+        assert all(e.attrs.get("doc_kind") == dk.value for e in evs)
+        assert all(f.attrs.get("doc_kind") == dk.value for f in facts)
+        if dk == DocKind.boq:
+            totals = [f for f in facts if f.kind == "total"]
+            assert totals
+            assert all(t.attrs.get("total_type") == "boq" for t in totals)
+
+
+def test_borderless_pipe_schedule_and_title_only_reference_pdf(tmp_path: Path) -> None:
+    from reportlab.pdfgen import canvas
+    from pipeline.graph.builder import infer_doc_role_for_fact
+
+    sched_pdf = tmp_path / "pipe_schedule.pdf"
+    cs = canvas.Canvas(str(sched_pdf))
+    cs.setPageSize((595, 842))
+    cs.drawString(50, 760, "SCHEDULE OF STRUCTURES")
+    cs.drawString(50, 740, "Structure ID | Chainage | Type | Span")
+    cs.drawString(50, 720, "MJB-01 | KM 12+450 | Major Bridge | 3 x 25 m")
+    cs.drawString(50, 700, "BC-02 | KM 15+300 | Box Culvert | 2 x 4.0 x 3.0 m")
+    cs.showPage()
+    cs.save()
+
+    s_facts, s_evs = extract_document(sched_pdf, "DOC-aaaa0012", DocKind.schedule)
+    _assert_valid_contract(s_facts, s_evs, "DOC-aaaa0012", expect_bbox=True)
+    ev_map = {e.id: e for e in s_evs}
+    assert all(infer_doc_role_for_fact(f, ev_map) == "schedule" for f in s_facts)
+    assert {f.key for f in s_facts if f.kind == "structure"} == {"MJB-01", "BC-02"}
+    assert any(f.kind == "span" and f.attrs.get("structure_id") == "MJB-01" and f.value == 75.0 for f in s_facts)
+    assert any(f.kind == "dimension" and f.attrs.get("structure_id") == "BC-02" for f in s_facts)
+
+    ref_pdf = tmp_path / "IRC_SP_84_2019.pdf"
+    cr = canvas.Canvas(str(ref_pdf))
+    cr.setPageSize((595, 842))
+    cr.drawString(50, 760, "IRC:SP:84-2019 Manual of Specifications and Standards")
+    cr.showPage()
+    cr.save()
+
+    r_facts, r_evs = extract_document(ref_pdf, "DOC-aaaa0013", DocKind.reference)
+    _assert_valid_contract(r_facts, r_evs, "DOC-aaaa0013", expect_bbox=True)
+    r_ev_map = {e.id: e for e in r_evs}
+    assert len(r_facts) == 1
+    assert r_facts[0].kind == "clause_ref"
+    assert r_facts[0].attrs["code"] == "IRC:SP:84"
+    assert r_facts[0].attrs["edition"] == "2019"
+    assert r_facts[0].attrs["doc_kind"] == "reference"
+    assert infer_doc_role_for_fact(r_facts[0], r_ev_map) == "reference"
+
+
+def test_dpr_prose_clause_span_dimension_quantity_and_linked_structures(tmp_path: Path) -> None:
+    from reportlab.pdfgen import canvas
+
+    dpr_pdf = tmp_path / "dpr_prose.pdf"
+    c = canvas.Canvas(str(dpr_pdf))
+    c.setPageSize((595, 842))
+    c.drawString(50, 760, "1. Salient Features")
+    c.drawString(50, 740, "Design speed is 100 kmph as per Clause 4.2 of IRC:SP:84-2014 and MoRTH 5th Revision (2013).")
+    c.drawString(50, 720, "Corridor includes 12 Hume Pipe Culverts and 4 Minor Bridges along the stretch.")
+    c.drawString(50, 700, "Major Bridge MJB-01 at KM 12+450 has span arrangement 3 x 25 m.")
+    c.drawString(50, 680, "Box Culvert BC-02 is proposed at KM 15+300 with 2 x 4.0 x 3.0 m vent.")
+    c.drawString(50, 660, "Minor Bridge MNB-03 is proposed")
+    c.drawString(50, 645, "at KM 18+200 with 2 spans of 15 m.")
+    c.showPage()
+    c.save()
+
+    facts, evs = extract_document(dpr_pdf, "DOC-aaaa0014", DocKind.dpr_report)
+    _assert_valid_contract(facts, evs, "DOC-aaaa0014", expect_bbox=True)
+
+    clauses = [f for f in facts if f.kind == "clause_ref"]
+    assert any(cl.attrs.get("code") == "IRC:SP:84" and cl.attrs.get("edition") == "2014" and cl.attrs.get("clause") == "4.2" for cl in clauses)
+    assert any(cl.attrs.get("code") == "MoRTH" and "2013" in str(cl.attrs.get("edition")) for cl in clauses)
+    assert not any(str(cl.attrs.get("code", "")).startswith("IS:100") for cl in clauses)
+
+    qtys = {f.key: f for f in facts if f.kind == "quantity"}
+    assert set(qtys.keys()) == {"Hume Pipe Culvert", "Minor Bridge"}
+    assert qtys["Hume Pipe Culvert"].value == 12.0
+    assert qtys["Minor Bridge"].value == 4.0
+
+    spans = {f.attrs.get("structure_id"): f for f in facts if f.kind == "span"}
+    assert spans["MJB-01"].value == 75.0
+    assert spans["MNB-03"].value == 30.0
+
+    dims = {f.attrs.get("structure_id"): f for f in facts if f.kind == "dimension"}
+    assert "BC-02" in dims
+    assert dims["BC-02"].attrs.get("cells") == 2
+
+    chainages = {f.key: f for f in facts if f.kind == "chainage"}
+    assert chainages["KM 12+450"].attrs.get("structure_id") == "MJB-01"
+    assert chainages["KM 15+300"].attrs.get("structure_id") == "BC-02"
+    assert chainages["KM 18+200"].attrs.get("structure_id") == "MNB-03"
+
+
+def test_mixed_text_and_scanned_page_emits_ocr_unavailable(
+    fx: dict[str, Path], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import pymupdf
+
+    monkeypatch.setattr("pipeline.extract.pdf_extract._try_ocr_page", lambda page, dpi=200: None)
+    mixed_pdf = tmp_path / "mixed.pdf"
+    doc = pymupdf.open(str(fx["dpr"]))
+    scan_doc = pymupdf.open(str(fx["scanned"]))
+    doc.insert_pdf(scan_doc)
+    doc.save(str(mixed_pdf))
+    doc.close()
+    scan_doc.close()
+
+    facts, evs = extract_document(mixed_pdf, "DOC-aaaa0015", DocKind.dpr_report)
+    _assert_valid_contract(facts, evs, "DOC-aaaa0015", expect_bbox=True)
+    scan_evs = [e for e in evs if e.raw_text == "OCR_UNAVAILABLE"]
+    assert len(scan_evs) == 1
+    assert scan_evs[0].page == 2
+    assert scan_evs[0].source == "ocr"
+    assert scan_evs[0].attrs["unreadable_scan"] is True
+    assert scan_evs[0].attrs["doc_kind"] == "dpr_report"

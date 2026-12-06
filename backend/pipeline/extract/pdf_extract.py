@@ -12,6 +12,7 @@ from pipeline.extract.ids import IdGenerator
 from pipeline.extract.patterns import (
     extract_chainage_ranges_from_text,
     extract_chainages_from_text,
+    extract_chainages_with_offsets,
     extract_clause_citations_from_text,
     extract_clause_or_table_heading,
     extract_design_params,
@@ -155,6 +156,23 @@ def _try_ocr_page(fitz_page: Any, dpi: int = 200) -> tuple[str, list[dict[str, A
         return None
 
 
+def _resolve_sid_for_offset(
+    start: int,
+    end: int,
+    sid_hits: list[tuple[str, int, int]],
+    fallback_sid: str | None = None,
+) -> str | None:
+    """Choose the best matching structure_id for a span/chainage/dimension at [start, end]."""
+    if not sid_hits:
+        return fallback_sid
+    if len(sid_hits) == 1:
+        return sid_hits[0][0]
+    preceding = [hit for hit in sid_hits if hit[2] <= start]
+    if preceding:
+        return max(preceding, key=lambda h: h[2])[0]
+    return min(sid_hits, key=lambda h: abs(h[1] - end))[0]
+
+
 def _emit_text_line_facts(
     text: str,
     ev: Evidence,
@@ -165,6 +183,7 @@ def _emit_text_line_facts(
     seen_clause_keys: set[str],
     seen_section_keys: set[str],
     corridor_end_m: int = 200_000,
+    fallback_sid: str | None = None,
 ) -> list[Fact]:
     facts: list[Fact] = []
     sid_hits = extract_structure_ids_with_offsets(text) if kind in (DocKind.dpr_report, DocKind.drawing, DocKind.schedule) else []
@@ -173,8 +192,19 @@ def _emit_text_line_facts(
         if sid_val not in sids:
             sids.append(sid_val)
 
-    # 1. Chainages
-    for ch_m, ch_raw in extract_chainages_from_text(text):
+    range_spans = [(m_lo, m_hi) for m_lo, m_hi, _ in extract_chainage_ranges_from_text(text)]
+    ch_hits = extract_chainages_with_offsets(text)
+    ch_by_sid: dict[str, int] = {}
+
+    # 1. Chainages (linked to structure_id when a structure ID appears on the line or wrapping sentence)
+    for ch_m, ch_raw, ch_start, ch_end in ch_hits:
+        is_range_endpoint = any(ch_m in (r_lo, r_hi) for r_lo, r_hi in range_spans)
+        linked_sid = None if is_range_endpoint else _resolve_sid_for_offset(ch_start, ch_end, sid_hits, fallback_sid)
+        if linked_sid and linked_sid not in ch_by_sid:
+            ch_by_sid[linked_sid] = ch_m
+        ch_attrs: dict[str, Any] = {"raw": ch_raw, "source": ev.source, "doc_kind": kind.value}
+        if linked_sid:
+            ch_attrs["structure_id"] = linked_sid
         facts.append(
             Fact(
                 id=id_gen.next_ft(),
@@ -183,7 +213,7 @@ def _emit_text_line_facts(
                 key=format_chainage(ch_m),
                 value=ch_m,
                 unit="m",
-                attrs={"raw": ch_raw, "source": ev.source, "doc_kind": kind.value},
+                attrs=ch_attrs,
                 evidence_ids=[ev.id],
             )
         )
@@ -275,42 +305,49 @@ def _emit_text_line_facts(
     # 5. Spans, dimensions, and structure mentions in DPR text, schedules without tables, or drawings
     if kind in (DocKind.dpr_report, DocKind.drawing, DocKind.schedule):
         spans_found, dims_found = extract_spans_and_dimensions_from_text(text)
-        chs = extract_chainages_from_text(text)
-        ch_m = chs[0][0] if chs else None
+        span_by_sid: dict[str, dict[str, Any]] = {}
+        dim_by_sid: dict[str, dict[str, Any]] = {}
 
-        for span_parsed, _, _ in spans_found:
+        for span_parsed, sp_start, sp_end in spans_found:
+            linked_sid = _resolve_sid_for_offset(sp_start, sp_end, sid_hits, fallback_sid)
+            if linked_sid and linked_sid not in span_by_sid:
+                span_by_sid[linked_sid] = span_parsed
             facts.append(
                 Fact(
                     id=id_gen.next_ft(),
                     document_id=document_id,
                     kind="span",
-                    key=sids[0] if sids else "span",
+                    key=linked_sid or "span",
                     value=span_parsed["total_span_m"],
                     unit="m",
                     attrs={
                         **span_parsed,
                         "source": ev.source,
                         "doc_kind": kind.value,
-                        **({"structure_id": sids[0]} if sids else {}),
+                        **({"structure_id": linked_sid} if linked_sid else {}),
                     },
                     evidence_ids=[ev.id],
                 )
             )
 
-        for dim_parsed, _, _ in dims_found:
+        for dim_parsed, dm_start, dm_end in dims_found:
+            linked_sid = _resolve_sid_for_offset(dm_start, dm_end, sid_hits, fallback_sid)
+            if linked_sid and linked_sid not in dim_by_sid:
+                dim_by_sid[linked_sid] = dim_parsed
             facts.append(
                 Fact(
                     id=id_gen.next_ft(),
                     document_id=document_id,
                     kind="dimension",
-                    key=sids[0] if sids else "dimension",
+                    key=linked_sid or "dimension",
                     value=dim_parsed.get("raw"),
                     unit=dim_parsed.get("unit"),
                     attrs={
                         **dim_parsed,
+                        "dimension_name": "dimension",
                         "source": ev.source,
                         "doc_kind": kind.value,
-                        **({"structure_id": sids[0]} if sids else {}),
+                        **({"structure_id": linked_sid} if linked_sid else {}),
                     },
                     evidence_ids=[ev.id],
                 )
@@ -330,9 +367,9 @@ def _emit_text_line_facts(
                         "type": stype,
                         "structure_type": stype,
                         "structure_id": sid,
-                        "span": spans_found[0][0] if spans_found else None,
-                        "dimensions": dims_found[0][0] if dims_found else None,
-                        "chainage_m": ch_m,
+                        "span": span_by_sid.get(sid),
+                        "dimensions": dim_by_sid.get(sid),
+                        "chainage_m": ch_by_sid.get(sid),
                         "source": ev.source,
                         "context": text,
                         "doc_kind": kind.value,
@@ -732,21 +769,34 @@ def extract_pdf(
                         idx_cursor += 1
 
                 pipe_ev_ids = {flat_text_lines[i][1].id for i in pipe_table_indices}
-                for line_text, ev in flat_text_lines:
-                    if ev.id in pipe_ev_ids:
-                        continue
-                    facts.extend(
-                        _emit_text_line_facts(
-                            line_text,
-                            ev,
-                            document_id,
-                            kind,
-                            id_gen,
-                            ref_meta,
-                            seen_clause_keys,
-                            seen_section_keys,
+                for block_line_evs in page_text_blocks:
+                    prev_block_sid: str | None = None
+                    for line_text, ev in block_line_evs:
+                        if ev.id in pipe_ev_ids:
+                            prev_block_sid = None
+                            continue
+                        line_sids = extract_structure_ids(line_text) if kind in (DocKind.dpr_report, DocKind.drawing, DocKind.schedule) else []
+                        is_sec = bool(extract_dpr_section_heading(line_text)) if kind in (DocKind.dpr_report, DocKind.schedule) else False
+                        fallback_sid = None if (line_sids or is_sec) else prev_block_sid
+                        facts.extend(
+                            _emit_text_line_facts(
+                                line_text,
+                                ev,
+                                document_id,
+                                kind,
+                                id_gen,
+                                ref_meta,
+                                seen_clause_keys,
+                                seen_section_keys,
+                                fallback_sid=fallback_sid,
+                            )
                         )
-                    )
+                        if line_text.rstrip().endswith((".", ";", "!", "?")):
+                            prev_block_sid = None
+                        elif line_sids:
+                            prev_block_sid = line_sids[-1]
+                        elif is_sec:
+                            prev_block_sid = None
 
                 for block_line_evs in page_text_blocks:
                     # Handle wrapped chainage or design_param split across consecutive lines in a block
@@ -764,7 +814,16 @@ def extract_pdf(
                             head_m = re.match(r"^(\d{1,4}(?:\s*\+\s*\d{1,3}|\.\d+)?(?:\s*(?:m|km))?)\b", next_txt, re.I)
                             if head_m:
                                 seam = f"{tail_m.group(1)} {head_m.group(1)}"
+                                prev_sids = extract_structure_ids(prev_txt) if kind in (DocKind.dpr_report, DocKind.drawing, DocKind.schedule) else []
                                 for ch_m, ch_raw in extract_chainages_from_text(seam):
+                                    w_attrs: dict[str, Any] = {
+                                        "raw": ch_raw,
+                                        "source": "text",
+                                        "wrapped": True,
+                                        "doc_kind": kind.value,
+                                    }
+                                    if prev_sids:
+                                        w_attrs["structure_id"] = prev_sids[-1]
                                     facts.append(
                                         Fact(
                                             id=id_gen.next_ft(),
@@ -773,7 +832,7 @@ def extract_pdf(
                                             key=format_chainage(ch_m),
                                             value=ch_m,
                                             unit="m",
-                                            attrs={"raw": ch_raw, "source": "text", "wrapped": True, "doc_kind": kind.value},
+                                            attrs=w_attrs,
                                             evidence_ids=[prev_ev.id, next_ev.id],
                                         )
                                     )
