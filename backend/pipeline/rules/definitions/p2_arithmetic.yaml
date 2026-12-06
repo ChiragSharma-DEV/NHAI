@@ -1,0 +1,63 @@
+rules:
+  - id: P2-BOQ-LINE-ARITHMETIC
+    category: arithmetic
+    severity: major
+    description: BOQ line amount must equal quantity times rate within 0.5 percent or Rs 1, whichever is larger.
+    clause_ref:
+      code: DPR-ARITH
+      clause: BOQ Line Arithmetic
+      edition: Project
+      verified: true
+    inputs:
+      - boq_line
+    evaluator: check_boq_line_arithmetic
+    params:
+      rel_tolerance: 0.005
+      abs_tolerance_rs: 1.0
+
+  - id: P2-BOQ-TOTAL-MISMATCH
+    category: arithmetic
+    severity: major
+    description: Sum of BOQ line amounts must equal the stated BOQ total.
+    clause_ref:
+      code: DPR-ARITH
+      clause: BOQ Total Reconciliation
+      edition: Project
+      verified: true
+    inputs:
+      - boq_line
+      - total
+    evaluator: check_boq_total
+    params:
+      abs_tolerance_rs: 1.0
+
+  - id: P2-BOQ-DUPLICATE-CODE
+    category: arithmetic
+    severity: major
+    description: Duplicate BOQ item codes must not appear with different quantities.
+    clause_ref:
+      code: DPR-ARITH
+      clause: BOQ Duplicate Item Code Check
+      edition: Project
+      verified: true
+    inputs:
+      - boq_line
+    evaluator: check_boq_duplicate_codes
+    params: {}
+
+  - id: P2-SCHEDULE-TOTAL-MISMATCH
+    category: arithmetic
+    severity: major
+    description: Schedule row quantities must sum to the stated schedule total where one exists.
+    clause_ref:
+      code: DPR-ARITH
+      clause: Schedule Total Reconciliation
+      edition: Project
+      verified: true
+    inputs:
+      - quantity
+      - structure
+      - total
+    evaluator: check_schedule_total
+    params:
+      abs_tolerance: 0.01

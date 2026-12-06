@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nhai-dpr-review.local/schemas/ground_truth.schema.json",
+  "title": "DPR Review Seeded Evaluation Ground Truth",
+  "description": "Schema for eval/seeded/ground_truth.json (generated locally from data/sample/; never commit ground_truth.json itself).",
+  "type": "object",
+  "required": ["schema_version", "generated_at", "errors"],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sample_file_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "seeded_file_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "errors": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/SeededError"
+      }
+    },
+    "unapplied_types": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "reason"],
+        "properties": {
+          "type": { "type": "string" },
+          "reason": { "type": "string" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "SeededError": {
+      "type": "object",
+      "required": [
+        "error_id",
+        "type",
+        "document",
+        "page",
+        "expected_rule_id",
+        "expected_severity",
+        "description"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "error_id": {
+          "type": "string",
+          "pattern": "^ERR-[0-9]{3,}$"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "chainage_typo",
+            "structure_count_mismatch",
+            "span_mismatch",
+            "boq_line_arithmetic",
+            "boq_total_mismatch",
+            "boq_duplicate_code",
+            "unit_mismatch",
+            "superseded_code_citation",
+            "struct_missing_in_drawing"
+          ]
+        },
+        "document": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Filename (basename) of the modified document in the seeded pack."
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "1-based page number (or 1 for single-sheet/non-paginated files such as XLSX/DXF)."
+        },
+        "expected_rule_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expected_category": {
+          "type": "string",
+          "enum": [
+            "cross_document",
+            "arithmetic",
+            "technical",
+            "completeness",
+            "code_reference"
+          ]
+        },
+        "expected_severity": {
+          "type": "string",
+          "enum": ["critical", "major", "minor", "advisory"]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target_ref": {
+          "type": ["string", "null"],
+          "description": "Optional structure ID, BOQ item code, or code citation targeted by this edit."
+        },
+        "edit_method": {
+          "type": "string",
+          "enum": ["xlsx_openpyxl", "pdf_reportlab_v2", "dxf_ezdxf"]
+        },
+        "sheet": {
+          "type": ["string", "null"]
+        },
+        "row": {
+          "type": ["integer", "null"],
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

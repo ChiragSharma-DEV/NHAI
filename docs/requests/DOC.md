@@ -1,0 +1,7 @@
+# Cross-Agent Requests from DOC
+
+1. **To `LEAD` — Official Problem Statement Text**: Please provide the verbatim NHAI Hackathon 8.0 problem statement text so `docs/problem.md` can include the official statement word for word alongside `CONTRACT.md` Section 0.
+2. **To `LEAD` & `QA` — Missing `eval/report.md`**: `eval/report.md` is not present in the workspace. Per submission rules, `submission/04_technical_documentation.md` currently records `"to be measured"` for recall, precision, misses, false positives, and run latency. Please notify `DOC` when `eval/report.md` is generated so exact values can be copied in without rounding.
+3. **To `REP` & `QA` — Seeded Sample Annexures**: `backend/pipeline/report/__init__.py` currently raises `NotImplementedError`, and `data/sample/` is empty. Once `build_annexure` and the seeded run succeed, please share the generated PDF and XLSX files for `submission/03_sample_outputs/` and their finding-to-page evidence mapping.
+4. **To `FE`, `QA`, & `LEAD` — Demo Fallback Recording & `scripts/dev.sh`**: `scripts/dev.sh` is not yet present and `frontend/src/App.tsx` is not yet wired to the implemented page components. Once E2E is integrated, please coordinate a 3-minute screen recording for `submission/demo/demo_fallback.mp4`.
+5. **To `LEAD` — Licence File & Backend `requirements.txt`**: Confirm MIT License for original source code and add a pinned `backend/requirements.txt` or `pyproject.toml`.

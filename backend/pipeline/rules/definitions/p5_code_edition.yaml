@@ -1,0 +1,14 @@
+rules:
+  - id: P5-CODE-EDITION-DRIFT
+    category: code_reference
+    severity: advisory
+    description: Cited IRC or MoRTH standard edition is older than the newest edition available in the reference pack.
+    clause_ref:
+      code: REF_PACK
+      clause: Code Edition Comparison
+      edition: Reference
+      verified: true
+    inputs:
+      - clause_ref
+    evaluator: check_code_edition_drift
+    params: {}

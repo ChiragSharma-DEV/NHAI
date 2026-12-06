@@ -1,0 +1,148 @@
+rules:
+  - id: P3-TECH-CARRIAGEWAY-WIDTH
+    category: technical
+    severity: critical
+    description: Proposed carriageway width must meet the minimum requirement specified in the reference standard facts.
+    clause_ref:
+      code: REF_PACK
+      clause: From Reference Fact
+      edition: Unverified
+      verified: false
+    inputs:
+      - design_param
+      - dimension
+      - clause_ref
+    evaluator: check_design_param_bound
+    params:
+      param_keys:
+        - carriageway_width
+        - width_of_carriageway
+      param_label: carriageway width
+      bound_type: min
+      canonical_unit: m
+      match_context:
+        - road_category
+        - terrain
+
+  - id: P3-TECH-DESIGN-SPEED
+    category: technical
+    severity: critical
+    description: Proposed design speed must meet the minimum requirement specified in the reference standard facts.
+    clause_ref:
+      code: REF_PACK
+      clause: From Reference Fact
+      edition: Unverified
+      verified: false
+    inputs:
+      - design_param
+      - clause_ref
+    evaluator: check_design_param_bound
+    params:
+      param_keys:
+        - design_speed
+        - ruling_design_speed
+      param_label: design speed
+      bound_type: min
+      canonical_unit: kmph
+      match_context:
+        - road_category
+        - terrain
+
+  - id: P3-TECH-VERTICAL-CLEARANCE
+    category: technical
+    severity: critical
+    description: Proposed vertical clearance for structures must meet the minimum requirement in the reference standard facts.
+    clause_ref:
+      code: REF_PACK
+      clause: From Reference Fact
+      edition: Unverified
+      verified: false
+    inputs:
+      - design_param
+      - dimension
+      - clause_ref
+    evaluator: check_design_param_bound
+    params:
+      param_keys:
+        - vertical_clearance
+        - min_vertical_clearance
+      param_label: vertical clearance
+      bound_type: min
+      canonical_unit: m
+      match_context:
+        - structure_type
+        - road_category
+
+  - id: P3-TECH-GRADIENT-MAX
+    category: technical
+    severity: major
+    description: Proposed longitudinal gradient must not exceed the maximum limit specified in the reference standard facts.
+    clause_ref:
+      code: REF_PACK
+      clause: From Reference Fact
+      edition: Unverified
+      verified: false
+    inputs:
+      - design_param
+      - clause_ref
+    evaluator: check_design_param_bound
+    params:
+      param_keys:
+        - ruling_gradient
+        - max_gradient
+        - longitudinal_gradient
+      param_label: longitudinal gradient
+      bound_type: max
+      canonical_unit: percent
+      match_context:
+        - road_category
+        - terrain
+
+  - id: P3-TECH-SHOULDER-WIDTH
+    category: technical
+    severity: major
+    description: Proposed paved shoulder width must meet the minimum requirement specified in the reference standard facts.
+    clause_ref:
+      code: REF_PACK
+      clause: From Reference Fact
+      edition: Unverified
+      verified: false
+    inputs:
+      - design_param
+      - dimension
+      - clause_ref
+    evaluator: check_design_param_bound
+    params:
+      param_keys:
+        - paved_shoulder_width
+        - shoulder_width
+      param_label: paved shoulder width
+      bound_type: min
+      canonical_unit: m
+      match_context:
+        - road_category
+        - terrain
+
+  - id: P3-TECH-FREEBOARD-MIN
+    category: technical
+    severity: critical
+    description: Proposed bridge or culvert vertical freeboard above HFL must meet the minimum requirement in the reference standard facts.
+    clause_ref:
+      code: REF_PACK
+      clause: From Reference Fact
+      edition: Unverified
+      verified: false
+    inputs:
+      - design_param
+      - dimension
+      - clause_ref
+    evaluator: check_design_param_bound
+    params:
+      param_keys:
+        - freeboard
+        - min_freeboard
+      param_label: freeboard
+      bound_type: min
+      canonical_unit: m
+      match_context:
+        - structure_type

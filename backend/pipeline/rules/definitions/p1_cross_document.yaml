@@ -1,0 +1,98 @@
+rules:
+  - id: P1-STRUCT-MISSING-IN-DRAWING
+    category: cross_document
+    severity: critical
+    description: Structure ID listed in the technical schedule is missing from engineering drawings.
+    clause_ref:
+      code: DPR-RECON
+      clause: Schedule vs Drawing Reconciliation
+      edition: Project
+      verified: true
+    inputs:
+      - structure
+      - schedule
+      - drawing
+    evaluator: check_structure_missing_in_drawing
+    params: {}
+
+  - id: P1-STRUCT-MISSING-IN-TEXT
+    category: cross_document
+    severity: critical
+    description: Structure ID listed in the technical schedule is missing from the DPR narrative text.
+    clause_ref:
+      code: DPR-RECON
+      clause: Schedule vs Text Reconciliation
+      edition: Project
+      verified: true
+    inputs:
+      - structure
+      - schedule
+      - text
+    evaluator: check_structure_missing_in_text
+    params: {}
+
+  - id: P1-STRUCT-MISSING-IN-SCHEDULE
+    category: cross_document
+    severity: critical
+    description: Structure ID appearing in engineering drawings or DPR text is missing from the technical schedule.
+    clause_ref:
+      code: DPR-RECON
+      clause: Drawing/Text vs Schedule Reconciliation
+      edition: Project
+      verified: true
+    inputs:
+      - structure
+      - schedule
+      - drawing
+      - text
+    evaluator: check_structure_missing_in_schedule
+    params: {}
+
+  - id: P1-COUNT-MISMATCH
+    category: cross_document
+    severity: major
+    description: Structure count per chainage or chainage range disagrees between the schedule and DPR text.
+    clause_ref:
+      code: DPR-RECON
+      clause: Structure Count Reconciliation
+      edition: Project
+      verified: true
+    inputs:
+      - quantity
+      - structure
+      - chainage
+    evaluator: check_count_mismatch
+    params: {}
+
+  - id: P1-SPAN-DIM-MISMATCH
+    category: cross_document
+    severity: major
+    description: Span or dimension for the same structure ID disagrees across schedule, drawings, or DPR text.
+    clause_ref:
+      code: DPR-RECON
+      clause: Span and Dimension Reconciliation
+      edition: Project
+      verified: true
+    inputs:
+      - span
+      - dimension
+      - structure
+    evaluator: check_span_dimension_mismatch
+    params: {}
+
+  - id: P1-CHAINAGE-MISMATCH
+    category: cross_document
+    severity: minor
+    description: Chainage for the same structure ID disagrees across documents beyond the project tolerance parameter.
+    clause_ref:
+      code: DPR-RECON
+      clause: Project Parameter - Chainage Tolerance
+      edition: Project
+      verified: true
+    inputs:
+      - chainage
+      - structure
+    evaluator: check_chainage_mismatch
+    params:
+      tolerance_m: 10
+      parameter_label: Project Parameter (chainage tolerance)

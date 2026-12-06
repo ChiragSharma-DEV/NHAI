@@ -1,0 +1,30 @@
+rules:
+  - id: P4-MISSING-REQUIRED-SECTION
+    category: completeness
+    severity: major
+    description: Required DPR section taken from the reference pack or the DPR table of contents is missing from the DPR body.
+    clause_ref:
+      code: DPR-TOC
+      clause: DPR Completeness Check
+      edition: Project
+      verified: true
+    inputs:
+      - section
+    evaluator: check_required_sections
+    params:
+      include_optional: false
+
+  - id: P4-MISSING-OPTIONAL-SECTION
+    category: completeness
+    severity: advisory
+    description: Optional DPR section listed in the reference pack is absent from the DPR body.
+    clause_ref:
+      code: DPR-TOC
+      clause: Optional DPR Section Check
+      edition: Project
+      verified: true
+    inputs:
+      - section
+    evaluator: check_optional_sections
+    params:
+      include_optional: true

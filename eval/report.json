@@ -1,0 +1,55 @@
+{
+  "generated_at": "2026-12-06T05:47:40.181776+00:00",
+  "status": "skipped_no_sample",
+  "status_reason": "Sample directory E:\\HACKATHON\\NHAI\\data\\sample is absent or empty; cannot generate seeded pack or execute live pipeline evaluation.",
+  "metrics": {
+    "total_seeded": 0,
+    "total_observations": 0,
+    "matched_exact": 0,
+    "matched_fallback": 0,
+    "matched_total": 0,
+    "misses_count": 0,
+    "false_positives_count": 0,
+    "recall_overall": null,
+    "recall_exact_only": null,
+    "precision": null,
+    "precision_exact_only": null,
+    "recall_by_severity": {
+      "critical": {
+        "seeded": 0,
+        "matched_exact": 0,
+        "matched_fallback": 0,
+        "matched_total": 0,
+        "missed": 0,
+        "recall": null
+      },
+      "major": {
+        "seeded": 0,
+        "matched_exact": 0,
+        "matched_fallback": 0,
+        "matched_total": 0,
+        "missed": 0,
+        "recall": null
+      },
+      "minor": {
+        "seeded": 0,
+        "matched_exact": 0,
+        "matched_fallback": 0,
+        "matched_total": 0,
+        "missed": 0,
+        "recall": null
+      },
+      "advisory": {
+        "seeded": 0,
+        "matched_exact": 0,
+        "matched_fallback": 0,
+        "matched_total": 0,
+        "missed": 0,
+        "recall": null
+      }
+    },
+    "matches": [],
+    "misses": [],
+    "false_positives": []
+  }
+}
