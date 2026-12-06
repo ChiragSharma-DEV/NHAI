@@ -294,16 +294,19 @@ def enrich(
 ) -> Observation:
     """Enrich an Observation using grounded templates (or optional local Ollama)."""
     linked_evs = _linked_evidence(obs, evidence_by_id)
-    linked_facts = _linked_facts(obs, facts_by_id)
-    allowed_nums, allowed_ids = _allowed_tokens(obs, linked_facts, linked_evs)
-
     summary, action = _template_enrich(obs, linked_evs)
 
-    llm_result = _try_ollama_enrich(obs, linked_evs, summary, action)
-    if llm_result is not None:
-        llm_summary, llm_action = llm_result
-        if _grounding_ok(obs, llm_summary, llm_action, allowed_nums, allowed_ids):
-            summary, action = llm_summary, llm_action
+    # Only scan facts_by_id when Ollama is configured to avoid O(N_obs * N_facts) overhead.
+    use_ollama = bool(os.getenv("OLLAMA_MODEL", "").strip())
+    linked_facts = _linked_facts(obs, facts_by_id) if use_ollama else []
+    allowed_nums, allowed_ids = _allowed_tokens(obs, linked_facts, linked_evs)
+
+    if use_ollama:
+        llm_result = _try_ollama_enrich(obs, linked_evs, summary, action)
+        if llm_result is not None:
+            llm_summary, llm_action = llm_result
+            if _grounding_ok(obs, llm_summary, llm_action, allowed_nums, allowed_ids):
+                summary, action = llm_summary, llm_action
 
     if not _grounding_ok(obs, summary, action, allowed_nums, allowed_ids):
         summary = obs.summary
