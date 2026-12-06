@@ -151,8 +151,8 @@ def classify(path: Path) -> DocKind:
                         is_landscape_large = True
                     try:
                         total_drawings += len(page.get_drawings())
-                    except Exception:
-                        pass
+                    except Exception as exc:
+                        logger.debug("Skipping drawing vector count on page %d of %s: %s", i + 1, path.name, exc)
                 combined = "\n".join(texts)
                 by_text = _classify_by_text(combined)
                 if by_text is not None:

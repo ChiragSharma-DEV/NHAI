@@ -9,9 +9,10 @@ from pathlib import Path
 APP_VERSION = "0.1.0"
 BACKEND_ROOT = Path(__file__).resolve().parents[2]
 REPO_ROOT = BACKEND_ROOT.parent
-MAX_UPLOAD_BYTES = 200 * 1024 * 1024
+MAX_UPLOAD_BYTES = 524288000  # 500 MB
+OUT_OF_SCOPE_EXTENSIONS = frozenset({".pptx", ".kmz"})
 ALLOWED_EXTENSIONS = frozenset(
-    {".pdf", ".xlsx", ".xls", ".csv", ".dxf", ".dwg", ".png", ".jpg", ".txt"}
+    {".pdf", ".xlsx", ".xls", ".csv", ".dxf", ".dwg", ".png", ".jpg", ".txt", ".pptx", ".kmz"}
 )
 ALLOWED_CORS_ORIGINS = ["http://localhost:5173"]
 

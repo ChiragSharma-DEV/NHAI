@@ -13,7 +13,13 @@ from fastapi import APIRouter, Depends, File, Form, Query, Response, UploadFile
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.core.config import ALLOWED_EXTENSIONS, MAX_UPLOAD_BYTES, ensure_storage_dirs
+import app.core.config as app_config
+from app.core.config import (
+    ALLOWED_EXTENSIONS,
+    MAX_UPLOAD_BYTES,
+    OUT_OF_SCOPE_EXTENSIONS,
+    ensure_storage_dirs,
+)
 from app.core.errors import AppError
 from app.core.ids import new_doc_id, new_run_id, now_iso
 from app.core.mappers import (
@@ -59,6 +65,7 @@ router = APIRouter(prefix="/runs", tags=["runs"])
 
 UPLOAD_CHUNK_SIZE = 1024 * 1024
 MAX_FACTS_RETURNED = 5000
+_DEFAULT_MAX_UPLOAD_BYTES = MAX_UPLOAD_BYTES
 
 
 DbSession = Annotated[Session, Depends(get_db)]
@@ -172,6 +179,11 @@ async def upload_documents(
     cfg = ensure_storage_dirs()
     run_upload_dir = cfg.uploads_dir / run_id
     run_upload_dir.mkdir(parents=True, exist_ok=True)
+    effective_max_bytes = (
+        MAX_UPLOAD_BYTES
+        if MAX_UPLOAD_BYTES != _DEFAULT_MAX_UPLOAD_BYTES
+        else app_config.MAX_UPLOAD_BYTES
+    )
 
     written_paths: list[Path] = []
     created_docs: list[DocumentRow] = []
@@ -180,6 +192,8 @@ async def upload_documents(
         for upload in uploads:
             doc_id = new_doc_id()
             safe_name = Path(upload.filename or "").name
+            ext = Path(safe_name).suffix.lower()
+            is_out_of_scope = ext in OUT_OF_SCOPE_EXTENSIONS
             dest_path = run_upload_dir / f"{doc_id}_{safe_name}"
             written_paths.append(dest_path)
 
@@ -192,19 +206,26 @@ async def upload_documents(
                     if not chunk:
                         break
                     size_bytes += len(chunk)
-                    if size_bytes > MAX_UPLOAD_BYTES:
+                    if size_bytes > effective_max_bytes:
                         await upload.close()
                         raise AppError(
                             413,
                             ErrorCode.PAYLOAD_TOO_LARGE,
-                            f"File '{safe_name}' exceeds maximum size of 200 MB",
-                            {"max_bytes": MAX_UPLOAD_BYTES},
+                            f"File '{safe_name}' exceeds maximum size of {effective_max_bytes} bytes",
+                            {"max_bytes": effective_max_bytes},
                         )
                     digest.update(chunk)
                     out_file.write(chunk)
 
             await upload.close()
-            resolved_kind = kind if kind is not None else _classify_uploaded_file(dest_path)
+            if is_out_of_scope:
+                resolved_kind = kind if kind is not None else DocKind.other
+                doc_status = DocStatus.uploaded.value
+                doc_error: str | None = "out_of_scope"
+            else:
+                resolved_kind = kind if kind is not None else _classify_uploaded_file(dest_path)
+                doc_status = DocStatus.uploaded.value
+                doc_error = None
 
             doc_row = DocumentRow(
                 id=doc_id,
@@ -214,9 +235,9 @@ async def upload_documents(
                 sha256=digest.hexdigest(),
                 size_bytes=size_bytes,
                 page_count=0,
-                status=DocStatus.uploaded.value,
+                status=doc_status,
                 pages=[],
-                error=None,
+                error=doc_error,
                 file_path=str(dest_path),
             )
             created_docs.append(doc_row)

@@ -29,7 +29,7 @@ if [[ -d "${SAMPLE_DIR}" ]]; then
   while IFS= read -r -d '' _file; do
     has_sample_files=1
     break
-  done < <(find "${SAMPLE_DIR}" -maxdepth 1 -type f ! -name '.*' -print0 2>/dev/null)
+  done < <(find "${SAMPLE_DIR}" -type f ! -name '.*' -print0 2>/dev/null)
 fi
 
 e2e_status="UNKNOWN"

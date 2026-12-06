@@ -91,7 +91,7 @@ Defined in [CONTRACT.md](CONTRACT.md):
 | `backend/app/main.py`, `api/`, `core/`, `models/`, `schemas.py` | `API` (schemas created by `LEAD`) | FastAPI endpoints, SQLite persistence, SHA-256 audit ledger, error envelope |
 | `backend/pipeline/run.py`, `backend/pipeline/precedent/` | `API` | Six-stage run orchestrator and precedent matching (`rule_id + structure_type`) |
 | `backend/pipeline/ingest/`, `extract/`, `normalize/`, `render/` | `EXT` | File classification, PDF/XLSX/CSV/DXF/DWG extraction, unit/chainage normalization, PNG rendering |
-| `backend/pipeline/checks/`, `rules/definitions/`, `graph/`, `coverage/` | `CHK` | NetworkX reconciliation graph, 15 YAML rules across 5 families, coverage certificate |
+| `backend/pipeline/checks/`, `rules/definitions/`, `graph/`, `coverage/` | `CHK` | NetworkX reconciliation graph, 19 YAML rules across 5 families, coverage certificate |
 | `backend/pipeline/explain/`, `report/` | `REP` | Explanation enrichment and PDF/XLSX annexure generation |
 | `frontend/` | `FE` | React 18 + Vite + Tailwind + shadcn/ui appraisal workbench and viewers |
 | `eval/`, `scripts/` | `QA` | Seeded evaluation harness, `eval/report.md`, `scripts/dev.sh`, `scripts/smoke.sh` |

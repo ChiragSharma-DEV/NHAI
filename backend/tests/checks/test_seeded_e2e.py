@@ -87,7 +87,7 @@ def test_seeded_fixture_no_ungrounded_numbers(rules_dir: Path) -> None:
     for obs in result.observations:
         found_nums = _NUM_RE.findall(obs.summary)
         for n in found_nums:
-            norm_n = n[:-2] if n.endswith(".0") else n
+            norm_n = n.removesuffix(".0")
             assert n in allowed or norm_n in allowed, (
                 f"Observation {obs.rule_id} summary introduced ungrounded number '{n}': {obs.summary}"
             )

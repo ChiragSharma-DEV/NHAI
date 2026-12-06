@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 from collections import defaultdict
+from pathlib import Path
 from typing import Any
 
+from app.core.config import OUT_OF_SCOPE_EXTENSIONS
 from app.models.tables import (
     CoverageUnitRow,
     DocumentRow,
@@ -141,22 +143,40 @@ def row_to_coverage_unit(row: CoverageUnitRow) -> CoverageUnit:
     )
 
 
+def _is_out_of_scope_doc(doc: DocumentRow) -> bool:
+    ext = Path(doc.filename).suffix.lower()
+    return ext in OUT_OF_SCOPE_EXTENSIONS or doc.error == "out_of_scope"
+
+
 def compute_coverage_summary(
     documents: list[DocumentRow],
     units: list[CoverageUnitRow],
 ) -> CoverageSummary:
     """Build CoverageSummary across all documents and coverage units of a run."""
-    total = len(units)
-    checked = sum(1 for u in units if u.checked)
-    percent = round((checked / total) * 100.0, 2) if total > 0 else 0.0
-
-    units_by_doc: dict[str, list[CoverageUnitRow]] = defaultdict(list)
+    units_by_doc: dict[str, list[CoverageUnit]] = defaultdict(list)
     for unit in units:
-        units_by_doc[unit.document_id].append(unit)
+        units_by_doc[unit.document_id].append(row_to_coverage_unit(unit))
 
+    for doc in documents:
+        if _is_out_of_scope_doc(doc) and not units_by_doc.get(doc.id):
+            units_by_doc[doc.id].append(
+                CoverageUnit(
+                    id=f"CU-{doc.id}-00001",
+                    run_id=doc.run_id,
+                    document_id=doc.id,
+                    kind="section",
+                    ref=doc.filename,
+                    checked=False,
+                    rules_applied=[],
+                    unchecked_reason="out_of_scope",
+                )
+            )
+
+    all_units: list[CoverageUnit] = []
     by_document: list[DocumentCoverage] = []
     for doc in documents:
         doc_units = units_by_doc.get(doc.id, [])
+        all_units.extend(doc_units)
         doc_total = len(doc_units)
         doc_checked = sum(1 for u in doc_units if u.checked)
         doc_pct = round((doc_checked / doc_total) * 100.0, 2) if doc_total > 0 else 0.0
@@ -170,7 +190,14 @@ def compute_coverage_summary(
             )
         )
 
-    unchecked = [row_to_coverage_unit(u) for u in units if not u.checked]
+    for doc_id, doc_units in units_by_doc.items():
+        if all(doc.id != doc_id for doc in documents):
+            all_units.extend(doc_units)
+
+    total = len(all_units)
+    checked = sum(1 for u in all_units if u.checked)
+    percent = round((checked / total) * 100.0, 2) if total > 0 else 0.0
+    unchecked = [u for u in all_units if not u.checked]
     return CoverageSummary(
         total=total,
         checked=checked,

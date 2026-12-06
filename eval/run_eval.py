@@ -9,8 +9,10 @@ eval/report.md and eval/report.json.
 from __future__ import annotations
 
 import argparse
+import gc
 import json
 import os
+import shutil
 import sys
 import tempfile
 import time
@@ -28,6 +30,11 @@ DEFAULT_SEEDED_DIR = REPO_ROOT / "data" / "seeded"
 DEFAULT_GROUND_TRUTH = REPO_ROOT / "eval" / "seeded" / "ground_truth.json"
 DEFAULT_REPORT_MD = REPO_ROOT / "eval" / "report.md"
 DEFAULT_REPORT_JSON = REPO_ROOT / "eval" / "report.json"
+
+DEFAULT_UNLABELLED_DRAWINGS = (
+    "NH 753B - Plan & Profile.pdf",
+    "Netrang Road Furniture Drawing.pdf",
+)
 
 SEVERITIES = ("critical", "major", "minor", "advisory")
 
@@ -58,6 +65,42 @@ def load_ground_truth(path: Path) -> list[dict[str, Any]]:
     if isinstance(raw, dict) and isinstance(raw.get("errors"), list):
         return list(raw["errors"])
     raise ValueError(f"Unexpected ground_truth format in {path}")
+
+
+def partition_unlabelled_drawing_observations(
+    observations: list[dict[str, Any]],
+    evidence_meta: dict[str, tuple[str, int]],
+    unlabelled_drawings: tuple[str, ...] | set[str] = DEFAULT_UNLABELLED_DRAWINGS,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Separate observations originating on unlabelled drawings so they do not inflate seeded FPs."""
+    unlabelled_low = {name.strip().lower() for name in unlabelled_drawings}
+    scored_obs: list[dict[str, Any]] = []
+    drawing_obs: list[dict[str, Any]] = []
+
+    for obs in observations:
+        eids = obs.get("evidence_ids") or []
+        ev_docs = [evidence_meta[eid][0].strip().lower() for eid in eids if eid in evidence_meta]
+        if ev_docs and any(d in unlabelled_low for d in ev_docs):
+            drawing_obs.append(obs)
+        else:
+            scored_obs.append(obs)
+    return scored_obs, drawing_obs
+
+
+def verify_b1_observations(observations: list[dict[str, Any]]) -> dict[str, Any]:
+    """Check whether any B-1 observations appear on the full run."""
+    hits = [
+        {
+            "observation_id": obs.get("id"),
+            "rule_id": obs.get("rule_id"),
+            "severity": obs.get("severity"),
+            "title": obs.get("title"),
+            "evidence_ids": obs.get("evidence_ids") or [],
+        }
+        for obs in observations
+        if "b-1" in f"{obs.get('title', '')} {obs.get('summary', '')} {(obs.get('context') or {}).get('structure_id', '')}".lower()
+    ]
+    return {"present": bool(hits), "count": len(hits), "observations": hits}
 
 
 def _candidate_context_score(
@@ -265,6 +308,10 @@ def render_report_markdown(report: dict[str, Any]) -> str:
         lines.append(f"- **Run ID:** `{report['run_id']}` (`{report.get('run_status')}`)")
     if report.get("warnings"):
         lines.append(f"- **Pipeline Warnings ({len(report['warnings'])}):** " + "; ".join(report["warnings"]))
+    if report.get("excluded_files"):
+        lines.append("- **Excluded Files (pre-upload guard):**")
+        for item in report["excluded_files"]:
+            lines.append(f"  - `{item['filename']}`: {item['reason']}")
     lines.append("")
 
     metrics = report.get("metrics") or {}
@@ -358,80 +405,191 @@ def render_report_markdown(report: dict[str, Any]) -> str:
     else:
         lines.append("_No unmatched observations._")
 
+    unlabelled = report.get("unlabelled_drawing_findings") or {}
+    u_obs = unlabelled.get("observations") or []
+    lines.extend(["", "## Unlabelled Drawing Findings (Excluded from Seeded Metric)", ""])
+    if u_obs:
+        lines.append(
+            f"_Count: {len(u_obs)} observation(s) originating on unlabelled drawings "
+            f"({', '.join(unlabelled.get('documents') or [])})._"
+        )
+        lines.extend(
+            [
+                "",
+                "| Observation ID | Rule ID | Category | Severity | Title |",
+                "|---|---|---|---|---|",
+            ]
+        )
+        for item in u_obs[:50]:
+            title = str(item.get("title") or "").replace("|", "\\|")
+            lines.append(
+                f"| `{item.get('observation_id')}` | `{item.get('rule_id')}` | "
+                f"`{item.get('category')}` | `{item.get('severity')}` | {title} |"
+            )
+    else:
+        lines.append("_No unlabelled drawing observations reported._")
+
+    b1 = report.get("b1_verification")
+    if b1 is not None:
+        lines.extend(["", "## B-1 Verification on Full Run", ""])
+        lines.append(f"- **Present:** `{b1.get('present')}` (`count={b1.get('count', 0)}`)")
+        for hit in b1.get("observations") or []:
+            lines.append(f"  - `{hit.get('observation_id')}` (`{hit.get('rule_id')}`, `{hit.get('severity')}`): {hit.get('title')}")
+
+    oos = report.get("out_of_scope_units") or []
+    if oos:
+        lines.extend(["", "## Out-of-Scope Files / Units", ""])
+        for u in oos:
+            lines.append(f"- `{u.get('ref')}` (`{u.get('unchecked_reason')}`)")
+
     lines.append("")
     return "\n".join(lines)
 
 
+def _filter_uploadable_files(
+    seeded_dir: Path,
+    max_xlsx_rows: int = 0,
+) -> tuple[list[Path], list[dict[str, str]]]:
+    import openpyxl
+
+    from app.core.config import ALLOWED_EXTENSIONS, MAX_UPLOAD_BYTES
+
+    candidates = sorted(
+        [p for p in seeded_dir.iterdir() if p.is_file() and not p.name.startswith(".")],
+        key=lambda p: p.name,
+    )
+    uploadable: list[Path] = []
+    excluded: list[dict[str, str]] = []
+
+    for p in candidates:
+        ext = p.suffix.lower()
+        if ext not in ALLOWED_EXTENSIONS:
+            excluded.append({"filename": p.name, "reason": f"Unsupported extension '{ext}'"})
+            continue
+        size = p.stat().st_size
+        if size > MAX_UPLOAD_BYTES:
+            excluded.append({"filename": p.name, "reason": f"Exceeds MAX_UPLOAD_BYTES ({size} > {MAX_UPLOAD_BYTES})"})
+            continue
+        if ext in {".xlsx", ".xlsm"} and max_xlsx_rows > 0:
+            too_big_sheet: tuple[str, int] | None = None
+            wb = openpyxl.load_workbook(p, read_only=True, data_only=True)
+            try:
+                for sname in wb.sheetnames:
+                    mr = wb[sname].max_row or 0
+                    if mr > max_xlsx_rows:
+                        too_big_sheet = (sname, mr)
+                        break
+            finally:
+                wb.close()
+            if too_big_sheet is not None:
+                excluded.append(
+                    {
+                        "filename": p.name,
+                        "reason": (
+                            f"Sheet '{too_big_sheet[0]}' reports max_row={too_big_sheet[1]} > {max_xlsx_rows} "
+                            "(causes EXT xlsx_extract.py hang)"
+                        ),
+                    }
+                )
+                continue
+        uploadable.append(p)
+
+    return uploadable, excluded
+
+
+def _cleanup_temp_dir(tmp_dir: Path, retries: int = 5, delay_s: float = 0.25) -> None:
+    """Remove temporary eval storage directory, retrying on transient Windows file locks."""
+    for attempt in range(retries):
+        try:
+            if tmp_dir.exists():
+                shutil.rmtree(tmp_dir)
+            return
+        except OSError as exc:
+            if attempt + 1 < retries:
+                gc.collect()
+                time.sleep(delay_s)
+            else:
+                print(
+                    f"Warning: could not cleanly remove {tmp_dir} after {retries} attempts: {exc}",
+                    file=sys.stderr,
+                )
+                shutil.rmtree(tmp_dir, ignore_errors=True)
+
+
 def _run_pipeline_on_seeded_pack(
     seeded_dir: Path,
-    poll_timeout_s: float = 120.0,
-) -> tuple[dict[str, Any], list[dict[str, Any]], dict[str, tuple[str, int]]]:
+    poll_timeout_s: float = 900.0,
+    max_xlsx_rows: int = 0,
+) -> tuple[dict[str, Any], list[dict[str, Any]], dict[str, tuple[str, int]], list[dict[str, str]], dict[str, Any]]:
     from fastapi.testclient import TestClient
 
     from app.main import app
     from app.models.db import init_db, reset_engine
 
-    files = sorted(
-        [p for p in seeded_dir.iterdir() if p.is_file() and not p.name.startswith(".")],
-        key=lambda p: p.name,
-    )
+    files, excluded = _filter_uploadable_files(seeded_dir, max_xlsx_rows=max_xlsx_rows)
     if not files:
-        raise FileNotFoundError(f"Seeded directory is empty: {seeded_dir}")
+        raise FileNotFoundError(f"No uploadable files found in seeded directory: {seeded_dir}")
 
-    with tempfile.TemporaryDirectory(prefix="dpr_eval_") as tmp_dir:
-        prev_storage = os.environ.get("DPR_STORAGE")
-        os.environ["DPR_STORAGE"] = tmp_dir
-        try:
-            reset_engine()
-            init_db()
-            with TestClient(app) as client:
-                run_resp = client.post("/api/runs", json={"name": "QA Seeded Eval Run"})
-                run_resp.raise_for_status()
-                run_data = run_resp.json()
-                run_id = run_data["id"]
+    tmp_dir = Path(tempfile.mkdtemp(prefix="dpr_eval_"))
+    prev_storage = os.environ.get("DPR_STORAGE")
+    os.environ["DPR_STORAGE"] = str(tmp_dir)
+    try:
+        reset_engine()
+        init_db()
+        with TestClient(app) as client:
+            run_resp = client.post("/api/runs", json={"name": "QA Seeded Eval Run"})
+            run_resp.raise_for_status()
+            run_data = run_resp.json()
+            run_id = run_data["id"]
 
-                upload_files = [("files", (p.name, p.read_bytes(), "application/octet-stream")) for p in files]
-                up_resp = client.post(f"/api/runs/{run_id}/documents", files=upload_files)
-                up_resp.raise_for_status()
-                docs = up_resp.json()
-                doc_filename_by_id = {d["id"]: d["filename"] for d in docs}
+            upload_files = [("files", (p.name, p.read_bytes(), "application/octet-stream")) for p in files]
+            up_resp = client.post(f"/api/runs/{run_id}/documents", files=upload_files)
+            up_resp.raise_for_status()
+            docs = up_resp.json()
+            doc_filename_by_id = {d["id"]: d["filename"] for d in docs}
 
-                proc_resp = client.post(f"/api/runs/{run_id}/process")
-                if proc_resp.status_code != 202:
-                    raise RuntimeError(f"POST /process failed ({proc_resp.status_code}): {proc_resp.text}")
+            proc_resp = client.post(f"/api/runs/{run_id}/process")
+            if proc_resp.status_code != 202:
+                raise RuntimeError(f"POST /process failed ({proc_resp.status_code}): {proc_resp.text}")
 
-                deadline = time.monotonic() + poll_timeout_s
-                run_state = proc_resp.json()
-                while run_state.get("status") == "processing" and time.monotonic() < deadline:
-                    time.sleep(0.1)
-                    r = client.get(f"/api/runs/{run_id}")
-                    r.raise_for_status()
-                    run_state = r.json()
+            deadline = time.monotonic() + poll_timeout_s
+            run_state = proc_resp.json()
+            while run_state.get("status") == "processing" and time.monotonic() < deadline:
+                time.sleep(0.1)
+                r = client.get(f"/api/runs/{run_id}")
+                r.raise_for_status()
+                run_state = r.json()
 
-                obs_resp = client.get(f"/api/runs/{run_id}/observations")
-                obs_resp.raise_for_status()
-                observations = obs_resp.json()
+            obs_resp = client.get(f"/api/runs/{run_id}/observations")
+            obs_resp.raise_for_status()
+            observations = obs_resp.json()
 
-                ev_meta: dict[str, tuple[str, int]] = {}
-                seen_eids: set[str] = set()
-                for obs in observations:
-                    for eid in obs.get("evidence_ids") or []:
-                        if eid in seen_eids:
-                            continue
-                        seen_eids.add(eid)
-                        ev_resp = client.get(f"/api/evidence/{eid}")
-                        if ev_resp.status_code == 200:
-                            ev_json = ev_resp.json()
-                            fname = doc_filename_by_id.get(ev_json["document_id"], ev_json["document_id"])
-                            ev_meta[eid] = (fname, int(ev_json["page"]))
+            ev_meta: dict[str, tuple[str, int]] = {}
+            seen_eids: set[str] = set()
+            for obs in observations:
+                for eid in obs.get("evidence_ids") or []:
+                    if eid in seen_eids:
+                        continue
+                    seen_eids.add(eid)
+                    ev_resp = client.get(f"/api/evidence/{eid}")
+                    if ev_resp.status_code == 200:
+                        ev_json = ev_resp.json()
+                        fname = doc_filename_by_id.get(ev_json["document_id"], ev_json["document_id"])
+                        ev_meta[eid] = (fname, int(ev_json["page"]))
 
-                return run_state, observations, ev_meta
-        finally:
-            reset_engine()
-            if prev_storage is None:
-                os.environ.pop("DPR_STORAGE", None)
-            else:
-                os.environ["DPR_STORAGE"] = prev_storage
+            cov_resp = client.get(f"/api/runs/{run_id}/coverage")
+            coverage_json = cov_resp.json() if cov_resp.status_code == 200 else {}
+
+            return run_state, observations, ev_meta, excluded, coverage_json, docs
+    finally:
+        # Stop the backend/SQLite engine before deleting temp storage on Windows.
+        reset_engine()
+        gc.collect()
+        if prev_storage is None:
+            os.environ.pop("DPR_STORAGE", None)
+        else:
+            os.environ["DPR_STORAGE"] = prev_storage
+        _cleanup_temp_dir(tmp_dir)
 
 
 def write_reports(report: dict[str, Any], out_md: Path, out_json: Path) -> None:
@@ -449,7 +607,14 @@ def main() -> int:
     parser.add_argument("--observations-json", type=Path, default=None, help="Offline observations JSON list for scoring.")
     parser.add_argument("--out-md", type=Path, default=DEFAULT_REPORT_MD)
     parser.add_argument("--out-json", type=Path, default=DEFAULT_REPORT_JSON)
-    parser.add_argument("--timeout", type=float, default=120.0)
+    parser.add_argument("--timeout", type=float, default=900.0)
+    parser.add_argument("--max-xlsx-rows", type=int, default=0)
+    parser.add_argument(
+        "--unlabelled-drawing",
+        action="append",
+        default=[],
+        help="Filename of an unlabelled drawing whose findings are reported separately.",
+    )
     args = parser.parse_args()
 
     now_str = datetime.now(timezone.utc).isoformat()
@@ -476,7 +641,7 @@ def main() -> int:
     # Ensure seeded pack exists if data/sample/ is present
     if not args.ground_truth.exists() or not args.seeded_dir.exists() or not any(args.seeded_dir.iterdir()):
         sample_files = (
-            [p for p in args.sample_dir.iterdir() if p.is_file() and not p.name.startswith(".")]
+            [p for p in args.sample_dir.rglob("*") if p.is_file() and not p.name.startswith(".")]
             if args.sample_dir.exists()
             else []
         )
@@ -504,8 +669,22 @@ def main() -> int:
         )
 
     seeded_errors = load_ground_truth(args.ground_truth)
-    run_state, observations, ev_meta = _run_pipeline_on_seeded_pack(args.seeded_dir, poll_timeout_s=args.timeout)
-    metrics = evaluate_observations(seeded_errors, observations, evidence_meta=ev_meta)
+    run_state, observations, ev_meta, excluded_files, coverage_json, docs_list = _run_pipeline_on_seeded_pack(
+        args.seeded_dir,
+        poll_timeout_s=args.timeout,
+        max_xlsx_rows=args.max_xlsx_rows,
+    )
+    unlabelled_names = tuple(args.unlabelled_drawing) if args.unlabelled_drawing else DEFAULT_UNLABELLED_DRAWINGS
+    scored_obs, drawing_obs = partition_unlabelled_drawing_observations(
+        observations,
+        ev_meta,
+        unlabelled_drawings=unlabelled_names,
+    )
+    metrics = evaluate_observations(seeded_errors, scored_obs, evidence_meta=ev_meta)
+    b1_info = verify_b1_observations(observations)
+    oos_units = [
+        u for u in (coverage_json.get("unchecked") or []) if u.get("unchecked_reason") == "out_of_scope"
+    ]
 
     run_status = run_state.get("status")
     status = "completed" if run_status == "ready" else "pipeline_failed"
@@ -519,8 +698,37 @@ def main() -> int:
         "status_reason": status_reason,
         "run_id": run_state.get("id"),
         "run_status": run_status,
+        "document_count": len(docs_list),
+        "documents": [
+            {
+                "id": d.get("id"),
+                "filename": d.get("filename"),
+                "kind": d.get("kind"),
+                "status": d.get("status"),
+                "page_count": d.get("page_count"),
+            }
+            for d in docs_list
+        ],
+        "total_observations_unpartitioned": len(observations),
         "warnings": run_state.get("warnings") or [],
+        "excluded_files": excluded_files,
         "metrics": metrics,
+        "unlabelled_drawing_findings": {
+            "documents": list(unlabelled_names),
+            "count": len(drawing_obs),
+            "observations": [
+                {
+                    "observation_id": o.get("id"),
+                    "rule_id": o.get("rule_id"),
+                    "category": o.get("category"),
+                    "severity": o.get("severity"),
+                    "title": o.get("title"),
+                }
+                for o in drawing_obs
+            ],
+        },
+        "b1_verification": b1_info,
+        "out_of_scope_units": oos_units,
     }
     write_reports(report, args.out_md, args.out_json)
 

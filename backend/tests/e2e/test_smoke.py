@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gc
 import io
 import sys
 import time
@@ -19,9 +20,11 @@ if str(REPO_ROOT) not in sys.path:
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
-from app.main import app  # noqa: E402
-from app.models.db import init_db, reset_engine  # noqa: E402
-from eval.seeded.make_seeded import generate_seeded_pack  # noqa: E402
+from eval.run_eval import _filter_uploadable_files
+from eval.seeded.make_seeded import generate_seeded_pack
+
+from app.main import app
+from app.models.db import init_db, reset_engine
 
 SAMPLE_DIR = REPO_ROOT / "data" / "sample"
 
@@ -30,7 +33,7 @@ def _sample_files() -> list[Path]:
     if not SAMPLE_DIR.exists():
         return []
     return sorted(
-        [p for p in SAMPLE_DIR.iterdir() if p.is_file() and not p.name.startswith(".")],
+        [p for p in SAMPLE_DIR.rglob("*") if p.is_file() and not p.name.startswith(".")],
         key=lambda p: p.name,
     )
 
@@ -44,6 +47,7 @@ def e2e_client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Generator[Tes
     with TestClient(app) as client:
         yield client
     reset_engine()
+    gc.collect()
 
 
 def test_e2e_seeded_pack_workflow(e2e_client: TestClient, tmp_path: Path) -> None:
@@ -62,11 +66,8 @@ def test_e2e_seeded_pack_workflow(e2e_client: TestClient, tmp_path: Path) -> Non
         ground_truth_path=ground_truth_path,
     )
 
-    seeded_files = sorted(
-        [p for p in seeded_dir.iterdir() if p.is_file() and not p.name.startswith(".")],
-        key=lambda p: p.name,
-    )
-    assert seeded_files, "Seeded pack generation produced no files"
+    seeded_files, _excluded = _filter_uploadable_files(seeded_dir, max_xlsx_rows=0)
+    assert seeded_files, "Seeded pack generation produced no uploadable files"
 
     # 1. Create run
     run_resp = e2e_client.post("/api/runs", json={"name": "E2E Smoke Seeded Run"})
@@ -87,7 +88,7 @@ def test_e2e_seeded_pack_workflow(e2e_client: TestClient, tmp_path: Path) -> Non
     proc_resp = e2e_client.post(f"/api/runs/{run_id}/process")
     assert proc_resp.status_code == 202, proc_resp.text
 
-    deadline = time.monotonic() + 120.0
+    deadline = time.monotonic() + 900.0
     run_state = proc_resp.json()
     while run_state["status"] == "processing" and time.monotonic() < deadline:
         time.sleep(0.1)

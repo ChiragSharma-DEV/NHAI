@@ -19,12 +19,12 @@ def _iter_rule_dicts(raw: Any, source_path: Path) -> list[dict[str, Any]]:
         else:
             items = [raw]
     else:
-        raise ValueError(f"Unsupported YAML root type in {source_path}: {type(raw).__name__}")
+        raise TypeError(f"Unsupported YAML root type in {source_path}: {type(raw).__name__}")
 
     result: list[dict[str, Any]] = []
     for idx, item in enumerate(items):
         if not isinstance(item, dict):
-            raise ValueError(f"Rule entry #{idx} in {source_path} must be a mapping")
+            raise TypeError(f"Rule entry #{idx} in {source_path} must be a mapping")
         result.append(item)
     return result
 

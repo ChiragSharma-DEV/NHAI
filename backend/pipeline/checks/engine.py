@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from collections.abc import Callable
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Callable
 
 from app.schemas import (
     Category,
@@ -109,7 +109,7 @@ def run_all(
             )
         raw_observations.extend(evaluator(rule, ctx))
 
-    now_iso = datetime.now(timezone.utc).isoformat()
+    now_iso = datetime.now(UTC).isoformat()
     observations: list[Observation] = []
     for idx, raw in enumerate(raw_observations, start=1):
         observations.append(

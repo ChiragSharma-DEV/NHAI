@@ -1078,9 +1078,9 @@ def _unpack_sample_into(
     sample_dir: Path,
     output_dir: Path,
 ) -> tuple[list[Path], list[dict[str, str]]]:
-    """Copy or recursively unpack .zip files from sample_dir into output_dir."""
+    """Copy or recursively unpack all sample files (including .pptx/.kmz/>200MB PDFs) into output_dir."""
     copied: list[Path] = []
-    skipped: list[dict[str, str]] = []
+    out_of_scope_notes: list[dict[str, str]] = []
     seen_names: set[str] = set()
 
     def _emit_file(filename: str, data: bytes | None, src_path: Path | None = None) -> None:
@@ -1088,13 +1088,8 @@ def _unpack_sample_into(
         if not base or base.startswith("."):
             return
         ext = Path(base).suffix.lower()
-        size = len(data) if data is not None else (src_path.stat().st_size if src_path else 0)
         if ext not in ALLOWED_EXTENSIONS:
-            skipped.append({"filename": base, "reason": f"Unsupported extension '{ext}' (allowed: {sorted(ALLOWED_EXTENSIONS)})"})
-            return
-        if size > MAX_UPLOAD_BYTES:
-            skipped.append({"filename": base, "reason": f"Exceeds MAX_UPLOAD_BYTES ({size} > {MAX_UPLOAD_BYTES})"})
-            return
+            out_of_scope_notes.append({"filename": base, "reason": f"Expected out_of_scope extension '{ext}'"})
         if base in seen_names:
             stem = Path(base).stem
             idx = 2
@@ -1121,22 +1116,6 @@ def _unpack_sample_into(
                     with zipfile.ZipFile(io.BytesIO(inner_stream.read())) as inner_zf:
                         _walk_zip(inner_zf)
             else:
-                if info.file_size > MAX_UPLOAD_BYTES:
-                    skipped.append(
-                        {
-                            "filename": name,
-                            "reason": f"Exceeds MAX_UPLOAD_BYTES ({info.file_size} > {MAX_UPLOAD_BYTES})",
-                        }
-                    )
-                    continue
-                if Path(name).suffix.lower() not in ALLOWED_EXTENSIONS:
-                    skipped.append(
-                        {
-                            "filename": name,
-                            "reason": f"Unsupported extension '{Path(name).suffix.lower()}'",
-                        }
-                    )
-                    continue
                 _emit_file(name, zf.read(info))
 
     top_files = sorted(
@@ -1150,7 +1129,7 @@ def _unpack_sample_into(
         else:
             _emit_file(src.name, None, src_path=src)
 
-    return sorted(copied, key=lambda p: p.name), skipped
+    return sorted(copied, key=lambda p: p.name), out_of_scope_notes
 
 
 def generate_seeded_pack(
@@ -1174,11 +1153,22 @@ def generate_seeded_pack(
         shutil.rmtree(output_dir, ignore_errors=True)
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    seeded_paths, skipped_files = _unpack_sample_into(sample_dir, output_dir)
+    seeded_paths, out_of_scope_notes = _unpack_sample_into(sample_dir, output_dir)
     if not seeded_paths:
-        raise FileNotFoundError(f"No supported uploadable files (<= 200MB) found in {sample_dir}")
+        raise FileNotFoundError(f"No files found in {sample_dir}")
 
-    copied_classified = [(p, classify(p)) for p in seeded_paths]
+    # Only classify and mutate processable files <= 200 MB (and not out_of_scope) so huge (>200 MB)
+    # unseeded CAD drawings and out_of_scope files (.pptx, .kmz) stay verbatim and unlabelled.
+    from app.core.config import OUT_OF_SCOPE_EXTENSIONS
+
+    max_seed_edit_bytes = 200 * 1024 * 1024
+    copied_classified = [
+        (p, classify(p))
+        for p in seeded_paths
+        if p.suffix.lower() in ALLOWED_EXTENSIONS
+        and p.suffix.lower() not in OUT_OF_SCOPE_EXTENSIONS
+        and p.stat().st_size <= max_seed_edit_bytes
+    ]
 
     counter = 0
 
@@ -1236,11 +1226,11 @@ def generate_seeded_pack(
         "schema_version": "1.0",
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "sample_file_count": len(raw_files),
-        "seeded_file_count": len(copied_classified),
+        "seeded_file_count": len(seeded_paths),
         "errors": [copy.deepcopy(e.to_dict()) for e in all_edits],
     }
-    if skipped_files:
-        payload["skipped_sample_files"] = skipped_files
+    if out_of_scope_notes:
+        payload["out_of_scope_files"] = out_of_scope_notes
     if unapplied:
         payload["unapplied_types"] = unapplied
 

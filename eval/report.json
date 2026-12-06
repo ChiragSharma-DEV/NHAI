@@ -1,55 +1,4918 @@
 {
-  "generated_at": "2026-12-06T05:47:40.181776+00:00",
-  "status": "skipped_no_sample",
-  "status_reason": "Sample directory E:\\HACKATHON\\NHAI\\data\\sample is absent or empty; cannot generate seeded pack or execute live pipeline evaluation.",
+  "generated_at": "2026-12-06T12:33:13.121925+00:00",
+  "status": "completed",
+  "status_reason": "Pipeline completed successfully",
+  "run_id": "RUN-2c67e5ea",
+  "run_status": "ready",
+  "document_count": 15,
+  "documents": [
+    {
+      "id": "DOC-e4695809",
+      "filename": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+      "kind": "boq",
+      "status": "uploaded",
+      "page_count": 0
+    },
+    {
+      "id": "DOC-a10ec272",
+      "filename": "Curve Reports NH-753B.xlsx",
+      "kind": "reference",
+      "status": "uploaded",
+      "page_count": 0
+    },
+    {
+      "id": "DOC-84d648ee",
+      "filename": "NH 753B - Pavement Design Report.pdf",
+      "kind": "dpr_report",
+      "status": "uploaded",
+      "page_count": 0
+    },
+    {
+      "id": "DOC-7dfd4548",
+      "filename": "NH 753B - Plan & Profile.pdf",
+      "kind": "drawing",
+      "status": "uploaded",
+      "page_count": 0
+    },
+    {
+      "id": "DOC-c5445e64",
+      "filename": "NH 753B Draft DPR (Main Report)-R1.pdf",
+      "kind": "dpr_report",
+      "status": "uploaded",
+      "page_count": 0
+    },
+    {
+      "id": "DOC-fb0365fb",
+      "filename": "NH 753B TCS -02-09-2026.pdf",
+      "kind": "drawing",
+      "status": "uploaded",
+      "page_count": 0
+    },
+    {
+      "id": "DOC-5ef68a92",
+      "filename": "NH 753B Traffic Survey Report.pdf",
+      "kind": "dpr_report",
+      "status": "uploaded",
+      "page_count": 0
+    },
+    {
+      "id": "DOC-2402caaa",
+      "filename": "NH-753B Alignment R11.kmz",
+      "kind": "other",
+      "status": "uploaded",
+      "page_count": 0
+    },
+    {
+      "id": "DOC-a8011d22",
+      "filename": "Netrang Road Furniture Drawing.pdf",
+      "kind": "drawing",
+      "status": "uploaded",
+      "page_count": 0
+    },
+    {
+      "id": "DOC-cf09db14",
+      "filename": "PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx",
+      "kind": "other",
+      "status": "uploaded",
+      "page_count": 0
+    },
+    {
+      "id": "DOC-454d9e99",
+      "filename": "Schedule A (NH-753B).pdf",
+      "kind": "schedule",
+      "status": "uploaded",
+      "page_count": 0
+    },
+    {
+      "id": "DOC-085965a8",
+      "filename": "Schedule B (NH-753B).pdf",
+      "kind": "schedule",
+      "status": "uploaded",
+      "page_count": 0
+    },
+    {
+      "id": "DOC-05975464",
+      "filename": "Schedule C (NH-753B).pdf",
+      "kind": "schedule",
+      "status": "uploaded",
+      "page_count": 0
+    },
+    {
+      "id": "DOC-9fb3e8f7",
+      "filename": "Schedule D (NH-753B).pdf",
+      "kind": "schedule",
+      "status": "uploaded",
+      "page_count": 0
+    },
+    {
+      "id": "DOC-445f08cf",
+      "filename": "TCS Schedule NH-753B (02-09-2026).pdf",
+      "kind": "schedule",
+      "status": "uploaded",
+      "page_count": 0
+    }
+  ],
+  "total_observations_unpartitioned": 353,
+  "warnings": [],
+  "excluded_files": [],
   "metrics": {
-    "total_seeded": 0,
-    "total_observations": 0,
-    "matched_exact": 0,
+    "total_seeded": 9,
+    "total_observations": 352,
+    "matched_exact": 4,
     "matched_fallback": 0,
-    "matched_total": 0,
-    "misses_count": 0,
-    "false_positives_count": 0,
-    "recall_overall": null,
-    "recall_exact_only": null,
-    "precision": null,
-    "precision_exact_only": null,
+    "matched_total": 4,
+    "misses_count": 5,
+    "false_positives_count": 348,
+    "recall_overall": 0.4444,
+    "recall_exact_only": 0.4444,
+    "precision": 0.0114,
+    "precision_exact_only": 0.0114,
     "recall_by_severity": {
       "critical": {
-        "seeded": 0,
-        "matched_exact": 0,
+        "seeded": 1,
+        "matched_exact": 1,
         "matched_fallback": 0,
-        "matched_total": 0,
+        "matched_total": 1,
         "missed": 0,
-        "recall": null
+        "recall": 1.0
       },
       "major": {
-        "seeded": 0,
-        "matched_exact": 0,
+        "seeded": 5,
+        "matched_exact": 3,
         "matched_fallback": 0,
-        "matched_total": 0,
-        "missed": 0,
-        "recall": null
+        "matched_total": 3,
+        "missed": 2,
+        "recall": 0.6
       },
       "minor": {
-        "seeded": 0,
+        "seeded": 2,
         "matched_exact": 0,
         "matched_fallback": 0,
         "matched_total": 0,
-        "missed": 0,
-        "recall": null
+        "missed": 2,
+        "recall": 0.0
       },
       "advisory": {
-        "seeded": 0,
+        "seeded": 1,
         "matched_exact": 0,
         "matched_fallback": 0,
         "matched_total": 0,
-        "missed": 0,
-        "recall": null
+        "missed": 1,
+        "recall": 0.0
       }
     },
-    "matches": [],
-    "misses": [],
-    "false_positives": []
-  }
+    "matches": [
+      {
+        "error_id": "ERR-001",
+        "type": "boq_line_arithmetic",
+        "document": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+        "page": 1,
+        "expected_rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "expected_severity": "major",
+        "match_type": "exact_rule_id",
+        "matched_observation_id": "OBS-RUN-2c67e5ea-0069",
+        "matched_rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "matched_category": "arithmetic",
+        "matched_severity": "major",
+        "matched_title": "BOQ arithmetic mismatch on item 1"
+      },
+      {
+        "error_id": "ERR-002",
+        "type": "boq_total_mismatch",
+        "document": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+        "page": 1,
+        "expected_rule_id": "P2-BOQ-TOTAL-MISMATCH",
+        "expected_severity": "major",
+        "match_type": "exact_rule_id",
+        "matched_observation_id": "OBS-RUN-2c67e5ea-0145",
+        "matched_rule_id": "P2-BOQ-TOTAL-MISMATCH",
+        "matched_category": "arithmetic",
+        "matched_severity": "major",
+        "matched_title": "BOQ stated total does not match sum of line amounts"
+      },
+      {
+        "error_id": "ERR-004",
+        "type": "boq_duplicate_code",
+        "document": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+        "page": 1,
+        "expected_rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "expected_severity": "major",
+        "match_type": "exact_rule_id",
+        "matched_observation_id": "OBS-RUN-2c67e5ea-0175",
+        "matched_rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "matched_category": "arithmetic",
+        "matched_severity": "major",
+        "matched_title": "Duplicate BOQ item code 1 with conflicting quantities"
+      },
+      {
+        "error_id": "ERR-009",
+        "type": "struct_missing_in_drawing",
+        "document": "NH 753B TCS -02-09-2026.pdf",
+        "page": 2,
+        "expected_rule_id": "P1-STRUCT-MISSING-IN-DRAWING",
+        "expected_severity": "critical",
+        "match_type": "exact_rule_id",
+        "matched_observation_id": "OBS-RUN-2c67e5ea-0001",
+        "matched_rule_id": "P1-STRUCT-MISSING-IN-DRAWING",
+        "matched_category": "cross_document",
+        "matched_severity": "critical",
+        "matched_title": "Structure B-1 missing from drawings"
+      }
+    ],
+    "misses": [
+      {
+        "error_id": "ERR-003",
+        "type": "unit_mismatch",
+        "document": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+        "page": 1,
+        "expected_rule_id": "P1-UNIT-MISMATCH",
+        "expected_category": "arithmetic",
+        "expected_severity": "minor",
+        "description": "Changed unit on BOQ item 2 in sheet 'Abs-Furniture' from 'Nos' to incompatible unit 'cum'."
+      },
+      {
+        "error_id": "ERR-005",
+        "type": "chainage_typo",
+        "document": "NH 753B Draft DPR (Main Report)-R1.pdf",
+        "page": 9,
+        "expected_rule_id": "P1-CHAINAGE-MISMATCH",
+        "expected_category": "cross_document",
+        "expected_severity": "minor",
+        "description": "Introduced +45 m chainage typo on page 9 of NH 753B Draft DPR (Main Report)-R1.pdf: '116+670' -> '116+715'."
+      },
+      {
+        "error_id": "ERR-006",
+        "type": "structure_count_mismatch",
+        "document": "NH 753B Draft DPR (Main Report)-R1.pdf",
+        "page": 11,
+        "expected_rule_id": "P1-COUNT-MISMATCH",
+        "expected_category": "cross_document",
+        "expected_severity": "major",
+        "description": "Altered stated structure count for 'Major Bridges' on page 11 of NH 753B Draft DPR (Main Report)-R1.pdf from 1 to 3."
+      },
+      {
+        "error_id": "ERR-007",
+        "type": "span_mismatch",
+        "document": "NH 753B Draft DPR (Main Report)-R1.pdf",
+        "page": 33,
+        "expected_rule_id": "P1-SPAN-DIM-MISMATCH",
+        "expected_category": "cross_document",
+        "expected_severity": "major",
+        "description": "Modified span expression on page 33 of NH 753B Draft DPR (Main Report)-R1.pdf: '9x30' -> '9 x 35'."
+      },
+      {
+        "error_id": "ERR-008",
+        "type": "superseded_code_citation",
+        "document": "NH 753B Draft DPR (Main Report)-R1.pdf",
+        "page": 15,
+        "expected_rule_id": "P5-CODE-EDITION-DRIFT",
+        "expected_category": "code_reference",
+        "expected_severity": "advisory",
+        "description": "Replaced code citation 'IRC: SP:19-2020' with superseded edition 'IRC:SP:19-2001' on page 15 of NH 753B Draft DPR (Main Report)-R1.pdf."
+      }
+    ],
+    "false_positives": [
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0002",
+        "rule_id": "P1-STRUCT-MISSING-IN-DRAWING",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p10-t1 missing from drawings",
+        "summary": "Structure p10-t1 is listed in the schedule (p. 10) but is missing from the drawings.",
+        "evidence_ids": [
+          "EV-DOC-454d9e99-00385"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0003",
+        "rule_id": "P1-STRUCT-MISSING-IN-DRAWING",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p11-t2 missing from drawings",
+        "summary": "Structure p11-t2 is listed in the schedule (p. 11) but is missing from the drawings.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-00432"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0004",
+        "rule_id": "P1-STRUCT-MISSING-IN-DRAWING",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p12-t1 missing from drawings",
+        "summary": "Structure p12-t1 is listed in the schedule (p. 12) but is missing from the drawings.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-00458"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0005",
+        "rule_id": "P1-STRUCT-MISSING-IN-DRAWING",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p12-t6 missing from drawings",
+        "summary": "Structure p12-t6 is listed in the schedule (p. 12) but is missing from the drawings.",
+        "evidence_ids": [
+          "EV-DOC-05975464-00519"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0006",
+        "rule_id": "P1-STRUCT-MISSING-IN-DRAWING",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p13-t1 missing from drawings",
+        "summary": "Structure p13-t1 is listed in the schedule (p. 13) but is missing from the drawings.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-00493"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0007",
+        "rule_id": "P1-STRUCT-MISSING-IN-DRAWING",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p13-t3 missing from drawings",
+        "summary": "Structure p13-t3 is listed in the schedule (p. 13) but is missing from the drawings.",
+        "evidence_ids": [
+          "EV-DOC-05975464-00557"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0008",
+        "rule_id": "P1-STRUCT-MISSING-IN-DRAWING",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p14-t1 missing from drawings",
+        "summary": "Structure p14-t1 is listed in the schedule (p. 14) but is missing from the drawings.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-00541"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0009",
+        "rule_id": "P1-STRUCT-MISSING-IN-DRAWING",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p21-t1 missing from drawings",
+        "summary": "Structure p21-t1 is listed in the schedule (p. 21) but is missing from the drawings.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-00888"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0010",
+        "rule_id": "P1-STRUCT-MISSING-IN-DRAWING",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p21-t2 missing from drawings",
+        "summary": "Structure p21-t2 is listed in the schedule (p. 21) but is missing from the drawings.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-00907"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0011",
+        "rule_id": "P1-STRUCT-MISSING-IN-DRAWING",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p22-t1 missing from drawings",
+        "summary": "Structure p22-t1 is listed in the schedule (p. 22) but is missing from the drawings.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-00947"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0012",
+        "rule_id": "P1-STRUCT-MISSING-IN-DRAWING",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p23-t1 missing from drawings",
+        "summary": "Structure p23-t1 is listed in the schedule (p. 23) but is missing from the drawings.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-01006"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0013",
+        "rule_id": "P1-STRUCT-MISSING-IN-DRAWING",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p27-t1 missing from drawings",
+        "summary": "Structure p27-t1 is listed in the schedule (p. 27) but is missing from the drawings.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-01150"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0014",
+        "rule_id": "P1-STRUCT-MISSING-IN-DRAWING",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p34-t1 missing from drawings",
+        "summary": "Structure p34-t1 is listed in the schedule (p. 34) but is missing from the drawings.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-01512"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0015",
+        "rule_id": "P1-STRUCT-MISSING-IN-DRAWING",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p35-t1 missing from drawings",
+        "summary": "Structure p35-t1 is listed in the schedule (p. 35) but is missing from the drawings.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-01548"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0016",
+        "rule_id": "P1-STRUCT-MISSING-IN-DRAWING",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p38-t1 missing from drawings",
+        "summary": "Structure p38-t1 is listed in the schedule (p. 38) but is missing from the drawings.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-01711"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0017",
+        "rule_id": "P1-STRUCT-MISSING-IN-DRAWING",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p39-t1 missing from drawings",
+        "summary": "Structure p39-t1 is listed in the schedule (p. 39) but is missing from the drawings.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-01745"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0018",
+        "rule_id": "P1-STRUCT-MISSING-IN-DRAWING",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p40-t1 missing from drawings",
+        "summary": "Structure p40-t1 is listed in the schedule (p. 40) but is missing from the drawings.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-01788"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0019",
+        "rule_id": "P1-STRUCT-MISSING-IN-DRAWING",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p41-t3 missing from drawings",
+        "summary": "Structure p41-t3 is listed in the schedule (p. 41) but is missing from the drawings.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-01834"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0020",
+        "rule_id": "P1-STRUCT-MISSING-IN-DRAWING",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p49-t1 missing from drawings",
+        "summary": "Structure p49-t1 is listed in the schedule (p. 49) but is missing from the drawings.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-02175"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0021",
+        "rule_id": "P1-STRUCT-MISSING-IN-DRAWING",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p50-t1 missing from drawings",
+        "summary": "Structure p50-t1 is listed in the schedule (p. 50) but is missing from the drawings.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-02275"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0022",
+        "rule_id": "P1-STRUCT-MISSING-IN-DRAWING",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p51-t1 missing from drawings",
+        "summary": "Structure p51-t1 is listed in the schedule (p. 51) but is missing from the drawings.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-02378"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0023",
+        "rule_id": "P1-STRUCT-MISSING-IN-DRAWING",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p52-t1 missing from drawings",
+        "summary": "Structure p52-t1 is listed in the schedule (p. 52) but is missing from the drawings.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-02481"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0024",
+        "rule_id": "P1-STRUCT-MISSING-IN-DRAWING",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p53-t1 missing from drawings",
+        "summary": "Structure p53-t1 is listed in the schedule (p. 53) but is missing from the drawings.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-02584"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0025",
+        "rule_id": "P1-STRUCT-MISSING-IN-DRAWING",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p54-t1 missing from drawings",
+        "summary": "Structure p54-t1 is listed in the schedule (p. 54) but is missing from the drawings.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-02687"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0026",
+        "rule_id": "P1-STRUCT-MISSING-IN-DRAWING",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p55-t1 missing from drawings",
+        "summary": "Structure p55-t1 is listed in the schedule (p. 55) but is missing from the drawings.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-02762"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0027",
+        "rule_id": "P1-STRUCT-MISSING-IN-DRAWING",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p6-t2 missing from drawings",
+        "summary": "Structure p6-t2 is listed in the schedule (p. 6) but is missing from the drawings.",
+        "evidence_ids": [
+          "EV-DOC-454d9e99-00221"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0028",
+        "rule_id": "P1-STRUCT-MISSING-IN-DRAWING",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p7-t3 missing from drawings",
+        "summary": "Structure p7-t3 is listed in the schedule (p. 7) but is missing from the drawings.",
+        "evidence_ids": [
+          "EV-DOC-454d9e99-00268"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0029",
+        "rule_id": "P1-STRUCT-MISSING-IN-DRAWING",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p8-t1 missing from drawings",
+        "summary": "Structure p8-t1 is listed in the schedule (p. 8) but is missing from the drawings.",
+        "evidence_ids": [
+          "EV-DOC-454d9e99-00317"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0030",
+        "rule_id": "P1-STRUCT-MISSING-IN-DRAWING",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p8-t4 missing from drawings",
+        "summary": "Structure p8-t4 is listed in the schedule (p. 8) but is missing from the drawings.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-00295"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0031",
+        "rule_id": "P1-STRUCT-MISSING-IN-DRAWING",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p9-t1 missing from drawings",
+        "summary": "Structure p9-t1 is listed in the schedule (p. 9) but is missing from the drawings.",
+        "evidence_ids": [
+          "EV-DOC-454d9e99-00367",
+          "EV-DOC-085965a8-00317"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0032",
+        "rule_id": "P1-STRUCT-MISSING-IN-DRAWING",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p9-t5 missing from drawings",
+        "summary": "Structure p9-t5 is listed in the schedule (p. 9) but is missing from the drawings.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-00340"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0033",
+        "rule_id": "P1-STRUCT-MISSING-IN-DRAWING",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure VUP-20 missing from drawings",
+        "summary": "Structure VUP-20 (Vehicular Underpass) is listed in the schedule (p. 12) but is missing from the drawings.",
+        "evidence_ids": [
+          "EV-DOC-05975464-00492"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0034",
+        "rule_id": "P1-STRUCT-MISSING-IN-TEXT",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure B-1 missing from DPR text",
+        "summary": "Structure B-1 is listed in the schedule (p. 3) but is missing from the DPR text.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-00071"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0035",
+        "rule_id": "P1-STRUCT-MISSING-IN-TEXT",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p10-t1 missing from DPR text",
+        "summary": "Structure p10-t1 is listed in the schedule (p. 10) but is missing from the DPR text.",
+        "evidence_ids": [
+          "EV-DOC-454d9e99-00385"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0036",
+        "rule_id": "P1-STRUCT-MISSING-IN-TEXT",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p11-t2 missing from DPR text",
+        "summary": "Structure p11-t2 is listed in the schedule (p. 11) but is missing from the DPR text.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-00432"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0037",
+        "rule_id": "P1-STRUCT-MISSING-IN-TEXT",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p12-t1 missing from DPR text",
+        "summary": "Structure p12-t1 is listed in the schedule (p. 12) but is missing from the DPR text.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-00458"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0038",
+        "rule_id": "P1-STRUCT-MISSING-IN-TEXT",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p12-t6 missing from DPR text",
+        "summary": "Structure p12-t6 is listed in the schedule (p. 12) but is missing from the DPR text.",
+        "evidence_ids": [
+          "EV-DOC-05975464-00519"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0039",
+        "rule_id": "P1-STRUCT-MISSING-IN-TEXT",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p13-t1 missing from DPR text",
+        "summary": "Structure p13-t1 is listed in the schedule (p. 13) but is missing from the DPR text.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-00493"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0040",
+        "rule_id": "P1-STRUCT-MISSING-IN-TEXT",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p13-t3 missing from DPR text",
+        "summary": "Structure p13-t3 is listed in the schedule (p. 13) but is missing from the DPR text.",
+        "evidence_ids": [
+          "EV-DOC-05975464-00557"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0041",
+        "rule_id": "P1-STRUCT-MISSING-IN-TEXT",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p14-t1 missing from DPR text",
+        "summary": "Structure p14-t1 is listed in the schedule (p. 14) but is missing from the DPR text.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-00541"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0042",
+        "rule_id": "P1-STRUCT-MISSING-IN-TEXT",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p21-t1 missing from DPR text",
+        "summary": "Structure p21-t1 is listed in the schedule (p. 21) but is missing from the DPR text.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-00888"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0043",
+        "rule_id": "P1-STRUCT-MISSING-IN-TEXT",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p21-t2 missing from DPR text",
+        "summary": "Structure p21-t2 is listed in the schedule (p. 21) but is missing from the DPR text.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-00907"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0044",
+        "rule_id": "P1-STRUCT-MISSING-IN-TEXT",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p22-t1 missing from DPR text",
+        "summary": "Structure p22-t1 is listed in the schedule (p. 22) but is missing from the DPR text.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-00947"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0045",
+        "rule_id": "P1-STRUCT-MISSING-IN-TEXT",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p23-t1 missing from DPR text",
+        "summary": "Structure p23-t1 is listed in the schedule (p. 23) but is missing from the DPR text.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-01006"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0046",
+        "rule_id": "P1-STRUCT-MISSING-IN-TEXT",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p27-t1 missing from DPR text",
+        "summary": "Structure p27-t1 is listed in the schedule (p. 27) but is missing from the DPR text.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-01150"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0047",
+        "rule_id": "P1-STRUCT-MISSING-IN-TEXT",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p34-t1 missing from DPR text",
+        "summary": "Structure p34-t1 is listed in the schedule (p. 34) but is missing from the DPR text.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-01512"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0048",
+        "rule_id": "P1-STRUCT-MISSING-IN-TEXT",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p35-t1 missing from DPR text",
+        "summary": "Structure p35-t1 is listed in the schedule (p. 35) but is missing from the DPR text.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-01548"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0049",
+        "rule_id": "P1-STRUCT-MISSING-IN-TEXT",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p38-t1 missing from DPR text",
+        "summary": "Structure p38-t1 is listed in the schedule (p. 38) but is missing from the DPR text.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-01711"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0050",
+        "rule_id": "P1-STRUCT-MISSING-IN-TEXT",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p39-t1 missing from DPR text",
+        "summary": "Structure p39-t1 is listed in the schedule (p. 39) but is missing from the DPR text.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-01745"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0051",
+        "rule_id": "P1-STRUCT-MISSING-IN-TEXT",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p40-t1 missing from DPR text",
+        "summary": "Structure p40-t1 is listed in the schedule (p. 40) but is missing from the DPR text.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-01788"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0052",
+        "rule_id": "P1-STRUCT-MISSING-IN-TEXT",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p41-t3 missing from DPR text",
+        "summary": "Structure p41-t3 is listed in the schedule (p. 41) but is missing from the DPR text.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-01834"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0053",
+        "rule_id": "P1-STRUCT-MISSING-IN-TEXT",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p49-t1 missing from DPR text",
+        "summary": "Structure p49-t1 is listed in the schedule (p. 49) but is missing from the DPR text.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-02175"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0054",
+        "rule_id": "P1-STRUCT-MISSING-IN-TEXT",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p50-t1 missing from DPR text",
+        "summary": "Structure p50-t1 is listed in the schedule (p. 50) but is missing from the DPR text.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-02275"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0055",
+        "rule_id": "P1-STRUCT-MISSING-IN-TEXT",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p51-t1 missing from DPR text",
+        "summary": "Structure p51-t1 is listed in the schedule (p. 51) but is missing from the DPR text.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-02378"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0056",
+        "rule_id": "P1-STRUCT-MISSING-IN-TEXT",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p52-t1 missing from DPR text",
+        "summary": "Structure p52-t1 is listed in the schedule (p. 52) but is missing from the DPR text.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-02481"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0057",
+        "rule_id": "P1-STRUCT-MISSING-IN-TEXT",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p53-t1 missing from DPR text",
+        "summary": "Structure p53-t1 is listed in the schedule (p. 53) but is missing from the DPR text.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-02584"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0058",
+        "rule_id": "P1-STRUCT-MISSING-IN-TEXT",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p54-t1 missing from DPR text",
+        "summary": "Structure p54-t1 is listed in the schedule (p. 54) but is missing from the DPR text.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-02687"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0059",
+        "rule_id": "P1-STRUCT-MISSING-IN-TEXT",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p55-t1 missing from DPR text",
+        "summary": "Structure p55-t1 is listed in the schedule (p. 55) but is missing from the DPR text.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-02762"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0060",
+        "rule_id": "P1-STRUCT-MISSING-IN-TEXT",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p6-t2 missing from DPR text",
+        "summary": "Structure p6-t2 is listed in the schedule (p. 6) but is missing from the DPR text.",
+        "evidence_ids": [
+          "EV-DOC-454d9e99-00221"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0061",
+        "rule_id": "P1-STRUCT-MISSING-IN-TEXT",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p7-t3 missing from DPR text",
+        "summary": "Structure p7-t3 is listed in the schedule (p. 7) but is missing from the DPR text.",
+        "evidence_ids": [
+          "EV-DOC-454d9e99-00268"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0062",
+        "rule_id": "P1-STRUCT-MISSING-IN-TEXT",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p8-t1 missing from DPR text",
+        "summary": "Structure p8-t1 is listed in the schedule (p. 8) but is missing from the DPR text.",
+        "evidence_ids": [
+          "EV-DOC-454d9e99-00317"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0063",
+        "rule_id": "P1-STRUCT-MISSING-IN-TEXT",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p8-t4 missing from DPR text",
+        "summary": "Structure p8-t4 is listed in the schedule (p. 8) but is missing from the DPR text.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-00295"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0064",
+        "rule_id": "P1-STRUCT-MISSING-IN-TEXT",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p9-t1 missing from DPR text",
+        "summary": "Structure p9-t1 is listed in the schedule (p. 9) but is missing from the DPR text.",
+        "evidence_ids": [
+          "EV-DOC-454d9e99-00367",
+          "EV-DOC-085965a8-00317"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0065",
+        "rule_id": "P1-STRUCT-MISSING-IN-TEXT",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p9-t5 missing from DPR text",
+        "summary": "Structure p9-t5 is listed in the schedule (p. 9) but is missing from the DPR text.",
+        "evidence_ids": [
+          "EV-DOC-085965a8-00340"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0066",
+        "rule_id": "P1-STRUCT-MISSING-IN-TEXT",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure VUP-20 missing from DPR text",
+        "summary": "Structure VUP-20 (Vehicular Underpass) is listed in the schedule (p. 12) but is missing from the DPR text.",
+        "evidence_ids": [
+          "EV-DOC-05975464-00492"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0068",
+        "rule_id": "P1-STRUCT-MISSING-IN-SCHEDULE",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure p33-t1 missing from schedule",
+        "summary": "Structure p33-t1 appears in DPR text (p. 33) but is missing from the schedule. Source reference: p. 2 (text), p. 4 (text).",
+        "evidence_ids": [
+          "EV-DOC-c5445e64-01017",
+          "EV-DOC-454d9e99-00048",
+          "EV-DOC-454d9e99-00149",
+          "EV-DOC-454d9e99-00230",
+          "EV-DOC-454d9e99-00233",
+          "EV-DOC-454d9e99-00235",
+          "EV-DOC-454d9e99-00237",
+          "EV-DOC-454d9e99-00271",
+          "EV-DOC-454d9e99-00273",
+          "EV-DOC-454d9e99-00319",
+          "EV-DOC-454d9e99-00398",
+          "EV-DOC-454d9e99-00400",
+          "EV-DOC-454d9e99-00402",
+          "EV-DOC-454d9e99-00404",
+          "EV-DOC-454d9e99-00412",
+          "EV-DOC-085965a8-00005",
+          "EV-DOC-085965a8-00008",
+          "EV-DOC-085965a8-00012",
+          "EV-DOC-085965a8-00074",
+          "EV-DOC-085965a8-00100",
+          "EV-DOC-085965a8-00162",
+          "EV-DOC-085965a8-00186",
+          "EV-DOC-085965a8-00188",
+          "EV-DOC-085965a8-00190",
+          "EV-DOC-085965a8-00192",
+          "EV-DOC-085965a8-00197",
+          "EV-DOC-085965a8-00230",
+          "EV-DOC-085965a8-00237",
+          "EV-DOC-085965a8-00242",
+          "EV-DOC-085965a8-00251",
+          "EV-DOC-085965a8-00308",
+          "EV-DOC-085965a8-00434",
+          "EV-DOC-085965a8-00435",
+          "EV-DOC-085965a8-00469",
+          "EV-DOC-085965a8-00470",
+          "EV-DOC-085965a8-00525",
+          "EV-DOC-085965a8-00527",
+          "EV-DOC-085965a8-00528",
+          "EV-DOC-085965a8-00567",
+          "EV-DOC-085965a8-00969",
+          "EV-DOC-085965a8-00973",
+          "EV-DOC-085965a8-01023",
+          "EV-DOC-085965a8-01056",
+          "EV-DOC-085965a8-01064",
+          "EV-DOC-085965a8-01086",
+          "EV-DOC-085965a8-01089",
+          "EV-DOC-085965a8-01097",
+          "EV-DOC-085965a8-01102",
+          "EV-DOC-085965a8-01134",
+          "EV-DOC-085965a8-01434",
+          "EV-DOC-085965a8-01448",
+          "EV-DOC-085965a8-01489",
+          "EV-DOC-085965a8-01514",
+          "EV-DOC-085965a8-01562",
+          "EV-DOC-085965a8-01611",
+          "EV-DOC-085965a8-01659",
+          "EV-DOC-085965a8-01747",
+          "EV-DOC-085965a8-01840",
+          "EV-DOC-085965a8-01886",
+          "EV-DOC-085965a8-01915",
+          "EV-DOC-085965a8-01923",
+          "EV-DOC-085965a8-01925",
+          "EV-DOC-085965a8-01960",
+          "EV-DOC-085965a8-02133",
+          "EV-DOC-085965a8-02134",
+          "EV-DOC-085965a8-02872",
+          "EV-DOC-085965a8-02876",
+          "EV-DOC-085965a8-02879",
+          "EV-DOC-9fb3e8f7-00160",
+          "EV-DOC-9fb3e8f7-00177",
+          "EV-DOC-9fb3e8f7-00196"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0070",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 1",
+        "summary": "BOQ item 1 (p. 1) states amount 223.89 for quantity 223.89 at rate 27090, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00952"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0071",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 1",
+        "summary": "BOQ item 1 (p. 1) states amount 54211.2 for quantity 54211.2 at rate 62.06, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-01323"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0072",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 1",
+        "summary": "BOQ item 1 (p. 1) states amount 28296 for quantity 28296 at rate 335.43, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-01396"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0073",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 1",
+        "summary": "BOQ item 1 (p. 1) states amount 7 for quantity 7 at rate 751906, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-01569"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0074",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 1",
+        "summary": "BOQ item 1 (p. 1) states amount 7 for quantity 7 at rate 751906, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-01570"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0075",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 1",
+        "summary": "BOQ item 1 (p. 1) states amount 7 for quantity 2 at rate 6, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-02114"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0076",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 1",
+        "summary": "BOQ item 1 (p. 1) states amount 79147 for quantity 79147 at rate 71.16, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-02115"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0077",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 1",
+        "summary": "BOQ item 1 (p. 1) states amount 8 for quantity 2 at rate 5, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-03887"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0078",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 1",
+        "summary": "BOQ item 1 (p. 1) states amount 23170 for quantity 23170 at rate 234.67, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-03890"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0079",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 1",
+        "summary": "BOQ item 1 (p. 1) states amount 8 for quantity 2 at rate 5, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-16092"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0080",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 1",
+        "summary": "BOQ item 1 (p. 1) states amount 8 for quantity 2 at rate 5, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-16315"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0081",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 10",
+        "summary": "BOQ item 10 (p. 1) states amount 2422.37 for quantity 2422.37 at rate 1825.12, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-01087"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0082",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 10",
+        "summary": "BOQ item 10 (p. 1) states amount 4050.93 for quantity 4050.93 at rate 1425, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-01406"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0083",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 10",
+        "summary": "BOQ item 10 (p. 1) states amount 814 for quantity 814 at rate 9871.14, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-01601"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0084",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 10",
+        "summary": "BOQ item 10 (p. 1) states amount 44889 for quantity 44889 at rate 571.5, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-03913"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0085",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 10",
+        "summary": "BOQ item 10 (p. 1) states amount 44889 for quantity 44889 at rate 571.5, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-03914"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0086",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 11",
+        "summary": "BOQ item 11 (p. 1) states amount 31607.6 for quantity 31607.6 at rate 37.11, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-01088"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0087",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 11",
+        "summary": "BOQ item 11 (p. 1) states amount 75524.1 for quantity 75524.1 at rate 67.31, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-01407"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0088",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 12",
+        "summary": "BOQ item 12 (p. 1) states amount 5664.31 for quantity 5664.31 at rate 4995.4, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-01408"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0089",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 13",
+        "summary": "BOQ item 13 (p. 1) states amount 999924 for quantity 999924 at rate 11.41, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00551"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0090",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 14",
+        "summary": "BOQ item 14 (p. 1) states amount 39997 for quantity 39997 at rate 9871.14, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00552"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0091",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 15",
+        "summary": "BOQ item 15 (p. 1) states amount 1553.6 for quantity 1553.6 at rate 9871.14, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-01092"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0092",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 16",
+        "summary": "BOQ item 16 (p. 1) states amount 3360 for quantity 3360 at rate 3104.17, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00554"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0093",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 17",
+        "summary": "BOQ item 17 (p. 1) states amount 6720 for quantity 6720 at rate 7689.32, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00555"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0094",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 2",
+        "summary": "BOQ item 2 (p. 1) states amount 582907 for quantity 582907 at rate 42.48, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00540"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0095",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 2",
+        "summary": "BOQ item 2 (p. 1) states amount 371235 for quantity 371235 at rate 42.48, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-01079"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0096",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 2",
+        "summary": "BOQ item 2 (p. 1) states amount 10330 for quantity 10330 at rate 4995.4, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-01324"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0097",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 2",
+        "summary": "BOQ item 2 (p. 1) states amount 1060 for quantity 1060 at rate 29093.6, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-01757"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0098",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 2",
+        "summary": "BOQ item 2 (p. 1) states amount 1060 for quantity 1060 at rate 29093.6, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-01758"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0099",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 2",
+        "summary": "BOQ item 2 (p. 1) states amount 2196.99 for quantity 2196.99 at rate 4995.4, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-02080"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0100",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 2",
+        "summary": "BOQ item 2 (p. 1) states amount 5948 for quantity 5948 at rate 4995.4, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-02119"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0101",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 2",
+        "summary": "BOQ item 2 (p. 1) states amount 1325 for quantity 1325 cum at rate 4995.4, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-02424"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0102",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 3",
+        "summary": "BOQ item 3 (p. 1) states amount 698555 for quantity 698555 at rate 71.84, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00541"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0103",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 3",
+        "summary": "BOQ item 3 (p. 1) states amount 334112 for quantity 334112 at rate 47.6, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-01080"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0104",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 3",
+        "summary": "BOQ item 3 (p. 1) states amount 30739.1 for quantity 30739.1 at rate 6101.1, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-01325"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0105",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 3",
+        "summary": "BOQ item 3 (p. 1) states amount 134.35 for quantity 134.35 at rate 84387.2, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-02023"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0106",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 3",
+        "summary": "BOQ item 3 (p. 1) states amount 927 for quantity 927 at rate 1561.09, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-02081"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0107",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 3",
+        "summary": "BOQ item 3 (p. 1) states amount 49275 for quantity 49275 at rate 6144.47, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-02120"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0108",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 3",
+        "summary": "BOQ item 3 (p. 1) states amount 129358 for quantity 129358 sqm at rate 1738.03, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-02425"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0109",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 3",
+        "summary": "BOQ item 3 (p. 1) states amount 889 for quantity 889 at rate 11355, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-03936"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0110",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 4",
+        "summary": "BOQ item 4 (p. 1) states amount -86398.6 for quantity -86398.6 at rate 148.77, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-01081"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0111",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 4",
+        "summary": "BOQ item 4 (p. 1) states amount 5325 for quantity 5325 at rate 3242.53, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-01400"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0112",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 4",
+        "summary": "BOQ item 4 (p. 1) states amount 2287.5 for quantity 2287.5 at rate 1811.39, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-01595"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0113",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 4",
+        "summary": "BOQ item 4 (p. 1) states amount 8061 for quantity 8061 at rate 1561.09, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-02024"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0114",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 4",
+        "summary": "BOQ item 4 (p. 1) states amount 2710.12 for quantity 2710.12 at rate 86052.1, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-02121"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0115",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 4",
+        "summary": "BOQ item 4 (p. 1) states amount 264558 for quantity 264558 sqm at rate 664, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-02426"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0116",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 4",
+        "summary": "BOQ item 4 (p. 1) states amount 2477.37 for quantity 2477.37 at rate 68210, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-16621"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0117",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 4",
+        "summary": "BOQ item 4 (p. 1) states amount 2477.37 for quantity 2477.37 at rate 68210, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-16622"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0118",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 5",
+        "summary": "BOQ item 5 (p. 1) states amount 591267 for quantity 591267 at rate 148.77, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00543"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0119",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 5",
+        "summary": "BOQ item 5 (p. 1) states amount 1005.9 for quantity 1005.9 at rate 4738, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00932"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0120",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 5",
+        "summary": "BOQ item 5 (p. 1) states amount 1005.9 for quantity 1005.9 at rate 4738, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00933"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0121",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 5",
+        "summary": "BOQ item 5 (p. 1) states amount 1005.9 for quantity 1005.9 at rate 4738, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00934"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0122",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 5",
+        "summary": "BOQ item 5 (p. 1) states amount 135222 for quantity 135222 at rate 168.24, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-01082"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0123",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 5",
+        "summary": "BOQ item 5 (p. 1) states amount 67169.6 for quantity 67169.6 cum at rate 1561.09, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-02427"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0124",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 6",
+        "summary": "BOQ item 6 (p. 1) states amount 2011.8 for quantity 2011.8 at rate 9031, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00935"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0125",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 6",
+        "summary": "BOQ item 6 (p. 1) states amount 2011.8 for quantity 2011.8 at rate 9031, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00936"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0126",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 6",
+        "summary": "BOQ item 6 (p. 1) states amount 36015.5 for quantity 36015.5 at rate 1809.05, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-01083"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0127",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 6",
+        "summary": "BOQ item 6 (p. 1) states amount 28378 for quantity 28378 at rate 1028.35, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-01402"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0128",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 6",
+        "summary": "BOQ item 6 (p. 1) states amount 31449 for quantity 31449 at rate 1561.09, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-02123"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0129",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 6",
+        "summary": "BOQ item 6 (p. 1) states amount 578446 for quantity 578446 cum at rate 271.24, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-02428"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0130",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 7",
+        "summary": "BOQ item 7 (p. 1) states amount 660856 for quantity 660856 at rate 168.24, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00545"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0131",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 7",
+        "summary": "BOQ item 7 (p. 1) states amount 39200.7 for quantity 39200.7 at rate 1811.39, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-01084"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0132",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 7",
+        "summary": "BOQ item 7 (p. 1) states amount 48199.4 for quantity 48199.4 at rate 2126.04, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-01403"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0133",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 7",
+        "summary": "BOQ item 7 (p. 1) states amount 573790 for quantity 573790 cum at rate 168.24, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-02429"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0134",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 7",
+        "summary": "BOQ item 7 (p. 1) states amount 607.5 for quantity 607.5 at rate 14017, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-03904"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0135",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 7",
+        "summary": "BOQ item 7 (p. 1) states amount 607.5 for quantity 607.5 at rate 14017, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-03905"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0136",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 7",
+        "summary": "BOQ item 7 (p. 1) states amount 607.5 for quantity 607.5 at rate 14017, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-03906"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0137",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 8",
+        "summary": "BOQ item 8 (p. 1) states amount 239392 for quantity 239392 at rate 1811.39, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00546"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0138",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 8",
+        "summary": "BOQ item 8 (p. 1) states amount 30604.6 for quantity 30604.6 at rate 3104.17, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-01085"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0139",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 8",
+        "summary": "BOQ item 8 (p. 1) states amount 25230 for quantity 25230 m at rate 12957.2, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-02430"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0140",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 9",
+        "summary": "BOQ item 9 (p. 1) states amount 261753 for quantity 261753 at rate 1825.12, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00547"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0141",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item 9",
+        "summary": "BOQ item 9 (p. 1) states amount 46927 for quantity 46927 at rate 7689.32, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-01086"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0142",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item Abs-Lighting:r6",
+        "summary": "BOQ item Abs-Lighting:r6 (p. 1) states amount 88 for quantity 88 at rate 18393.1, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-01755"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0143",
+        "rule_id": "P2-BOQ-LINE-ARITHMETIC",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ arithmetic mismatch on item Abs-Lighting:r8",
+        "summary": "BOQ item Abs-Lighting:r8 (p. 1) states amount 972 for quantity 972 at rate 34545.9, differing from quantity x rate beyond the 0.5% or Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-01756"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0144",
+        "rule_id": "P2-BOQ-TOTAL-MISMATCH",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ stated total does not match sum of line amounts",
+        "summary": "Stated BOQ total 2 (p. 58) does not equal the sum of BOQ line amounts within the Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-c5445e64-02156",
+          "EV-DOC-c5445e64-02143",
+          "EV-DOC-c5445e64-02144",
+          "EV-DOC-c5445e64-02146",
+          "EV-DOC-c5445e64-02147",
+          "EV-DOC-c5445e64-02148",
+          "EV-DOC-c5445e64-02149",
+          "EV-DOC-c5445e64-02150",
+          "EV-DOC-c5445e64-02152",
+          "EV-DOC-c5445e64-02153",
+          "EV-DOC-c5445e64-02154",
+          "EV-DOC-c5445e64-02155",
+          "EV-DOC-c5445e64-02157",
+          "EV-DOC-c5445e64-02158",
+          "EV-DOC-c5445e64-02159",
+          "EV-DOC-c5445e64-02160"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0146",
+        "rule_id": "P2-BOQ-TOTAL-MISMATCH",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ stated total does not match sum of line amounts",
+        "summary": "Stated BOQ total 0 (p. 1) does not equal the sum of BOQ line amounts within the Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00115",
+          "EV-DOC-e4695809-00096",
+          "EV-DOC-e4695809-00097",
+          "EV-DOC-e4695809-00098",
+          "EV-DOC-e4695809-00099",
+          "EV-DOC-e4695809-00103",
+          "EV-DOC-e4695809-00106",
+          "EV-DOC-e4695809-00107",
+          "EV-DOC-e4695809-00108",
+          "EV-DOC-e4695809-00110",
+          "EV-DOC-e4695809-00111",
+          "EV-DOC-e4695809-00112",
+          "EV-DOC-e4695809-00133",
+          "EV-DOC-e4695809-00134",
+          "EV-DOC-e4695809-00135",
+          "EV-DOC-e4695809-00136"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0147",
+        "rule_id": "P2-BOQ-TOTAL-MISMATCH",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ stated total does not match sum of line amounts",
+        "summary": "Stated BOQ total 790.08 (p. 1) does not equal the sum of BOQ line amounts within the Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00117",
+          "EV-DOC-e4695809-00096",
+          "EV-DOC-e4695809-00097",
+          "EV-DOC-e4695809-00098",
+          "EV-DOC-e4695809-00099",
+          "EV-DOC-e4695809-00103",
+          "EV-DOC-e4695809-00106",
+          "EV-DOC-e4695809-00107",
+          "EV-DOC-e4695809-00108",
+          "EV-DOC-e4695809-00110",
+          "EV-DOC-e4695809-00111",
+          "EV-DOC-e4695809-00112",
+          "EV-DOC-e4695809-00133",
+          "EV-DOC-e4695809-00134",
+          "EV-DOC-e4695809-00135",
+          "EV-DOC-e4695809-00136"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0148",
+        "rule_id": "P2-BOQ-TOTAL-MISMATCH",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ stated total does not match sum of line amounts",
+        "summary": "Stated BOQ total 790.08 (p. 1) does not equal the sum of BOQ line amounts within the Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00118",
+          "EV-DOC-e4695809-00096",
+          "EV-DOC-e4695809-00097",
+          "EV-DOC-e4695809-00098",
+          "EV-DOC-e4695809-00099",
+          "EV-DOC-e4695809-00103",
+          "EV-DOC-e4695809-00106",
+          "EV-DOC-e4695809-00107",
+          "EV-DOC-e4695809-00108",
+          "EV-DOC-e4695809-00110",
+          "EV-DOC-e4695809-00111",
+          "EV-DOC-e4695809-00112",
+          "EV-DOC-e4695809-00133",
+          "EV-DOC-e4695809-00134",
+          "EV-DOC-e4695809-00135",
+          "EV-DOC-e4695809-00136"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0149",
+        "rule_id": "P2-BOQ-TOTAL-MISMATCH",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ stated total does not match sum of line amounts",
+        "summary": "Stated BOQ total 1014.22 (p. 1) does not equal the sum of BOQ line amounts within the Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00121",
+          "EV-DOC-e4695809-00096",
+          "EV-DOC-e4695809-00097",
+          "EV-DOC-e4695809-00098",
+          "EV-DOC-e4695809-00099",
+          "EV-DOC-e4695809-00103",
+          "EV-DOC-e4695809-00106",
+          "EV-DOC-e4695809-00107",
+          "EV-DOC-e4695809-00108",
+          "EV-DOC-e4695809-00110",
+          "EV-DOC-e4695809-00111",
+          "EV-DOC-e4695809-00112",
+          "EV-DOC-e4695809-00133",
+          "EV-DOC-e4695809-00134",
+          "EV-DOC-e4695809-00135",
+          "EV-DOC-e4695809-00136"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0150",
+        "rule_id": "P2-BOQ-TOTAL-MISMATCH",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ stated total does not match sum of line amounts",
+        "summary": "Stated BOQ total 991.62 (p. 1) does not equal the sum of BOQ line amounts within the Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00123",
+          "EV-DOC-e4695809-00096",
+          "EV-DOC-e4695809-00097",
+          "EV-DOC-e4695809-00098",
+          "EV-DOC-e4695809-00099",
+          "EV-DOC-e4695809-00103",
+          "EV-DOC-e4695809-00106",
+          "EV-DOC-e4695809-00107",
+          "EV-DOC-e4695809-00108",
+          "EV-DOC-e4695809-00110",
+          "EV-DOC-e4695809-00111",
+          "EV-DOC-e4695809-00112",
+          "EV-DOC-e4695809-00133",
+          "EV-DOC-e4695809-00134",
+          "EV-DOC-e4695809-00135",
+          "EV-DOC-e4695809-00136"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0151",
+        "rule_id": "P2-BOQ-TOTAL-MISMATCH",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ stated total does not match sum of line amounts",
+        "summary": "Stated BOQ total 1064.34 (p. 1) does not equal the sum of BOQ line amounts within the Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00127",
+          "EV-DOC-e4695809-00096",
+          "EV-DOC-e4695809-00097",
+          "EV-DOC-e4695809-00098",
+          "EV-DOC-e4695809-00099",
+          "EV-DOC-e4695809-00103",
+          "EV-DOC-e4695809-00106",
+          "EV-DOC-e4695809-00107",
+          "EV-DOC-e4695809-00108",
+          "EV-DOC-e4695809-00110",
+          "EV-DOC-e4695809-00111",
+          "EV-DOC-e4695809-00112",
+          "EV-DOC-e4695809-00133",
+          "EV-DOC-e4695809-00134",
+          "EV-DOC-e4695809-00135",
+          "EV-DOC-e4695809-00136"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0152",
+        "rule_id": "P2-BOQ-TOTAL-MISMATCH",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ stated total does not match sum of line amounts",
+        "summary": "Stated BOQ total 83.62 (p. 1) does not equal the sum of BOQ line amounts within the Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00132",
+          "EV-DOC-e4695809-00096",
+          "EV-DOC-e4695809-00097",
+          "EV-DOC-e4695809-00098",
+          "EV-DOC-e4695809-00099",
+          "EV-DOC-e4695809-00103",
+          "EV-DOC-e4695809-00106",
+          "EV-DOC-e4695809-00107",
+          "EV-DOC-e4695809-00108",
+          "EV-DOC-e4695809-00110",
+          "EV-DOC-e4695809-00111",
+          "EV-DOC-e4695809-00112",
+          "EV-DOC-e4695809-00133",
+          "EV-DOC-e4695809-00134",
+          "EV-DOC-e4695809-00135",
+          "EV-DOC-e4695809-00136"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0153",
+        "rule_id": "P2-BOQ-TOTAL-MISMATCH",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ stated total does not match sum of line amounts",
+        "summary": "Stated BOQ total 1252.58 (p. 1) does not equal the sum of BOQ line amounts within the Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00137",
+          "EV-DOC-e4695809-00096",
+          "EV-DOC-e4695809-00097",
+          "EV-DOC-e4695809-00098",
+          "EV-DOC-e4695809-00099",
+          "EV-DOC-e4695809-00103",
+          "EV-DOC-e4695809-00106",
+          "EV-DOC-e4695809-00107",
+          "EV-DOC-e4695809-00108",
+          "EV-DOC-e4695809-00110",
+          "EV-DOC-e4695809-00111",
+          "EV-DOC-e4695809-00112",
+          "EV-DOC-e4695809-00133",
+          "EV-DOC-e4695809-00134",
+          "EV-DOC-e4695809-00135",
+          "EV-DOC-e4695809-00136"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0154",
+        "rule_id": "P2-BOQ-TOTAL-MISMATCH",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ stated total does not match sum of line amounts",
+        "summary": "Stated BOQ total 851 (p. 1) does not equal the sum of BOQ line amounts within the Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00164",
+          "EV-DOC-e4695809-00147",
+          "EV-DOC-e4695809-00148",
+          "EV-DOC-e4695809-00149",
+          "EV-DOC-e4695809-00150",
+          "EV-DOC-e4695809-00154",
+          "EV-DOC-e4695809-00157",
+          "EV-DOC-e4695809-00158",
+          "EV-DOC-e4695809-00159",
+          "EV-DOC-e4695809-00161",
+          "EV-DOC-e4695809-00162",
+          "EV-DOC-e4695809-00163",
+          "EV-DOC-e4695809-00180",
+          "EV-DOC-e4695809-00181",
+          "EV-DOC-e4695809-00182",
+          "EV-DOC-e4695809-00183"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0155",
+        "rule_id": "P2-BOQ-TOTAL-MISMATCH",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ stated total does not match sum of line amounts",
+        "summary": "Stated BOQ total 0 (p. 1) does not equal the sum of BOQ line amounts within the Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00166",
+          "EV-DOC-e4695809-00147",
+          "EV-DOC-e4695809-00148",
+          "EV-DOC-e4695809-00149",
+          "EV-DOC-e4695809-00150",
+          "EV-DOC-e4695809-00154",
+          "EV-DOC-e4695809-00157",
+          "EV-DOC-e4695809-00158",
+          "EV-DOC-e4695809-00159",
+          "EV-DOC-e4695809-00161",
+          "EV-DOC-e4695809-00162",
+          "EV-DOC-e4695809-00163",
+          "EV-DOC-e4695809-00180",
+          "EV-DOC-e4695809-00181",
+          "EV-DOC-e4695809-00182",
+          "EV-DOC-e4695809-00183"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0156",
+        "rule_id": "P2-BOQ-TOTAL-MISMATCH",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ stated total does not match sum of line amounts",
+        "summary": "Stated BOQ total 790.08 (p. 1) does not equal the sum of BOQ line amounts within the Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00168",
+          "EV-DOC-e4695809-00147",
+          "EV-DOC-e4695809-00148",
+          "EV-DOC-e4695809-00149",
+          "EV-DOC-e4695809-00150",
+          "EV-DOC-e4695809-00154",
+          "EV-DOC-e4695809-00157",
+          "EV-DOC-e4695809-00158",
+          "EV-DOC-e4695809-00159",
+          "EV-DOC-e4695809-00161",
+          "EV-DOC-e4695809-00162",
+          "EV-DOC-e4695809-00163",
+          "EV-DOC-e4695809-00180",
+          "EV-DOC-e4695809-00181",
+          "EV-DOC-e4695809-00182",
+          "EV-DOC-e4695809-00183"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0157",
+        "rule_id": "P2-BOQ-TOTAL-MISMATCH",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ stated total does not match sum of line amounts",
+        "summary": "Stated BOQ total 790.08 (p. 1) does not equal the sum of BOQ line amounts within the Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00169",
+          "EV-DOC-e4695809-00147",
+          "EV-DOC-e4695809-00148",
+          "EV-DOC-e4695809-00149",
+          "EV-DOC-e4695809-00150",
+          "EV-DOC-e4695809-00154",
+          "EV-DOC-e4695809-00157",
+          "EV-DOC-e4695809-00158",
+          "EV-DOC-e4695809-00159",
+          "EV-DOC-e4695809-00161",
+          "EV-DOC-e4695809-00162",
+          "EV-DOC-e4695809-00163",
+          "EV-DOC-e4695809-00180",
+          "EV-DOC-e4695809-00181",
+          "EV-DOC-e4695809-00182",
+          "EV-DOC-e4695809-00183"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0158",
+        "rule_id": "P2-BOQ-TOTAL-MISMATCH",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ stated total does not match sum of line amounts",
+        "summary": "Stated BOQ total 1014.22 (p. 1) does not equal the sum of BOQ line amounts within the Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00172",
+          "EV-DOC-e4695809-00147",
+          "EV-DOC-e4695809-00148",
+          "EV-DOC-e4695809-00149",
+          "EV-DOC-e4695809-00150",
+          "EV-DOC-e4695809-00154",
+          "EV-DOC-e4695809-00157",
+          "EV-DOC-e4695809-00158",
+          "EV-DOC-e4695809-00159",
+          "EV-DOC-e4695809-00161",
+          "EV-DOC-e4695809-00162",
+          "EV-DOC-e4695809-00163",
+          "EV-DOC-e4695809-00180",
+          "EV-DOC-e4695809-00181",
+          "EV-DOC-e4695809-00182",
+          "EV-DOC-e4695809-00183"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0159",
+        "rule_id": "P2-BOQ-TOTAL-MISMATCH",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ stated total does not match sum of line amounts",
+        "summary": "Stated BOQ total 991.62 (p. 1) does not equal the sum of BOQ line amounts within the Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00174",
+          "EV-DOC-e4695809-00147",
+          "EV-DOC-e4695809-00148",
+          "EV-DOC-e4695809-00149",
+          "EV-DOC-e4695809-00150",
+          "EV-DOC-e4695809-00154",
+          "EV-DOC-e4695809-00157",
+          "EV-DOC-e4695809-00158",
+          "EV-DOC-e4695809-00159",
+          "EV-DOC-e4695809-00161",
+          "EV-DOC-e4695809-00162",
+          "EV-DOC-e4695809-00163",
+          "EV-DOC-e4695809-00180",
+          "EV-DOC-e4695809-00181",
+          "EV-DOC-e4695809-00182",
+          "EV-DOC-e4695809-00183"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0160",
+        "rule_id": "P2-BOQ-TOTAL-MISMATCH",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ stated total does not match sum of line amounts",
+        "summary": "Stated BOQ total 83.62 (p. 1) does not equal the sum of BOQ line amounts within the Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00179",
+          "EV-DOC-e4695809-00147",
+          "EV-DOC-e4695809-00148",
+          "EV-DOC-e4695809-00149",
+          "EV-DOC-e4695809-00150",
+          "EV-DOC-e4695809-00154",
+          "EV-DOC-e4695809-00157",
+          "EV-DOC-e4695809-00158",
+          "EV-DOC-e4695809-00159",
+          "EV-DOC-e4695809-00161",
+          "EV-DOC-e4695809-00162",
+          "EV-DOC-e4695809-00163",
+          "EV-DOC-e4695809-00180",
+          "EV-DOC-e4695809-00181",
+          "EV-DOC-e4695809-00182",
+          "EV-DOC-e4695809-00183"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0161",
+        "rule_id": "P2-BOQ-TOTAL-MISMATCH",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ stated total does not match sum of line amounts",
+        "summary": "Stated BOQ total 1179.86 (p. 1) does not equal the sum of BOQ line amounts within the Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00184",
+          "EV-DOC-e4695809-00147",
+          "EV-DOC-e4695809-00148",
+          "EV-DOC-e4695809-00149",
+          "EV-DOC-e4695809-00150",
+          "EV-DOC-e4695809-00154",
+          "EV-DOC-e4695809-00157",
+          "EV-DOC-e4695809-00158",
+          "EV-DOC-e4695809-00159",
+          "EV-DOC-e4695809-00161",
+          "EV-DOC-e4695809-00162",
+          "EV-DOC-e4695809-00163",
+          "EV-DOC-e4695809-00180",
+          "EV-DOC-e4695809-00181",
+          "EV-DOC-e4695809-00182",
+          "EV-DOC-e4695809-00183"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0162",
+        "rule_id": "P2-BOQ-TOTAL-MISMATCH",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ stated total does not match sum of line amounts",
+        "summary": "Stated BOQ total 191593080 (p. 1) does not equal the sum of BOQ line amounts within the Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00198",
+          "EV-DOC-e4695809-00194",
+          "EV-DOC-e4695809-00195",
+          "EV-DOC-e4695809-00196",
+          "EV-DOC-e4695809-00206"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0163",
+        "rule_id": "P2-BOQ-TOTAL-MISMATCH",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ stated total does not match sum of line amounts",
+        "summary": "Stated BOQ total 19.16 (p. 1) does not equal the sum of BOQ line amounts within the Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00199",
+          "EV-DOC-e4695809-00194",
+          "EV-DOC-e4695809-00195",
+          "EV-DOC-e4695809-00196",
+          "EV-DOC-e4695809-00206"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0164",
+        "rule_id": "P2-BOQ-TOTAL-MISMATCH",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ stated total does not match sum of line amounts",
+        "summary": "Stated BOQ total 526926550 (p. 1) does not equal the sum of BOQ line amounts within the Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00207",
+          "EV-DOC-e4695809-00194",
+          "EV-DOC-e4695809-00195",
+          "EV-DOC-e4695809-00196",
+          "EV-DOC-e4695809-00206"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0165",
+        "rule_id": "P2-BOQ-TOTAL-MISMATCH",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ stated total does not match sum of line amounts",
+        "summary": "Stated BOQ total 878180530 (p. 1) does not equal the sum of BOQ line amounts within the Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00209",
+          "EV-DOC-e4695809-00194",
+          "EV-DOC-e4695809-00195",
+          "EV-DOC-e4695809-00196",
+          "EV-DOC-e4695809-00206"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0166",
+        "rule_id": "P2-BOQ-TOTAL-MISMATCH",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ stated total does not match sum of line amounts",
+        "summary": "Stated BOQ total 4 (p. 1) does not equal the sum of BOQ line amounts within the Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00520",
+          "EV-DOC-e4695809-00467",
+          "EV-DOC-e4695809-00512"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0167",
+        "rule_id": "P2-BOQ-TOTAL-MISMATCH",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ stated total does not match sum of line amounts",
+        "summary": "Stated BOQ total 8444.55 (p. 1) does not equal the sum of BOQ line amounts within the Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00550",
+          "EV-DOC-e4695809-00539",
+          "EV-DOC-e4695809-00540",
+          "EV-DOC-e4695809-00541",
+          "EV-DOC-e4695809-00543",
+          "EV-DOC-e4695809-00545",
+          "EV-DOC-e4695809-00546",
+          "EV-DOC-e4695809-00547",
+          "EV-DOC-e4695809-00551",
+          "EV-DOC-e4695809-00552",
+          "EV-DOC-e4695809-00553",
+          "EV-DOC-e4695809-00554",
+          "EV-DOC-e4695809-00555",
+          "EV-DOC-e4695809-00557"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0168",
+        "rule_id": "P2-BOQ-TOTAL-MISMATCH",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ stated total does not match sum of line amounts",
+        "summary": "Stated BOQ total 8444.55 (p. 1) does not equal the sum of BOQ line amounts within the Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-01090",
+          "EV-DOC-e4695809-01078",
+          "EV-DOC-e4695809-01079",
+          "EV-DOC-e4695809-01080",
+          "EV-DOC-e4695809-01081",
+          "EV-DOC-e4695809-01082",
+          "EV-DOC-e4695809-01083",
+          "EV-DOC-e4695809-01084",
+          "EV-DOC-e4695809-01085",
+          "EV-DOC-e4695809-01086",
+          "EV-DOC-e4695809-01087",
+          "EV-DOC-e4695809-01088",
+          "EV-DOC-e4695809-01089",
+          "EV-DOC-e4695809-01091",
+          "EV-DOC-e4695809-01092",
+          "EV-DOC-e4695809-01094"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0169",
+        "rule_id": "P2-BOQ-TOTAL-MISMATCH",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ stated total does not match sum of line amounts",
+        "summary": "Stated BOQ total 8444.55 (p. 1) does not equal the sum of BOQ line amounts within the Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-01599",
+          "EV-DOC-e4695809-01592",
+          "EV-DOC-e4695809-01593",
+          "EV-DOC-e4695809-01594",
+          "EV-DOC-e4695809-01595",
+          "EV-DOC-e4695809-01596",
+          "EV-DOC-e4695809-01597",
+          "EV-DOC-e4695809-01598",
+          "EV-DOC-e4695809-01600",
+          "EV-DOC-e4695809-01601"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0170",
+        "rule_id": "P2-BOQ-TOTAL-MISMATCH",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ stated total does not match sum of line amounts",
+        "summary": "Stated BOQ total 129358 (p. 1) does not equal the sum of BOQ line amounts within the Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-02436",
+          "EV-DOC-e4695809-02423",
+          "EV-DOC-e4695809-02424",
+          "EV-DOC-e4695809-02425",
+          "EV-DOC-e4695809-02426",
+          "EV-DOC-e4695809-02427",
+          "EV-DOC-e4695809-02428",
+          "EV-DOC-e4695809-02429",
+          "EV-DOC-e4695809-02430",
+          "EV-DOC-e4695809-02431",
+          "EV-DOC-e4695809-02432",
+          "EV-DOC-e4695809-02437"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0171",
+        "rule_id": "P2-BOQ-TOTAL-MISMATCH",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ stated total does not match sum of line amounts",
+        "summary": "Stated BOQ total 234.67 (p. 1) does not equal the sum of BOQ line amounts within the Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-03888",
+          "EV-DOC-e4695809-03887",
+          "EV-DOC-e4695809-03890",
+          "EV-DOC-e4695809-03894",
+          "EV-DOC-e4695809-03895",
+          "EV-DOC-e4695809-03896",
+          "EV-DOC-e4695809-03897",
+          "EV-DOC-e4695809-03898",
+          "EV-DOC-e4695809-03899",
+          "EV-DOC-e4695809-03900",
+          "EV-DOC-e4695809-03901",
+          "EV-DOC-e4695809-03902",
+          "EV-DOC-e4695809-03903",
+          "EV-DOC-e4695809-03904",
+          "EV-DOC-e4695809-03905",
+          "EV-DOC-e4695809-03906",
+          "EV-DOC-e4695809-03907",
+          "EV-DOC-e4695809-03908",
+          "EV-DOC-e4695809-03909",
+          "EV-DOC-e4695809-03910",
+          "EV-DOC-e4695809-03911",
+          "EV-DOC-e4695809-03912",
+          "EV-DOC-e4695809-03913",
+          "EV-DOC-e4695809-03914",
+          "EV-DOC-e4695809-03915",
+          "EV-DOC-e4695809-03916",
+          "EV-DOC-e4695809-03919",
+          "EV-DOC-e4695809-03920",
+          "EV-DOC-e4695809-03922",
+          "EV-DOC-e4695809-03923",
+          "EV-DOC-e4695809-03924",
+          "EV-DOC-e4695809-03925",
+          "EV-DOC-e4695809-03926",
+          "EV-DOC-e4695809-03927",
+          "EV-DOC-e4695809-03928",
+          "EV-DOC-e4695809-03929",
+          "EV-DOC-e4695809-03930",
+          "EV-DOC-e4695809-03931",
+          "EV-DOC-e4695809-03932",
+          "EV-DOC-e4695809-03933",
+          "EV-DOC-e4695809-03934",
+          "EV-DOC-e4695809-03935",
+          "EV-DOC-e4695809-03936"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0172",
+        "rule_id": "P2-BOQ-TOTAL-MISMATCH",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ stated total does not match sum of line amounts",
+        "summary": "Stated BOQ total 234.67 (p. 1) does not equal the sum of BOQ line amounts within the Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-03889",
+          "EV-DOC-e4695809-03887",
+          "EV-DOC-e4695809-03890",
+          "EV-DOC-e4695809-03894",
+          "EV-DOC-e4695809-03895",
+          "EV-DOC-e4695809-03896",
+          "EV-DOC-e4695809-03897",
+          "EV-DOC-e4695809-03898",
+          "EV-DOC-e4695809-03899",
+          "EV-DOC-e4695809-03900",
+          "EV-DOC-e4695809-03901",
+          "EV-DOC-e4695809-03902",
+          "EV-DOC-e4695809-03903",
+          "EV-DOC-e4695809-03904",
+          "EV-DOC-e4695809-03905",
+          "EV-DOC-e4695809-03906",
+          "EV-DOC-e4695809-03907",
+          "EV-DOC-e4695809-03908",
+          "EV-DOC-e4695809-03909",
+          "EV-DOC-e4695809-03910",
+          "EV-DOC-e4695809-03911",
+          "EV-DOC-e4695809-03912",
+          "EV-DOC-e4695809-03913",
+          "EV-DOC-e4695809-03914",
+          "EV-DOC-e4695809-03915",
+          "EV-DOC-e4695809-03916",
+          "EV-DOC-e4695809-03919",
+          "EV-DOC-e4695809-03920",
+          "EV-DOC-e4695809-03922",
+          "EV-DOC-e4695809-03923",
+          "EV-DOC-e4695809-03924",
+          "EV-DOC-e4695809-03925",
+          "EV-DOC-e4695809-03926",
+          "EV-DOC-e4695809-03927",
+          "EV-DOC-e4695809-03928",
+          "EV-DOC-e4695809-03929",
+          "EV-DOC-e4695809-03930",
+          "EV-DOC-e4695809-03931",
+          "EV-DOC-e4695809-03932",
+          "EV-DOC-e4695809-03933",
+          "EV-DOC-e4695809-03934",
+          "EV-DOC-e4695809-03935",
+          "EV-DOC-e4695809-03936"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0173",
+        "rule_id": "P2-BOQ-TOTAL-MISMATCH",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ stated total does not match sum of line amounts",
+        "summary": "Stated BOQ total 1 (p. 1) does not equal the sum of BOQ line amounts within the Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-03947",
+          "EV-DOC-e4695809-03964"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0174",
+        "rule_id": "P2-BOQ-TOTAL-MISMATCH",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "BOQ stated total does not match sum of line amounts",
+        "summary": "Stated BOQ total 35025.8 (p. 1) does not equal the sum of BOQ line amounts within the Rs 1 tolerance.",
+        "evidence_ids": [
+          "EV-DOC-e4695809-17351",
+          "EV-DOC-e4695809-17336",
+          "EV-DOC-e4695809-17337",
+          "EV-DOC-e4695809-17338",
+          "EV-DOC-e4695809-17339",
+          "EV-DOC-e4695809-17341",
+          "EV-DOC-e4695809-17342",
+          "EV-DOC-e4695809-17343",
+          "EV-DOC-e4695809-17344",
+          "EV-DOC-e4695809-17345",
+          "EV-DOC-e4695809-17346",
+          "EV-DOC-e4695809-17347",
+          "EV-DOC-e4695809-17348",
+          "EV-DOC-e4695809-17349",
+          "EV-DOC-e4695809-17350"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0176",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 1 with conflicting quantities",
+        "summary": "BOQ item code 1 appears with quantity 0 (p. 1) and again with quantity 223.89 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00429",
+          "EV-DOC-e4695809-00951"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0177",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 1 with conflicting quantities",
+        "summary": "BOQ item code 1 appears with quantity 0 (p. 1) and again with quantity 223.89 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00429",
+          "EV-DOC-e4695809-00952"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0178",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 1 with conflicting quantities",
+        "summary": "BOQ item code 1 appears with quantity 0 (p. 1) and again with quantity 29.31 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00429",
+          "EV-DOC-e4695809-01078"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0179",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 1 with conflicting quantities",
+        "summary": "BOQ item code 1 appears with quantity 0 (p. 1) and again with quantity 54211.2 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00429",
+          "EV-DOC-e4695809-01323"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0180",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 1 with conflicting quantities",
+        "summary": "BOQ item code 1 appears with quantity 0 (p. 1) and again with quantity 28296 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00429",
+          "EV-DOC-e4695809-01396"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0181",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 1 with conflicting quantities",
+        "summary": "BOQ item code 1 appears with quantity 0 (p. 1) and again with quantity 7 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00429",
+          "EV-DOC-e4695809-01569"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0182",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 1 with conflicting quantities",
+        "summary": "BOQ item code 1 appears with quantity 0 (p. 1) and again with quantity 7 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00429",
+          "EV-DOC-e4695809-01570"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0183",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 1 with conflicting quantities",
+        "summary": "BOQ item code 1 appears with quantity 0 (p. 1) and again with quantity 1525 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00429",
+          "EV-DOC-e4695809-01592"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0184",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 1 with conflicting quantities",
+        "summary": "BOQ item code 1 appears with quantity 0 (p. 1) and again with quantity 12092 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00429",
+          "EV-DOC-e4695809-02021"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0185",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 1 with conflicting quantities",
+        "summary": "BOQ item code 1 appears with quantity 0 (p. 1) and again with quantity 980.56 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00429",
+          "EV-DOC-e4695809-02079"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0186",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 1 with conflicting quantities",
+        "summary": "BOQ item code 1 appears with quantity 0 (p. 1) and again with quantity 2 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00429",
+          "EV-DOC-e4695809-02114"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0187",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 1 with conflicting quantities",
+        "summary": "BOQ item code 1 appears with quantity 0 (p. 1) and again with quantity 79147 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00429",
+          "EV-DOC-e4695809-02115"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0188",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 1 with conflicting quantities",
+        "summary": "BOQ item code 1 appears with quantity 0 (p. 1) and again with quantity 15958 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00429",
+          "EV-DOC-e4695809-02423"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0189",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 1 with conflicting quantities",
+        "summary": "BOQ item code 1 appears with quantity 0 (p. 1) and again with quantity 2 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00429",
+          "EV-DOC-e4695809-03887"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0190",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 1 with conflicting quantities",
+        "summary": "BOQ item code 1 appears with quantity 0 (p. 1) and again with quantity 23170 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00429",
+          "EV-DOC-e4695809-03890"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0191",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 1 with conflicting quantities",
+        "summary": "BOQ item code 1 appears with quantity 0 (p. 1) and again with quantity 2 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00429",
+          "EV-DOC-e4695809-16092"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0192",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 1 with conflicting quantities",
+        "summary": "BOQ item code 1 appears with quantity 0 (p. 1) and again with quantity 2 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00429",
+          "EV-DOC-e4695809-16315"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0193",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 1 with conflicting quantities",
+        "summary": "BOQ item code 1 appears with quantity 0 (p. 1) and again with quantity 70072 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00429",
+          "EV-DOC-e4695809-16615"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0194",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 1 with conflicting quantities",
+        "summary": "BOQ item code 1 appears with quantity 0 (p. 1) and again with quantity 70072 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00429",
+          "EV-DOC-e4695809-16616"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0195",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 10 with conflicting quantities",
+        "summary": "BOQ item code 10 appears with quantity 1 (p. 1) and again with quantity 50 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00942",
+          "EV-DOC-e4695809-00977"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0196",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 10 with conflicting quantities",
+        "summary": "BOQ item code 10 appears with quantity 1 (p. 1) and again with quantity 50 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00942",
+          "EV-DOC-e4695809-00978"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0197",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 10 with conflicting quantities",
+        "summary": "BOQ item code 10 appears with quantity 1 (p. 1) and again with quantity 50 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00942",
+          "EV-DOC-e4695809-00979"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0198",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 10 with conflicting quantities",
+        "summary": "BOQ item code 10 appears with quantity 1 (p. 1) and again with quantity 2422.37 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00942",
+          "EV-DOC-e4695809-01087"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0199",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 10 with conflicting quantities",
+        "summary": "BOQ item code 10 appears with quantity 1 (p. 1) and again with quantity 4050.93 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00942",
+          "EV-DOC-e4695809-01406"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0200",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 10 with conflicting quantities",
+        "summary": "BOQ item code 10 appears with quantity 1 (p. 1) and again with quantity 814 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00942",
+          "EV-DOC-e4695809-01601"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0201",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 10 with conflicting quantities",
+        "summary": "BOQ item code 10 appears with quantity 1 (p. 1) and again with quantity 44889 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00942",
+          "EV-DOC-e4695809-03913"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0202",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 10 with conflicting quantities",
+        "summary": "BOQ item code 10 appears with quantity 1 (p. 1) and again with quantity 44889 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00942",
+          "EV-DOC-e4695809-03914"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0203",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 10 with conflicting quantities",
+        "summary": "BOQ item code 10 appears with quantity 1 (p. 1) and again with quantity 18.9 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00942",
+          "EV-DOC-e4695809-16112"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0204",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 10 with conflicting quantities",
+        "summary": "BOQ item code 10 appears with quantity 1 (p. 1) and again with quantity 75 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00942",
+          "EV-DOC-e4695809-16113"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0205",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 11 with conflicting quantities",
+        "summary": "BOQ item code 11 appears with quantity 2 (p. 1) and again with quantity 31607.6 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00944",
+          "EV-DOC-e4695809-01088"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0206",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 11 with conflicting quantities",
+        "summary": "BOQ item code 11 appears with quantity 2 (p. 1) and again with quantity 75524.1 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00944",
+          "EV-DOC-e4695809-01407"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0207",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 11 with conflicting quantities",
+        "summary": "BOQ item code 11 appears with quantity 2 (p. 1) and again with quantity 0 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00944",
+          "EV-DOC-e4695809-03915"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0208",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 11 with conflicting quantities",
+        "summary": "BOQ item code 11 appears with quantity 2 (p. 1) and again with quantity 0 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00944",
+          "EV-DOC-e4695809-03916"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0209",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 12 with conflicting quantities",
+        "summary": "BOQ item code 12 appears with quantity 0 (p. 1) and again with quantity 20837.6 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00946",
+          "EV-DOC-e4695809-01089"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0210",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 12 with conflicting quantities",
+        "summary": "BOQ item code 12 appears with quantity 0 (p. 1) and again with quantity 5664.31 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00946",
+          "EV-DOC-e4695809-01408"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0211",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 13 with conflicting quantities",
+        "summary": "BOQ item code 13 appears with quantity 999924 (p. 1) and again with quantity 51120 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00551",
+          "EV-DOC-e4695809-01409"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0212",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 13 with conflicting quantities",
+        "summary": "BOQ item code 13 appears with quantity 999924 (p. 1) and again with quantity 24 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00551",
+          "EV-DOC-e4695809-03926"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0213",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 13 with conflicting quantities",
+        "summary": "BOQ item code 13 appears with quantity 999924 (p. 1) and again with quantity 24 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00551",
+          "EV-DOC-e4695809-03927"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0214",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 14 with conflicting quantities",
+        "summary": "BOQ item code 14 appears with quantity 39997 (p. 1) and again with quantity 38840 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00552",
+          "EV-DOC-e4695809-01091"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0215",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 14 with conflicting quantities",
+        "summary": "BOQ item code 14 appears with quantity 39997 (p. 1) and again with quantity 88 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00552",
+          "EV-DOC-e4695809-03928"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0216",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 14 with conflicting quantities",
+        "summary": "BOQ item code 14 appears with quantity 39997 (p. 1) and again with quantity 88 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00552",
+          "EV-DOC-e4695809-03929"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0217",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 15 with conflicting quantities",
+        "summary": "BOQ item code 15 appears with quantity 3360 (p. 1) and again with quantity 1553.6 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00553",
+          "EV-DOC-e4695809-01092"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0218",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 15 with conflicting quantities",
+        "summary": "BOQ item code 15 appears with quantity 3360 (p. 1) and again with quantity 452 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00553",
+          "EV-DOC-e4695809-03930"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0219",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 15 with conflicting quantities",
+        "summary": "BOQ item code 15 appears with quantity 3360 (p. 1) and again with quantity 452 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00553",
+          "EV-DOC-e4695809-03931"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0220",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 16 with conflicting quantities",
+        "summary": "BOQ item code 16 appears with quantity 3360 (p. 1) and again with quantity 124 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00554",
+          "EV-DOC-e4695809-03932"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0221",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 16 with conflicting quantities",
+        "summary": "BOQ item code 16 appears with quantity 3360 (p. 1) and again with quantity 124 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00554",
+          "EV-DOC-e4695809-03933"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0222",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 16 with conflicting quantities",
+        "summary": "BOQ item code 16 appears with quantity 3360 (p. 1) and again with quantity 10 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00554",
+          "EV-DOC-e4695809-16127"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0223",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 16 with conflicting quantities",
+        "summary": "BOQ item code 16 appears with quantity 3360 (p. 1) and again with quantity 10 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00554",
+          "EV-DOC-e4695809-16128"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0224",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 17 with conflicting quantities",
+        "summary": "BOQ item code 17 appears with quantity 6720 (p. 1) and again with quantity 32133 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00555",
+          "EV-DOC-e4695809-03934"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0225",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 17 with conflicting quantities",
+        "summary": "BOQ item code 17 appears with quantity 6720 (p. 1) and again with quantity 32133 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00555",
+          "EV-DOC-e4695809-03935"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0226",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 2 with conflicting quantities",
+        "summary": "BOQ item code 2 appears with quantity 0 (p. 1) and again with quantity 582907 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00454",
+          "EV-DOC-e4695809-00540"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0227",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 2 with conflicting quantities",
+        "summary": "BOQ item code 2 appears with quantity 0 (p. 1) and again with quantity 3353 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00454",
+          "EV-DOC-e4695809-00924"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0228",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 2 with conflicting quantities",
+        "summary": "BOQ item code 2 appears with quantity 0 (p. 1) and again with quantity 3353 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00454",
+          "EV-DOC-e4695809-00925"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0229",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 2 with conflicting quantities",
+        "summary": "BOQ item code 2 appears with quantity 0 (p. 1) and again with quantity 3353 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00454",
+          "EV-DOC-e4695809-00926"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0230",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 2 with conflicting quantities",
+        "summary": "BOQ item code 2 appears with quantity 0 (p. 1) and again with quantity 223.89 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00454",
+          "EV-DOC-e4695809-00953"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0231",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 2 with conflicting quantities",
+        "summary": "BOQ item code 2 appears with quantity 0 (p. 1) and again with quantity 223.89 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00454",
+          "EV-DOC-e4695809-00954"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0232",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 2 with conflicting quantities",
+        "summary": "BOQ item code 2 appears with quantity 0 (p. 1) and again with quantity 223.89 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00454",
+          "EV-DOC-e4695809-00955"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0233",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 2 with conflicting quantities",
+        "summary": "BOQ item code 2 appears with quantity 0 (p. 1) and again with quantity 371235 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00454",
+          "EV-DOC-e4695809-01079"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0234",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 2 with conflicting quantities",
+        "summary": "BOQ item code 2 appears with quantity 0 (p. 1) and again with quantity 10330 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00454",
+          "EV-DOC-e4695809-01324"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0235",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 2 with conflicting quantities",
+        "summary": "BOQ item code 2 appears with quantity 0 (p. 1) and again with quantity 10328 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00454",
+          "EV-DOC-e4695809-01398"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0236",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 2 with conflicting quantities",
+        "summary": "BOQ item code 2 appears with quantity 0 (p. 1) and again with quantity 20 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00454",
+          "EV-DOC-e4695809-01571"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0237",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 2 with conflicting quantities",
+        "summary": "BOQ item code 2 appears with quantity 0 (p. 1) and again with quantity 1060 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00454",
+          "EV-DOC-e4695809-01757"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0238",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 2 with conflicting quantities",
+        "summary": "BOQ item code 2 appears with quantity 0 (p. 1) and again with quantity 1060 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00454",
+          "EV-DOC-e4695809-01758"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0239",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 2 with conflicting quantities",
+        "summary": "BOQ item code 2 appears with quantity 0 (p. 1) and again with quantity 17130 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00454",
+          "EV-DOC-e4695809-02022"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0240",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 2 with conflicting quantities",
+        "summary": "BOQ item code 2 appears with quantity 0 (p. 1) and again with quantity 2196.99 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00454",
+          "EV-DOC-e4695809-02080"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0241",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 2 with conflicting quantities",
+        "summary": "BOQ item code 2 appears with quantity 0 (p. 1) and again with quantity 107340 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00454",
+          "EV-DOC-e4695809-02117"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0242",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 2 with conflicting quantities",
+        "summary": "BOQ item code 2 appears with quantity 0 (p. 1) and again with quantity 5948 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00454",
+          "EV-DOC-e4695809-02119"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0243",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 2 with conflicting quantities",
+        "summary": "BOQ item code 2 appears with quantity 0 (p. 1) and again with quantity 1325 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00454",
+          "EV-DOC-e4695809-02424"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0244",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 2 with conflicting quantities",
+        "summary": "BOQ item code 2 appears with quantity 0 (p. 1) and again with quantity 238 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00454",
+          "EV-DOC-e4695809-03894"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0245",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 2 with conflicting quantities",
+        "summary": "BOQ item code 2 appears with quantity 0 (p. 1) and again with quantity 238 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00454",
+          "EV-DOC-e4695809-03895"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0246",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 2 with conflicting quantities",
+        "summary": "BOQ item code 2 appears with quantity 0 (p. 1) and again with quantity 5703 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00454",
+          "EV-DOC-e4695809-16617"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0247",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 2 with conflicting quantities",
+        "summary": "BOQ item code 2 appears with quantity 0 (p. 1) and again with quantity 5703 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00454",
+          "EV-DOC-e4695809-16618"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0248",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 3 with conflicting quantities",
+        "summary": "BOQ item code 3 appears with quantity 0 (p. 1) and again with quantity 698555 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00455",
+          "EV-DOC-e4695809-00541"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0249",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 3 with conflicting quantities",
+        "summary": "BOQ item code 3 appears with quantity 0 (p. 1) and again with quantity 67.4 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00455",
+          "EV-DOC-e4695809-00927"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0250",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 3 with conflicting quantities",
+        "summary": "BOQ item code 3 appears with quantity 0 (p. 1) and again with quantity 67.4 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00455",
+          "EV-DOC-e4695809-00928"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0251",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 3 with conflicting quantities",
+        "summary": "BOQ item code 3 appears with quantity 0 (p. 1) and again with quantity 67.4 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00455",
+          "EV-DOC-e4695809-00929"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0252",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 3 with conflicting quantities",
+        "summary": "BOQ item code 3 appears with quantity 0 (p. 1) and again with quantity 223.89 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00455",
+          "EV-DOC-e4695809-00956"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0253",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 3 with conflicting quantities",
+        "summary": "BOQ item code 3 appears with quantity 0 (p. 1) and again with quantity 223.89 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00455",
+          "EV-DOC-e4695809-00957"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0254",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 3 with conflicting quantities",
+        "summary": "BOQ item code 3 appears with quantity 0 (p. 1) and again with quantity 223.89 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00455",
+          "EV-DOC-e4695809-00958"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0255",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 3 with conflicting quantities",
+        "summary": "BOQ item code 3 appears with quantity 0 (p. 1) and again with quantity 334112 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00455",
+          "EV-DOC-e4695809-01080"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0256",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 3 with conflicting quantities",
+        "summary": "BOQ item code 3 appears with quantity 0 (p. 1) and again with quantity 30739.1 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00455",
+          "EV-DOC-e4695809-01325"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0257",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 3 with conflicting quantities",
+        "summary": "BOQ item code 3 appears with quantity 0 (p. 1) and again with quantity 22808 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00455",
+          "EV-DOC-e4695809-01399"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0258",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 3 with conflicting quantities",
+        "summary": "BOQ item code 3 appears with quantity 0 (p. 1) and again with quantity 12762.5 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00455",
+          "EV-DOC-e4695809-01594"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0259",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 3 with conflicting quantities",
+        "summary": "BOQ item code 3 appears with quantity 0 (p. 1) and again with quantity 2 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00455",
+          "EV-DOC-e4695809-01759"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0260",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 3 with conflicting quantities",
+        "summary": "BOQ item code 3 appears with quantity 0 (p. 1) and again with quantity 134.35 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00455",
+          "EV-DOC-e4695809-02023"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0261",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 3 with conflicting quantities",
+        "summary": "BOQ item code 3 appears with quantity 0 (p. 1) and again with quantity 927 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00455",
+          "EV-DOC-e4695809-02081"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0262",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 3 with conflicting quantities",
+        "summary": "BOQ item code 3 appears with quantity 0 (p. 1) and again with quantity 49275 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00455",
+          "EV-DOC-e4695809-02120"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0263",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 3 with conflicting quantities",
+        "summary": "BOQ item code 3 appears with quantity 0 (p. 1) and again with quantity 129358 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00455",
+          "EV-DOC-e4695809-02425"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0264",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 3 with conflicting quantities",
+        "summary": "BOQ item code 3 appears with quantity 0 (p. 1) and again with quantity 635 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00455",
+          "EV-DOC-e4695809-03896"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0265",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 3 with conflicting quantities",
+        "summary": "BOQ item code 3 appears with quantity 0 (p. 1) and again with quantity 635 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00455",
+          "EV-DOC-e4695809-03897"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0266",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 3 with conflicting quantities",
+        "summary": "BOQ item code 3 appears with quantity 0 (p. 1) and again with quantity 889 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00455",
+          "EV-DOC-e4695809-03936"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0267",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 3 with conflicting quantities",
+        "summary": "BOQ item code 3 appears with quantity 0 (p. 1) and again with quantity 635 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00455",
+          "EV-DOC-e4695809-03964"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0268",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 3 with conflicting quantities",
+        "summary": "BOQ item code 3 appears with quantity 0 (p. 1) and again with quantity 35391 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00455",
+          "EV-DOC-e4695809-16619"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0269",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 3 with conflicting quantities",
+        "summary": "BOQ item code 3 appears with quantity 0 (p. 1) and again with quantity 35391 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00455",
+          "EV-DOC-e4695809-16620"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0270",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 4 with conflicting quantities",
+        "summary": "BOQ item code 4 appears with quantity 1005.9 (p. 1) and again with quantity 82.72 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00930",
+          "EV-DOC-e4695809-00959"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0271",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 4 with conflicting quantities",
+        "summary": "BOQ item code 4 appears with quantity 1005.9 (p. 1) and again with quantity 82.72 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00930",
+          "EV-DOC-e4695809-00960"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0272",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 4 with conflicting quantities",
+        "summary": "BOQ item code 4 appears with quantity 1005.9 (p. 1) and again with quantity 82.72 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00930",
+          "EV-DOC-e4695809-00961"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0273",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 4 with conflicting quantities",
+        "summary": "BOQ item code 4 appears with quantity 1005.9 (p. 1) and again with quantity -86398.6 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00930",
+          "EV-DOC-e4695809-01081"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0274",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 4 with conflicting quantities",
+        "summary": "BOQ item code 4 appears with quantity 1005.9 (p. 1) and again with quantity 461.09 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00930",
+          "EV-DOC-e4695809-01326"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0275",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 4 with conflicting quantities",
+        "summary": "BOQ item code 4 appears with quantity 1005.9 (p. 1) and again with quantity 5325 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00930",
+          "EV-DOC-e4695809-01400"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0276",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 4 with conflicting quantities",
+        "summary": "BOQ item code 4 appears with quantity 1005.9 (p. 1) and again with quantity 2287.5 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00930",
+          "EV-DOC-e4695809-01595"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0277",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 4 with conflicting quantities",
+        "summary": "BOQ item code 4 appears with quantity 1005.9 (p. 1) and again with quantity 1050 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00930",
+          "EV-DOC-e4695809-01761"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0278",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 4 with conflicting quantities",
+        "summary": "BOQ item code 4 appears with quantity 1005.9 (p. 1) and again with quantity 8061 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00930",
+          "EV-DOC-e4695809-02024"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0279",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 4 with conflicting quantities",
+        "summary": "BOQ item code 4 appears with quantity 1005.9 (p. 1) and again with quantity 1545 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00930",
+          "EV-DOC-e4695809-02082"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0280",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 4 with conflicting quantities",
+        "summary": "BOQ item code 4 appears with quantity 1005.9 (p. 1) and again with quantity 2710.12 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00930",
+          "EV-DOC-e4695809-02121"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0281",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 4 with conflicting quantities",
+        "summary": "BOQ item code 4 appears with quantity 1005.9 (p. 1) and again with quantity 264558 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00930",
+          "EV-DOC-e4695809-02426"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0282",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 4 with conflicting quantities",
+        "summary": "BOQ item code 4 appears with quantity 1005.9 (p. 1) and again with quantity 68 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00930",
+          "EV-DOC-e4695809-03898"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0283",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 4 with conflicting quantities",
+        "summary": "BOQ item code 4 appears with quantity 1005.9 (p. 1) and again with quantity 68 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00930",
+          "EV-DOC-e4695809-03899"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0284",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 4 with conflicting quantities",
+        "summary": "BOQ item code 4 appears with quantity 1005.9 (p. 1) and again with quantity 2477.37 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00930",
+          "EV-DOC-e4695809-16621"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0285",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 4 with conflicting quantities",
+        "summary": "BOQ item code 4 appears with quantity 1005.9 (p. 1) and again with quantity 2477.37 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00930",
+          "EV-DOC-e4695809-16622"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0286",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 5 with conflicting quantities",
+        "summary": "BOQ item code 5 appears with quantity 0 (p. 1) and again with quantity 591267 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00457",
+          "EV-DOC-e4695809-00543"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0287",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 5 with conflicting quantities",
+        "summary": "BOQ item code 5 appears with quantity 0 (p. 1) and again with quantity 1005.9 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00457",
+          "EV-DOC-e4695809-00932"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0288",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 5 with conflicting quantities",
+        "summary": "BOQ item code 5 appears with quantity 0 (p. 1) and again with quantity 1005.9 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00457",
+          "EV-DOC-e4695809-00933"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0289",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 5 with conflicting quantities",
+        "summary": "BOQ item code 5 appears with quantity 0 (p. 1) and again with quantity 1005.9 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00457",
+          "EV-DOC-e4695809-00934"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0290",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 5 with conflicting quantities",
+        "summary": "BOQ item code 5 appears with quantity 0 (p. 1) and again with quantity 82.72 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00457",
+          "EV-DOC-e4695809-00962"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0291",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 5 with conflicting quantities",
+        "summary": "BOQ item code 5 appears with quantity 0 (p. 1) and again with quantity 82.72 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00457",
+          "EV-DOC-e4695809-00963"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0292",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 5 with conflicting quantities",
+        "summary": "BOQ item code 5 appears with quantity 0 (p. 1) and again with quantity 82.72 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00457",
+          "EV-DOC-e4695809-00964"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0293",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 5 with conflicting quantities",
+        "summary": "BOQ item code 5 appears with quantity 0 (p. 1) and again with quantity 135222 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00457",
+          "EV-DOC-e4695809-01082"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0294",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 5 with conflicting quantities",
+        "summary": "BOQ item code 5 appears with quantity 0 (p. 1) and again with quantity 2287.5 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00457",
+          "EV-DOC-e4695809-01596"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0295",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 5 with conflicting quantities",
+        "summary": "BOQ item code 5 appears with quantity 0 (p. 1) and again with quantity 52415 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00457",
+          "EV-DOC-e4695809-02122"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0296",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 5 with conflicting quantities",
+        "summary": "BOQ item code 5 appears with quantity 0 (p. 1) and again with quantity 67169.6 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00457",
+          "EV-DOC-e4695809-02427"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0297",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 5 with conflicting quantities",
+        "summary": "BOQ item code 5 appears with quantity 0 (p. 1) and again with quantity 400 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00457",
+          "EV-DOC-e4695809-03900"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0298",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 5 with conflicting quantities",
+        "summary": "BOQ item code 5 appears with quantity 0 (p. 1) and again with quantity 400 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00457",
+          "EV-DOC-e4695809-03901"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0299",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 5 with conflicting quantities",
+        "summary": "BOQ item code 5 appears with quantity 0 (p. 1) and again with quantity 2 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00457",
+          "EV-DOC-e4695809-16326"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0300",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 5 with conflicting quantities",
+        "summary": "BOQ item code 5 appears with quantity 0 (p. 1) and again with quantity 2 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00457",
+          "EV-DOC-e4695809-16327"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0301",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 5 with conflicting quantities",
+        "summary": "BOQ item code 5 appears with quantity 0 (p. 1) and again with quantity 15330 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00457",
+          "EV-DOC-e4695809-16625"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0302",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 5 with conflicting quantities",
+        "summary": "BOQ item code 5 appears with quantity 0 (p. 1) and again with quantity 15330 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00457",
+          "EV-DOC-e4695809-16626"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0303",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 6 with conflicting quantities",
+        "summary": "BOQ item code 6 appears with quantity 0 (p. 1) and again with quantity 2011.8 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00458",
+          "EV-DOC-e4695809-00935"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0304",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 6 with conflicting quantities",
+        "summary": "BOQ item code 6 appears with quantity 0 (p. 1) and again with quantity 2011.8 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00458",
+          "EV-DOC-e4695809-00936"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0305",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 6 with conflicting quantities",
+        "summary": "BOQ item code 6 appears with quantity 0 (p. 1) and again with quantity 1215 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00458",
+          "EV-DOC-e4695809-00965"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0306",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 6 with conflicting quantities",
+        "summary": "BOQ item code 6 appears with quantity 0 (p. 1) and again with quantity 1215 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00458",
+          "EV-DOC-e4695809-00966"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0307",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 6 with conflicting quantities",
+        "summary": "BOQ item code 6 appears with quantity 0 (p. 1) and again with quantity 1215 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00458",
+          "EV-DOC-e4695809-00967"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0308",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 6 with conflicting quantities",
+        "summary": "BOQ item code 6 appears with quantity 0 (p. 1) and again with quantity 36015.5 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00458",
+          "EV-DOC-e4695809-01083"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0309",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 6 with conflicting quantities",
+        "summary": "BOQ item code 6 appears with quantity 0 (p. 1) and again with quantity 28378 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00458",
+          "EV-DOC-e4695809-01402"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0310",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 6 with conflicting quantities",
+        "summary": "BOQ item code 6 appears with quantity 0 (p. 1) and again with quantity 18250 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00458",
+          "EV-DOC-e4695809-01597"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0311",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 6 with conflicting quantities",
+        "summary": "BOQ item code 6 appears with quantity 0 (p. 1) and again with quantity 31449 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00458",
+          "EV-DOC-e4695809-02123"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0312",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 6 with conflicting quantities",
+        "summary": "BOQ item code 6 appears with quantity 0 (p. 1) and again with quantity 578446 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00458",
+          "EV-DOC-e4695809-02428"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0313",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 6 with conflicting quantities",
+        "summary": "BOQ item code 6 appears with quantity 0 (p. 1) and again with quantity 22 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00458",
+          "EV-DOC-e4695809-03902"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0314",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 6 with conflicting quantities",
+        "summary": "BOQ item code 6 appears with quantity 0 (p. 1) and again with quantity 22 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00458",
+          "EV-DOC-e4695809-03903"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0315",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 6 with conflicting quantities",
+        "summary": "BOQ item code 6 appears with quantity 0 (p. 1) and again with quantity 70 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00458",
+          "EV-DOC-e4695809-16103"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0316",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 6 with conflicting quantities",
+        "summary": "BOQ item code 6 appears with quantity 0 (p. 1) and again with quantity 70 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00458",
+          "EV-DOC-e4695809-16104"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0317",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 6 with conflicting quantities",
+        "summary": "BOQ item code 6 appears with quantity 0 (p. 1) and again with quantity 12775 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00458",
+          "EV-DOC-e4695809-16627"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0318",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 6 with conflicting quantities",
+        "summary": "BOQ item code 6 appears with quantity 0 (p. 1) and again with quantity 12775 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00458",
+          "EV-DOC-e4695809-16628"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0319",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 7 with conflicting quantities",
+        "summary": "BOQ item code 7 appears with quantity 660856 (p. 1) and again with quantity 20 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00545",
+          "EV-DOC-e4695809-00937"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0320",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 7 with conflicting quantities",
+        "summary": "BOQ item code 7 appears with quantity 660856 (p. 1) and again with quantity 20 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00545",
+          "EV-DOC-e4695809-00938"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0321",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 7 with conflicting quantities",
+        "summary": "BOQ item code 7 appears with quantity 660856 (p. 1) and again with quantity 10 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00545",
+          "EV-DOC-e4695809-00968"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0322",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 7 with conflicting quantities",
+        "summary": "BOQ item code 7 appears with quantity 660856 (p. 1) and again with quantity 10 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00545",
+          "EV-DOC-e4695809-00969"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0323",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 7 with conflicting quantities",
+        "summary": "BOQ item code 7 appears with quantity 660856 (p. 1) and again with quantity 10 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00545",
+          "EV-DOC-e4695809-00970"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0324",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 7 with conflicting quantities",
+        "summary": "BOQ item code 7 appears with quantity 660856 (p. 1) and again with quantity 39200.7 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00545",
+          "EV-DOC-e4695809-01084"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0325",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 7 with conflicting quantities",
+        "summary": "BOQ item code 7 appears with quantity 660856 (p. 1) and again with quantity 48199.4 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00545",
+          "EV-DOC-e4695809-01403"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0326",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 7 with conflicting quantities",
+        "summary": "BOQ item code 7 appears with quantity 660856 (p. 1) and again with quantity 18250 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00545",
+          "EV-DOC-e4695809-01598"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0327",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 7 with conflicting quantities",
+        "summary": "BOQ item code 7 appears with quantity 660856 (p. 1) and again with quantity 573790 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00545",
+          "EV-DOC-e4695809-02429"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0328",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 7 with conflicting quantities",
+        "summary": "BOQ item code 7 appears with quantity 660856 (p. 1) and again with quantity 607.5 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00545",
+          "EV-DOC-e4695809-03904"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0329",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 7 with conflicting quantities",
+        "summary": "BOQ item code 7 appears with quantity 660856 (p. 1) and again with quantity 607.5 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00545",
+          "EV-DOC-e4695809-03905"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0330",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 7 with conflicting quantities",
+        "summary": "BOQ item code 7 appears with quantity 660856 (p. 1) and again with quantity 607.5 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00545",
+          "EV-DOC-e4695809-03906"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0331",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 8 with conflicting quantities",
+        "summary": "BOQ item code 8 appears with quantity 239392 (p. 1) and again with quantity 10 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00546",
+          "EV-DOC-e4695809-00939"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0332",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 8 with conflicting quantities",
+        "summary": "BOQ item code 8 appears with quantity 239392 (p. 1) and again with quantity 5 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00546",
+          "EV-DOC-e4695809-00971"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0333",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 8 with conflicting quantities",
+        "summary": "BOQ item code 8 appears with quantity 239392 (p. 1) and again with quantity 5 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00546",
+          "EV-DOC-e4695809-00972"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0334",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 8 with conflicting quantities",
+        "summary": "BOQ item code 8 appears with quantity 239392 (p. 1) and again with quantity 5 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00546",
+          "EV-DOC-e4695809-00973"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0335",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 8 with conflicting quantities",
+        "summary": "BOQ item code 8 appears with quantity 239392 (p. 1) and again with quantity 30604.6 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00546",
+          "EV-DOC-e4695809-01085"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0336",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 8 with conflicting quantities",
+        "summary": "BOQ item code 8 appears with quantity 239392 (p. 1) and again with quantity 0 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00546",
+          "EV-DOC-e4695809-01404"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0337",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 8 with conflicting quantities",
+        "summary": "BOQ item code 8 appears with quantity 239392 (p. 1) and again with quantity 25230 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00546",
+          "EV-DOC-e4695809-02430"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0338",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 8 with conflicting quantities",
+        "summary": "BOQ item code 8 appears with quantity 239392 (p. 1) and again with quantity 496 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00546",
+          "EV-DOC-e4695809-03907"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0339",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 8 with conflicting quantities",
+        "summary": "BOQ item code 8 appears with quantity 239392 (p. 1) and again with quantity 496 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00546",
+          "EV-DOC-e4695809-03908"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0340",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 8 with conflicting quantities",
+        "summary": "BOQ item code 8 appears with quantity 239392 (p. 1) and again with quantity 496 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00546",
+          "EV-DOC-e4695809-03909"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0341",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 9 with conflicting quantities",
+        "summary": "BOQ item code 9 appears with quantity 261753 (p. 1) and again with quantity 8 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00547",
+          "EV-DOC-e4695809-00940"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0342",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 9 with conflicting quantities",
+        "summary": "BOQ item code 9 appears with quantity 261753 (p. 1) and again with quantity 8 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00547",
+          "EV-DOC-e4695809-00941"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0343",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 9 with conflicting quantities",
+        "summary": "BOQ item code 9 appears with quantity 261753 (p. 1) and again with quantity 5 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00547",
+          "EV-DOC-e4695809-00974"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0344",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 9 with conflicting quantities",
+        "summary": "BOQ item code 9 appears with quantity 261753 (p. 1) and again with quantity 5 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00547",
+          "EV-DOC-e4695809-00975"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0345",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 9 with conflicting quantities",
+        "summary": "BOQ item code 9 appears with quantity 261753 (p. 1) and again with quantity 5 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00547",
+          "EV-DOC-e4695809-00976"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0346",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 9 with conflicting quantities",
+        "summary": "BOQ item code 9 appears with quantity 261753 (p. 1) and again with quantity 46927 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00547",
+          "EV-DOC-e4695809-01086"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0347",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 9 with conflicting quantities",
+        "summary": "BOQ item code 9 appears with quantity 261753 (p. 1) and again with quantity 0 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00547",
+          "EV-DOC-e4695809-01405"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0348",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 9 with conflicting quantities",
+        "summary": "BOQ item code 9 appears with quantity 261753 (p. 1) and again with quantity 18250 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00547",
+          "EV-DOC-e4695809-01600"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0349",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 9 with conflicting quantities",
+        "summary": "BOQ item code 9 appears with quantity 261753 (p. 1) and again with quantity 0 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00547",
+          "EV-DOC-e4695809-02431"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0350",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 9 with conflicting quantities",
+        "summary": "BOQ item code 9 appears with quantity 261753 (p. 1) and again with quantity 0 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00547",
+          "EV-DOC-e4695809-02432"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0351",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 9 with conflicting quantities",
+        "summary": "BOQ item code 9 appears with quantity 261753 (p. 1) and again with quantity 960 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00547",
+          "EV-DOC-e4695809-03910"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0352",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 9 with conflicting quantities",
+        "summary": "BOQ item code 9 appears with quantity 261753 (p. 1) and again with quantity 960 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00547",
+          "EV-DOC-e4695809-03911"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0353",
+        "rule_id": "P2-BOQ-DUPLICATE-CODE",
+        "category": "arithmetic",
+        "severity": "major",
+        "title": "Duplicate BOQ item code 9 with conflicting quantities",
+        "summary": "BOQ item code 9 appears with quantity 261753 (p. 1) and again with quantity 960 (p. 1).",
+        "evidence_ids": [
+          "EV-DOC-e4695809-00547",
+          "EV-DOC-e4695809-03912"
+        ]
+      }
+    ]
+  },
+  "unlabelled_drawing_findings": {
+    "documents": [
+      "NH 753B - Plan & Profile.pdf",
+      "Netrang Road Furniture Drawing.pdf"
+    ],
+    "count": 1,
+    "observations": [
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0067",
+        "rule_id": "P1-STRUCT-MISSING-IN-SCHEDULE",
+        "category": "cross_document",
+        "severity": "critical",
+        "title": "Structure B-10 missing from schedule"
+      }
+    ]
+  },
+  "b1_verification": {
+    "present": true,
+    "count": 3,
+    "observations": [
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0001",
+        "rule_id": "P1-STRUCT-MISSING-IN-DRAWING",
+        "severity": "critical",
+        "title": "Structure B-1 missing from drawings",
+        "evidence_ids": [
+          "EV-DOC-085965a8-00071"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0034",
+        "rule_id": "P1-STRUCT-MISSING-IN-TEXT",
+        "severity": "critical",
+        "title": "Structure B-1 missing from DPR text",
+        "evidence_ids": [
+          "EV-DOC-085965a8-00071"
+        ]
+      },
+      {
+        "observation_id": "OBS-RUN-2c67e5ea-0067",
+        "rule_id": "P1-STRUCT-MISSING-IN-SCHEDULE",
+        "severity": "critical",
+        "title": "Structure B-10 missing from schedule",
+        "evidence_ids": [
+          "EV-DOC-7dfd4548-33331",
+          "EV-DOC-a8011d22-08675",
+          "EV-DOC-84d648ee-03751",
+          "EV-DOC-454d9e99-00048",
+          "EV-DOC-454d9e99-00149",
+          "EV-DOC-454d9e99-00230",
+          "EV-DOC-454d9e99-00233",
+          "EV-DOC-454d9e99-00235",
+          "EV-DOC-454d9e99-00237",
+          "EV-DOC-454d9e99-00271",
+          "EV-DOC-454d9e99-00273",
+          "EV-DOC-454d9e99-00319",
+          "EV-DOC-454d9e99-00398",
+          "EV-DOC-454d9e99-00400",
+          "EV-DOC-454d9e99-00402",
+          "EV-DOC-454d9e99-00404",
+          "EV-DOC-454d9e99-00412",
+          "EV-DOC-085965a8-00005",
+          "EV-DOC-085965a8-00008",
+          "EV-DOC-085965a8-00012",
+          "EV-DOC-085965a8-00074",
+          "EV-DOC-085965a8-00100",
+          "EV-DOC-085965a8-00162",
+          "EV-DOC-085965a8-00186",
+          "EV-DOC-085965a8-00188",
+          "EV-DOC-085965a8-00190",
+          "EV-DOC-085965a8-00192",
+          "EV-DOC-085965a8-00197",
+          "EV-DOC-085965a8-00230",
+          "EV-DOC-085965a8-00237",
+          "EV-DOC-085965a8-00242",
+          "EV-DOC-085965a8-00251",
+          "EV-DOC-085965a8-00308",
+          "EV-DOC-085965a8-00434",
+          "EV-DOC-085965a8-00435",
+          "EV-DOC-085965a8-00469",
+          "EV-DOC-085965a8-00470",
+          "EV-DOC-085965a8-00525",
+          "EV-DOC-085965a8-00527",
+          "EV-DOC-085965a8-00528",
+          "EV-DOC-085965a8-00567",
+          "EV-DOC-085965a8-00969",
+          "EV-DOC-085965a8-00973",
+          "EV-DOC-085965a8-01023",
+          "EV-DOC-085965a8-01056",
+          "EV-DOC-085965a8-01064",
+          "EV-DOC-085965a8-01086",
+          "EV-DOC-085965a8-01089",
+          "EV-DOC-085965a8-01097",
+          "EV-DOC-085965a8-01102",
+          "EV-DOC-085965a8-01134",
+          "EV-DOC-085965a8-01434",
+          "EV-DOC-085965a8-01448",
+          "EV-DOC-085965a8-01489",
+          "EV-DOC-085965a8-01514",
+          "EV-DOC-085965a8-01562",
+          "EV-DOC-085965a8-01611",
+          "EV-DOC-085965a8-01659",
+          "EV-DOC-085965a8-01747",
+          "EV-DOC-085965a8-01840",
+          "EV-DOC-085965a8-01886",
+          "EV-DOC-085965a8-01915",
+          "EV-DOC-085965a8-01923",
+          "EV-DOC-085965a8-01925",
+          "EV-DOC-085965a8-01960",
+          "EV-DOC-085965a8-02133",
+          "EV-DOC-085965a8-02134",
+          "EV-DOC-085965a8-02872",
+          "EV-DOC-085965a8-02876",
+          "EV-DOC-085965a8-02879",
+          "EV-DOC-9fb3e8f7-00160",
+          "EV-DOC-9fb3e8f7-00177",
+          "EV-DOC-9fb3e8f7-00196"
+        ]
+      }
+    ]
+  },
+  "out_of_scope_units": [
+    {
+      "id": "CU-DOC-2402caaa-00001",
+      "run_id": "RUN-2c67e5ea",
+      "document_id": "DOC-2402caaa",
+      "kind": "drawing_label",
+      "ref": "evidence:EV-DOC-2402caaa-00001:p1",
+      "checked": false,
+      "rules_applied": [],
+      "unchecked_reason": "out_of_scope"
+    },
+    {
+      "id": "CU-DOC-cf09db14-00001",
+      "run_id": "RUN-2c67e5ea",
+      "document_id": "DOC-cf09db14",
+      "kind": "section",
+      "ref": "evidence:EV-DOC-cf09db14-00001:p1",
+      "checked": false,
+      "rules_applied": [],
+      "unchecked_reason": "out_of_scope"
+    }
+  ]
 }

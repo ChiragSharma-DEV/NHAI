@@ -10,7 +10,8 @@ import pytest
 from fastapi.testclient import TestClient
 
 import app.api.runs as runs_api
-from app.core.config import get_settings
+import app.core.config as app_config
+from app.core.config import MAX_UPLOAD_BYTES, get_settings
 from app.schemas import DocKind, Document, Evidence, Observation, Run
 
 
@@ -89,15 +90,19 @@ def test_upload_validation_and_payload_too_large(
     client: TestClient,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
+    assert MAX_UPLOAD_BYTES == 524288000
+
     run_id = client.post("/api/runs", json={"name": "Upload Guard Run"}).json()["id"]
 
-    bad_ext = client.post(
-        f"/api/runs/{run_id}/documents",
-        files=[("files", ("malware.exe", b"MZ", "application/octet-stream"))],
-    )
-    assert bad_ext.status_code == 400
-    assert bad_ext.json()["error"]["code"] == "VALIDATION"
+    for bad_name in ("malware.exe", "archive.zip"):
+        bad_ext = client.post(
+            f"/api/runs/{run_id}/documents",
+            files=[("files", (bad_name, b"PK\x03\x04", "application/octet-stream"))],
+        )
+        assert bad_ext.status_code == 400
+        assert bad_ext.json()["error"]["code"] == "VALIDATION"
 
+    monkeypatch.setattr(runs_api, "UPLOAD_CHUNK_SIZE", 4)
     monkeypatch.setattr(runs_api, "MAX_UPLOAD_BYTES", 10)
     too_big = client.post(
         f"/api/runs/{run_id}/documents",
@@ -106,6 +111,60 @@ def test_upload_validation_and_payload_too_large(
     assert too_big.status_code == 413
     assert too_big.json()["error"]["code"] == "PAYLOAD_TOO_LARGE"
     assert list((get_settings().uploads_dir / run_id).iterdir()) == []
+
+    # Also verify patching app.core.config.MAX_UPLOAD_BYTES is respected
+    monkeypatch.setattr(runs_api, "MAX_UPLOAD_BYTES", MAX_UPLOAD_BYTES)
+    monkeypatch.setattr(app_config, "MAX_UPLOAD_BYTES", 8)
+    too_big_cfg = client.post(
+        f"/api/runs/{run_id}/documents",
+        files=[("files", ("big2.txt", b"0123456789", "text/plain"))],
+    )
+    assert too_big_cfg.status_code == 413
+    assert too_big_cfg.json()["error"]["code"] == "PAYLOAD_TOO_LARGE"
+
+
+def test_out_of_scope_pptx_and_kmz_recorded_and_in_coverage(
+    client: TestClient,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    run_id = client.post("/api/runs", json={"name": "OOS Upload Run"}).json()["id"]
+
+    classify_calls: list[str] = []
+    ingest_stub = types.ModuleType("pipeline.ingest")
+
+    def fail_if_called(path: object) -> DocKind:
+        classify_calls.append(str(path))
+        raise AssertionError("out-of-scope files must not be parsed")
+
+    ingest_stub.classify = fail_if_called  # type: ignore[attr-defined]
+    monkeypatch.setitem(sys.modules, "pipeline.ingest", ingest_stub)
+
+    resp = client.post(
+        f"/api/runs/{run_id}/documents",
+        files=[
+            ("files", ("briefing.pptx", b"PK\x03\x04pptx-data", "application/octet-stream")),
+            ("files", ("alignment.kmz", b"PK\x03\x04kmz-data", "application/octet-stream")),
+        ],
+    )
+    assert resp.status_code == 201
+    docs = resp.json()
+    assert len(docs) == 2
+    assert classify_calls == []
+    for doc in docs:
+        assert doc["kind"] == DocKind.other.value
+        assert doc["error"] == "out_of_scope"
+
+    cov = client.get(f"/api/runs/{run_id}/coverage")
+    assert cov.status_code == 200
+    cov_body = cov.json()
+    assert cov_body["total"] == 2
+    assert cov_body["checked"] == 0
+    assert cov_body["percent"] == 0.0
+    assert [u["unchecked_reason"] for u in cov_body["unchecked"]] == [
+        "out_of_scope",
+        "out_of_scope",
+    ]
+    assert {u["ref"] for u in cov_body["unchecked"]} == {"briefing.pptx", "alignment.kmz"}
 
 
 def test_page_image_serving_and_404(client: TestClient) -> None:

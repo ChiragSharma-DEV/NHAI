@@ -14,7 +14,12 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from eval.run_eval import evaluate_observations, render_report_markdown  # noqa: E402
+from eval.run_eval import (  # noqa: E402
+    evaluate_observations,
+    partition_unlabelled_drawing_observations,
+    render_report_markdown,
+    verify_b1_observations,
+)
 from eval.seeded.make_seeded import generate_seeded_pack  # noqa: E402
 
 
@@ -222,3 +227,34 @@ def test_run_eval_scoring_exact_fallback_miss_and_fp() -> None:
     assert "fallback_category_severity" in md
     assert "OBS-3" in md
     assert "ERR-003" in md
+
+
+def test_partition_unlabelled_drawings_and_b1_check() -> None:
+    observations = [
+        {"id": "OBS-1", "rule_id": "P1-STRUCT-MISSING-IN-DRAWING", "severity": "critical", "title": "Structure B-1 missing from drawings", "evidence_ids": ["EV-1"]},
+        {"id": "OBS-2", "rule_id": "P1-SPAN-DIM-MISMATCH", "severity": "major", "title": "Span mismatch on drawing", "evidence_ids": ["EV-2"]},
+        {"id": "OBS-3", "rule_id": "P1-STRUCT-MISSING-IN-SCHEDULE", "severity": "critical", "title": "Drawing struct missing", "evidence_ids": ["EV-3"]},
+    ]
+    ev_meta = {
+        "EV-1": ("Schedule B (NH-753B).pdf", 3),
+        "EV-2": ("NH 753B - Plan & Profile.pdf", 4),
+        "EV-3": ("Netrang Road Furniture Drawing.pdf", 1),
+    }
+    observations.append(
+        {
+            "id": "OBS-4",
+            "rule_id": "P1-STRUCT-MISSING-IN-SCHEDULE",
+            "severity": "critical",
+            "title": "Cross-doc drawing struct missing",
+            "evidence_ids": ["EV-3", "EV-1"],
+        }
+    )
+    scored, unlabelled = partition_unlabelled_drawing_observations(observations, ev_meta)
+    assert [o["id"] for o in scored] == ["OBS-1"]
+    assert [o["id"] for o in unlabelled] == ["OBS-2", "OBS-3", "OBS-4"]
+
+    b1 = verify_b1_observations(observations)
+    assert b1["present"] is True
+    assert b1["count"] == 1
+    assert b1["observations"][0]["observation_id"] == "OBS-1"
+

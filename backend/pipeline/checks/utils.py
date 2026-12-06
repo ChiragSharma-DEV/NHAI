@@ -109,8 +109,8 @@ def parse_chainage_m(val: Any, unit: str | None = None) -> int | None:
     norm_u = normalize_unit_str(unit)
     if isinstance(val, (int, float)):
         if norm_u == "km":
-            return int(round(float(val) * 1000.0))
-        return int(round(float(val)))
+            return round(float(val) * 1000.0)
+        return round(float(val))
     if not isinstance(val, str):
         return None
 
@@ -121,18 +121,18 @@ def parse_chainage_m(val: Any, unit: str | None = None) -> int | None:
     if m:
         km_part = int(m.group(1))
         m_part = float(m.group(2))
-        return km_part * 1000 + int(round(m_part))
+        return km_part * 1000 + round(m_part)
     m_km = _CHAINAGE_KM_RE.match(s)
     if m_km:
-        return int(round(float(m_km.group(1)) * 1000.0))
+        return round(float(m_km.group(1)) * 1000.0)
     m_m = _CHAINAGE_M_RE.match(s)
     if m_m:
-        return int(round(float(m_m.group(1))))
+        return round(float(m_m.group(1)))
     num = parse_number(s)
     if num is not None:
         if norm_u == "km":
-            return int(round(num * 1000.0))
-        return int(round(num))
+            return round(num * 1000.0)
+        return round(num)
     return None
 
 

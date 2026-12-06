@@ -19,7 +19,7 @@ def _norm_param_key(raw: Any) -> str:
 
 
 def _fmt_num(val: float) -> int | float:
-    return int(round(val)) if abs(val - round(val)) < 1e-9 else round(val, 4)
+    return round(val) if abs(val - round(val)) < 1e-9 else round(val, 4)
 
 
 def _extract_clause_from_fact(fact: Fact, default_verified: bool) -> ClauseRef:
