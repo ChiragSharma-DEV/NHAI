@@ -3,7 +3,6 @@ from __future__ import annotations
 import logging
 import re
 import shutil
-from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -430,9 +429,12 @@ def extract_pdf(
     facts: list[Fact] = []
     evidence: list[Evidence] = []
 
-    fitz_doc = pymupdf.open(str(path))
-    plumber_doc = pdfplumber.open(str(path))
+    fitz_doc = None
+    plumber_doc = None
     try:
+        fitz_doc = pymupdf.open(str(path))
+        if kind != DocKind.drawing:
+            plumber_doc = pdfplumber.open(str(path))
         # Read title pages (1-2) for reference code/edition metadata
         first_pages_text: list[str] = []
         for idx in range(min(2, len(fitz_doc))):
@@ -451,14 +453,20 @@ def extract_pdf(
             page_no = page_idx + 1
             try:
                 fitz_page = fitz_doc[page_idx]
-                p_page = plumber_doc.pages[page_idx]
+                p_page = plumber_doc.pages[page_idx] if plumber_doc is not None else None
 
                 pw = float(fitz_page.rect.width) or 1.0
                 ph = float(fitz_page.rect.height) or 1.0
-                p_origin_x = float(p_page.bbox[0])
-                p_origin_y = float(p_page.bbox[1])
-                p_width = float(p_page.width) or pw
-                p_height = float(p_page.height) or ph
+                if p_page is not None:
+                    p_origin_x = float(p_page.bbox[0])
+                    p_origin_y = float(p_page.bbox[1])
+                    p_width = float(p_page.width) or pw
+                    p_height = float(p_page.height) or ph
+                else:
+                    p_origin_x = 0.0
+                    p_origin_y = 0.0
+                    p_width = pw
+                    p_height = ph
 
                 fitz_plain = (fitz_page.get_text("text") or "").strip()
 
@@ -540,11 +548,15 @@ def extract_pdf(
                         )
                     continue
 
-                # 1. Extract tables using pdfplumber
+                # 1. Extract tables using pdfplumber (skip for drawings; extract text only)
                 table_bboxes: list[list[float]] = []
                 table_text_blobs: list[str] = []
 
-                found_tables = p_page.find_tables() or []
+                found_tables = (
+                    (p_page.find_tables() or [])
+                    if (kind != DocKind.drawing and p_page is not None)
+                    else []
+                )
                 for t_idx, tbl in enumerate(found_tables):
                     table_id = f"p{page_no}-t{t_idx + 1}"
                     raw_grid = tbl.extract() or []
@@ -705,9 +717,12 @@ def extract_pdf(
                         norm_lb = _norm_bbox(lb[0], lb[1], lb[2], lb[3], pw, ph)
 
                         # Avoid duplicating text already captured in pdfplumber tables
-                        if table_bboxes and _center_in_any_box(norm_lb, table_bboxes):
-                            if line_text.lower() in combined_table_text:
-                                continue
+                        if (
+                            table_bboxes
+                            and _center_in_any_box(norm_lb, table_bboxes)
+                            and line_text.lower() in combined_table_text
+                        ):
+                            continue
 
                         max_size = round(max(float(s.get("size", 0.0)) for s in spans), 2)
                         is_bold = any(
@@ -732,10 +747,10 @@ def extract_pdf(
                     if block_line_evs:
                         page_text_blocks.append(block_line_evs)
 
-                # Detect pipe-delimited borderless tables on the page (common in text schedules/BOQs)
+                # Detect pipe-delimited borderless tables on the page (skip for drawings; extract text only)
                 pipe_table_indices: set[int] = set()
                 text_table_counter = 0
-                idx_cursor = 0
+                idx_cursor = 0 if kind != DocKind.drawing else len(flat_text_lines)
                 while idx_cursor < len(flat_text_lines):
                     if "|" in flat_text_lines[idx_cursor][0]:
                         run_end = idx_cursor + 1
@@ -811,7 +826,7 @@ def extract_pdf(
                             re.IGNORECASE,
                         )
                         if tail_m:
-                            head_m = re.match(r"^(\d{1,4}(?:\s*\+\s*\d{1,3}|\.\d+)?(?:\s*(?:m|km))?)\b", next_txt, re.I)
+                            head_m = re.match(r"^(\d{1,4}(?:\s*\+\s*\d{1,3}|\.\d+)?(?:\s*(?:m|km))?)\b", next_txt, re.IGNORECASE)
                             if head_m:
                                 seam = f"{tail_m.group(1)} {head_m.group(1)}"
                                 prev_sids = extract_structure_ids(prev_txt) if kind in (DocKind.dpr_report, DocKind.drawing, DocKind.schedule) else []
@@ -842,7 +857,7 @@ def extract_pdf(
                             re.IGNORECASE,
                         )
                         if param_tail:
-                            head_p = re.match(r"^(\d+(?:\.\d+)?\s*(?:kmph|km/h|kph|m|mtr|metres?|meters?|%|years?|yrs?|msa)\b)", next_txt, re.I)
+                            head_p = re.match(r"^(\d+(?:\.\d+)?\s*(?:kmph|km/h|kph|m|mtr|metres?|meters?|%|years?|yrs?|msa)\b)", next_txt, re.IGNORECASE)
                             if head_p:
                                 seam = f"{param_tail.group(1)} {head_p.group(1)}"
                                 for p_key, p_val, p_unit, p_raw in extract_design_params(seam):
@@ -909,7 +924,18 @@ def extract_pdf(
                     )
                 )
     finally:
-        fitz_doc.close()
-        plumber_doc.close()
+        if fitz_doc is not None:
+            try:
+                fitz_doc.close()
+            except Exception as exc:
+                logger.warning("Failed to close PyMuPDF document %s: %s", path.name, exc)
+        if plumber_doc is not None:
+            try:
+                try:
+                    plumber_doc.close()
+                except Exception as exc:
+                    logger.warning("Failed to close pdfplumber document %s: %s", path.name, exc)
+            finally:
+                plumber_doc = None
 
     return facts, evidence

@@ -21,19 +21,19 @@ _TOTAL_RE = re.compile(
 )
 
 _HEADER_KEYWORDS: list[tuple[str, re.Pattern[str]]] = [
-    ("item_code", re.compile(r"^(?:item\s*(?:no|code|#)?|boq\s*code|s\.?\s*no\.?|sr\.?\s*no\.?|sl\.?\s*no\.?|code)$", re.I)),
-    ("structure_id", re.compile(r"(?:structure\s*(?:id|no\.?|number)|str\.?\s*id|bridge\s*(?:no\.?|id)|culvert\s*(?:no\.?|id))", re.I)),
-    ("structure_type", re.compile(r"(?:type\s*of\s*structure|structure\s*type|type\s*of\s*bridge|type\s*of\s*culvert|^type$|category)", re.I)),
-    ("description", re.compile(r"(?:description|particulars|item\s*of\s*work|work\s*description|name\s*of\s*structure)", re.I)),
-    ("chainage", re.compile(r"(?:chainage|design\s*ch|existing\s*ch|^ch\.?$|location)", re.I)),
-    ("span", re.compile(r"(?:span\s*arrangement|^spans?$|no\.?\s*(?:&|and)\s*span|span\s*\(?m\)?)", re.I)),
-    ("width", re.compile(r"(?:^width\b|carriageway\s*width|clear\s*width|vent\s*width)", re.I)),
-    ("height", re.compile(r"(?:^height\b|clear\s*height|vent\s*height|vertical\s*clearance)", re.I)),
-    ("dimensions", re.compile(r"(?:dimensions?|size|opening|barrel\s*size|box\s*size|dia(?:meter)?)", re.I)),
-    ("quantity", re.compile(r"(?:^qty\.?$|quantity|quantities|approx\.?\s*qty)", re.I)),
-    ("unit", re.compile(r"(?:^units?$|^uom$)", re.I)),
-    ("rate", re.compile(r"(?:^rate\b|unit\s*rate|rate\s*\(?rs\.?\)?|rate\s*in\s*rs)", re.I)),
-    ("amount", re.compile(r"(?:^amount\b|total\s*amount|total\s*cost|amount\s*\(?rs\.?\)?|cost\s*\(?rs\.?\)?)", re.I)),
+    ("item_code", re.compile(r"^(?:item\s*(?:no|code|#)?|boq\s*code|s\.?\s*no\.?|sr\.?\s*no\.?|sl\.?\s*no\.?|code)$", re.IGNORECASE)),
+    ("structure_id", re.compile(r"(?:structure\s*(?:id|no\.?|number)|str\.?\s*id|bridge\s*(?:no\.?|id)|culvert\s*(?:no\.?|id))", re.IGNORECASE)),
+    ("structure_type", re.compile(r"(?:type\s*of\s*structure|structure\s*type|type\s*of\s*bridge|type\s*of\s*culvert|^type$|category)", re.IGNORECASE)),
+    ("description", re.compile(r"(?:description|particulars|item\s*of\s*work|work\s*description|name\s*of\s*structure)", re.IGNORECASE)),
+    ("chainage", re.compile(r"(?:chainage|design\s*ch|existing\s*ch|^ch\.?$|location)", re.IGNORECASE)),
+    ("span", re.compile(r"(?:span\s*arrangement|^spans?$|no\.?\s*(?:&|and)\s*span|span\s*\(?m\)?)", re.IGNORECASE)),
+    ("width", re.compile(r"(?:^width\b|carriageway\s*width|clear\s*width|vent\s*width)", re.IGNORECASE)),
+    ("height", re.compile(r"(?:^height\b|clear\s*height|vent\s*height|vertical\s*clearance)", re.IGNORECASE)),
+    ("dimensions", re.compile(r"(?:dimensions?|size|opening|barrel\s*size|box\s*size|dia(?:meter)?)", re.IGNORECASE)),
+    ("quantity", re.compile(r"(?:^qty\.?$|quantity|quantities|approx\.?\s*qty)", re.IGNORECASE)),
+    ("unit", re.compile(r"(?:^units?$|^uom$)", re.IGNORECASE)),
+    ("rate", re.compile(r"(?:^rate\b|unit\s*rate|rate\s*\(?rs\.?\)?|rate\s*in\s*rs)", re.IGNORECASE)),
+    ("amount", re.compile(r"(?:^amount\b|total\s*amount|total\s*cost|amount\s*\(?rs\.?\)?|cost\s*\(?rs\.?\)?)", re.IGNORECASE)),
 ]
 
 
@@ -74,9 +74,7 @@ def detect_table_schema(
         roles: dict[int, str] = {}
         for c_idx, cell in enumerate(rows[i].cells):
             role = _match_header_role(cell)
-            if role and role not in roles.values():
-                roles[c_idx] = role
-            elif role in ("width", "height") and role not in roles.values():
+            if role and role not in roles.values() or role in ("width", "height") and role not in roles.values():
                 roles[c_idx] = role
         score = len(roles)
         # Prefer rows that do not look like pure numeric data
@@ -186,7 +184,7 @@ def extract_facts_from_table(
     if not rows:
         return [], prev_col_map
 
-    data_start, col_map, headers = detect_table_schema(rows, prev_col_map=prev_col_map)
+    data_start, col_map, _headers = detect_table_schema(rows, prev_col_map=prev_col_map)
     facts: list[Fact] = []
 
     role_to_col: dict[str, int] = {}
@@ -214,12 +212,16 @@ def extract_facts_from_table(
         ev_id = r_rec.evidence.id
         merged_flags = r_rec.merged_from_prev
 
-        def get_cell(role: str) -> tuple[str, bool]:
+        def get_cell(
+            role: str,
+            _cells: list[str] = cells,
+            _merged: list[bool] = merged_flags,
+        ) -> tuple[str, bool]:
             idx = role_to_col.get(role)
-            if idx is None or idx >= len(cells):
+            if idx is None or idx >= len(_cells):
                 return "", False
-            is_merged = merged_flags[idx] if idx < len(merged_flags) else False
-            return cells[idx].strip(), is_merged
+            is_merged = _merged[idx] if idx < len(_merged) else False
+            return _cells[idx].strip(), is_merged
 
         # 1. Check BOQ Total Row
         if is_boq_table or kind == DocKind.boq:
@@ -269,10 +271,11 @@ def extract_facts_from_table(
             amt_val = _parse_numeric_cell(amt_raw)
             norm_unit = normalize_unit(unit_raw) if unit_raw else None
 
-            if desc or item_code:
+            if (desc or item_code) and (
+                qty_val is not None or rate_val is not None or amt_val is not None or norm_unit is not None
+            ):
                 # Skip section-header-only rows that have no numbers and no unit
-                if qty_val is not None or rate_val is not None or amt_val is not None or norm_unit is not None:
-                    facts.append(
+                facts.append(
                         Fact(
                             id=id_gen.next_ft(),
                             document_id=document_id,

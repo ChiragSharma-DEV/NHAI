@@ -253,6 +253,7 @@ def test_doc_kind_and_boq_total_type_attrs(fx: dict[str, Path], monkeypatch: pyt
 
 def test_borderless_pipe_schedule_and_title_only_reference_pdf(tmp_path: Path) -> None:
     from reportlab.pdfgen import canvas
+
     from pipeline.graph.builder import infer_doc_role_for_fact
 
     sched_pdf = tmp_path / "pipe_schedule.pdf"
@@ -356,3 +357,204 @@ def test_mixed_text_and_scanned_page_emits_ocr_unavailable(
     assert scan_evs[0].source == "ocr"
     assert scan_evs[0].attrs["unreadable_scan"] is True
     assert scan_evs[0].attrs["doc_kind"] == "dpr_report"
+
+
+def test_xlsx_trailing_empty_rows_and_merged_cells(tmp_path: Path) -> None:
+    import openpyxl
+
+    wb_path = tmp_path / "sparse_merged.xlsx"
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.title = "Schedule"
+    ws.append(["Structure ID", "Type of Structure", "Chainage", "Span Arrangement"])
+    ws.append(["MNB-01", "Minor Bridge", "KM 10+200", "2 x 12.0 m"])
+    ws.append([None, "Minor Bridge", "KM 10+220", "1 x 12.0 m"])
+    ws.merge_cells("A2:A3")
+    # Simulate trailing empty formatted cell far down the sheet
+    ws.cell(row=5000, column=1, value=None)
+    wb.save(wb_path)
+    wb.close()
+
+    facts, evs = extract_document(wb_path, "DOC-aaaa0016", DocKind.schedule)
+    _assert_valid_contract(facts, evs, "DOC-aaaa0016", expect_bbox=False)
+    assert len(evs) == 3
+    structures = [f for f in facts if f.kind == "structure"]
+    assert len(structures) == 1
+    assert structures[0].key == "MNB-01"
+    spans = [f for f in facts if f.kind == "span"]
+    assert len(spans) == 2
+    assert all(s.attrs.get("structure_id") == "MNB-01" for s in spans)
+
+
+def test_xlsx_stops_after_200_empty_rows_with_1m_formatting(tmp_path: Path) -> None:
+    import time
+    import openpyxl
+
+    wb_path = tmp_path / "formatted_1m.xlsx"
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.title = "HCR "
+    ws.append(["Item Code", "Description", "Unit", "Qty", "Rate", "Amount"])
+    for r in range(2, 21):
+        ws.append([f"1.{r:02d}", f"Curve item {r}", "rm", 10, 100, 1000])
+    # Materialize formatted empty rows after row 20 and declare formatting out to row 1,048,000
+    for r in range(21, 300):
+        ws.cell(row=r, column=1).number_format = "0.00"
+    ws.cell(row=1_048_000, column=1).number_format = "0.00"
+    assert ws.max_row == 1_048_000
+    wb.save(wb_path)
+    wb.close()
+
+    t0 = time.monotonic()
+    facts, evs = extract_document(wb_path, "DOC-aaaa0017", DocKind.boq)
+    elapsed = time.monotonic() - t0
+
+    assert elapsed < 10.0
+    _assert_valid_contract(facts, evs, "DOC-aaaa0017", expect_bbox=False)
+    assert len(evs) == 20
+    assert evs[-1].attrs["last_non_empty_row"] == 20
+    assert all(not e.attrs.get("partial") for e in evs)
+
+
+def test_xlsx_warns_and_marks_partial_on_data_after_500_row_gap(
+    tmp_path: Path, caplog: pytest.LogCaptureFixture
+) -> None:
+    import openpyxl
+    from pipeline.coverage.tracker import CoverageTracker, build_coverage_units
+
+    wb_path = tmp_path / "gap_500.xlsx"
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.title = "GappedSheet"
+    ws.append(["Item Code", "Description", "Unit", "Qty", "Rate", "Amount"])
+    for r in range(2, 21):
+        ws.append([f"2.{r:02d}", f"Item {r}", "cum", 5, 200, 1000])
+    # Leave a 500-row empty gap (rows 21..520), then write data at rows 521..525
+    for r in range(521, 526):
+        row_vals = [f"9.{r}", f"Trailing item {r}", "cum", 1, 500, 500]
+        for c_idx, val in enumerate(row_vals, start=1):
+            ws.cell(row=r, column=c_idx, value=val)
+    wb.save(wb_path)
+    wb.close()
+
+    with caplog.at_level("WARNING"):
+        facts, evs = extract_document(wb_path, "DOC-aaaa0018", DocKind.boq)
+
+    _assert_valid_contract(facts, evs, "DOC-aaaa0018", expect_bbox=False)
+    # 20 read rows + 1 partial-read marker evidence
+    read_evs = [e for e in evs if not e.attrs.get("partial")]
+    partial_evs = [e for e in evs if e.attrs.get("partial") is True]
+    assert len(read_evs) == 20
+    assert read_evs[-1].attrs["last_non_empty_row"] == 20
+    assert len(partial_evs) == 1
+    assert partial_evs[0].attrs["skipped_row_range"] == [221, 525]
+
+    warn_msgs = [rec.message for rec in caplog.records if rec.levelname == "WARNING"]
+    assert any("GappedSheet" in m and "221-525" in m for m in warn_msgs)
+
+    units = build_coverage_units(
+        facts,
+        {e.id: e for e in evs},
+        run_id="RUN-TEST0001",
+        tracker=CoverageTracker(),
+    )
+    partial_units = [u for u in units if "GappedSheet" in u.ref and "partially read" in u.ref]
+    assert len(partial_units) == 1
+    assert partial_units[0].checked is False
+    assert partial_units[0].unchecked_reason == "parse_failed"
+
+
+def test_drawing_pdf_skips_pdfplumber_find_tables(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import pdfplumber
+    import pdfplumber.page
+    from reportlab.lib import colors
+    from reportlab.platypus import SimpleDocTemplate, Table, TableStyle
+
+    drg_pdf = tmp_path / "drawing_plan.pdf"
+    doc = SimpleDocTemplate(str(drg_pdf))
+    tbl = Table([["Structure", "Chainage"], ["VUP-01", "KM 12+450"]])
+    tbl.setStyle(TableStyle([("GRID", (0, 0), (-1, -1), 0.75, colors.black)]))
+    doc.build([tbl])
+
+    def fail_if_called(*args, **kwargs):
+        raise AssertionError("pdfplumber should not be called for DocKind.drawing")
+
+    monkeypatch.setattr(pdfplumber, "open", fail_if_called)
+    monkeypatch.setattr(pdfplumber.page.Page, "find_tables", fail_if_called)
+
+    facts, evs = extract_document(drg_pdf, "DOC-aaaa0019", DocKind.drawing)
+    _assert_valid_contract(facts, evs, "DOC-aaaa0019", expect_bbox=True)
+    assert evs
+    assert all(e.source != "table" for e in evs)
+    assert any(f.kind == "structure" and f.key == "VUP-01" for f in facts)
+    assert any(f.kind == "chainage" and f.value == 12450 for f in facts)
+
+
+def test_plumber_close_error_logs_and_keeps_facts(
+    fx: dict[str, Path], monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
+) -> None:
+    import pdfplumber.pdf
+
+    def broken_close(self):
+        raise RuntimeError("close failed intentionally")
+
+    monkeypatch.setattr(pdfplumber.pdf.PDF, "close", broken_close)
+    with caplog.at_level("WARNING"):
+        facts, evs = extract_document(fx["schedule_merged"], "DOC-aaaa0020", DocKind.schedule)
+
+    _assert_valid_contract(facts, evs, "DOC-aaaa0020", expect_bbox=True)
+    assert any(f.kind == "structure" and f.key == "MJB-01" for f in facts)
+    assert any("Failed to close pdfplumber document" in rec.message for rec in caplog.records)
+
+
+def test_document_timeout_and_exception_mark_parse_failed_and_continue(
+    fx: dict[str, Path], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import threading
+    import pipeline.extract as extract_pkg
+
+    unblock = threading.Event()
+    orig_sync = extract_pkg._extract_document_sync
+
+    def guarded_sync(path: Path, document_id: str, kind: DocKind):
+        if path.name == "slow_doc.pdf":
+            unblock.wait(timeout=2.0)
+            return [], []
+        if path.name == "crash_doc.pdf":
+            raise RuntimeError("corrupt PDF stream")
+        return orig_sync(path, document_id, kind)
+
+    monkeypatch.setattr(extract_pkg, "_extract_document_sync", guarded_sync)
+
+    slow_pdf = tmp_path / "slow_doc.pdf"
+    slow_pdf.write_bytes(b"%PDF-1.4")
+    crash_pdf = tmp_path / "crash_doc.pdf"
+    crash_pdf.write_bytes(b"%PDF-1.4")
+
+    docs = [
+        (slow_pdf, "DOC-aaaa0021", DocKind.dpr_report, 0.05),
+        (crash_pdf, "DOC-aaaa0022", DocKind.schedule, 900.0),
+        (fx["dxf"], "DOC-aaaa0023", DocKind.drawing, 900.0),
+    ]
+    results = [extract_pkg.extract_document(p, did, dk, timeout_seconds=to) for p, did, dk, to in docs]
+    unblock.set()
+
+    slow_facts, slow_evs = results[0]
+    assert slow_facts == []
+    assert len(slow_evs) == 1
+    assert slow_evs[0].attrs["parse_failed"] is True
+    assert slow_evs[0].attrs["timed_out"] is True
+    assert "timed out" in slow_evs[0].attrs["reason"].lower()
+
+    crash_facts, crash_evs = results[1]
+    assert crash_facts == []
+    assert len(crash_evs) == 1
+    assert crash_evs[0].attrs["parse_failed"] is True
+    assert crash_evs[0].attrs["timed_out"] is False
+    assert "corrupt PDF stream" in crash_evs[0].attrs["reason"]
+
+    ok_facts, ok_evs = results[2]
+    assert any(f.kind == "structure" and f.key == "VUP-01" for f in ok_facts)
+    assert len(ok_evs) == 3
