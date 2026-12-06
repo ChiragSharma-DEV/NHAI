@@ -21,7 +21,8 @@ _TOTAL_RE = re.compile(
 )
 
 _HEADER_KEYWORDS: list[tuple[str, re.Pattern[str]]] = [
-    ("item_code", re.compile(r"^(?:item\s*(?:no|code|#)?|boq\s*code|s\.?\s*no\.?|sr\.?\s*no\.?|sl\.?\s*no\.?|code)$", re.IGNORECASE)),
+    ("serial", re.compile(r"^(?:s\.?\s*no\.?|sr\.?\s*no\.?|sl\.?\s*no\.?|serial\s*(?:no\.?|number|#)?)$", re.IGNORECASE)),
+    ("item_code", re.compile(r"^(?:item\s*(?:no\.?|code|#)|boq\s*(?:item\s*)?(?:no\.?|code)|code)$", re.IGNORECASE)),
     ("structure_id", re.compile(r"(?:structure\s*(?:id|no\.?|number)|str\.?\s*id|bridge\s*(?:no\.?|id)|culvert\s*(?:no\.?|id))", re.IGNORECASE)),
     ("structure_type", re.compile(r"(?:type\s*of\s*structure|structure\s*type|type\s*of\s*bridge|type\s*of\s*culvert|^type$|category)", re.IGNORECASE)),
     ("description", re.compile(r"(?:description|particulars|item\s*of\s*work|work\s*description|name\s*of\s*structure)", re.IGNORECASE)),
@@ -137,7 +138,7 @@ def _is_total_row(cells: list[str], col_map: dict[int, str]) -> tuple[bool, str]
     text_cols = [
         cells[c]
         for c, role in col_map.items()
-        if role in ("item_code", "description", "structure_id", "structure_type") and c < len(cells)
+        if role in ("item_code", "serial", "description", "structure_id", "structure_type") and c < len(cells)
     ]
     if not text_cols:
         text_cols = [c for c in cells[:3] if c]
@@ -260,6 +261,7 @@ def extract_facts_from_table(
         # 2. BOQ Line Item
         if is_boq_table:
             item_code, _ = get_cell("item_code")
+            serial_no, _ = get_cell("serial")
             desc, _ = get_cell("description")
             qty_raw, _ = get_cell("quantity")
             unit_raw, _ = get_cell("unit")
@@ -285,6 +287,7 @@ def extract_facts_from_table(
                             unit=norm_unit,
                             attrs={
                                 "item_code": item_code or None,
+                                "serial": serial_no or None,
                                 "description": desc,
                                 "quantity": qty_val,
                                 "unit": norm_unit,
@@ -302,11 +305,12 @@ def extract_facts_from_table(
         # 3. Technical Schedule Row
         row_sid: str | None = None
         if is_schedule_table:
+            serial_no, _ = get_cell("serial")
             sid_raw, sid_merged = get_cell("structure_id")
             if not sid_raw and "structure_id" not in role_to_col:
-                # Try finding structure ID in the first couple of text columns
+                # Try finding structure ID in the first couple of text columns (schedule row context)
                 for c_txt in cells[:3]:
-                    sids = extract_structure_ids(c_txt)
+                    sids = extract_structure_ids(c_txt, require_context=False)
                     if sids:
                         sid_raw = sids[0]
                         break
@@ -363,6 +367,20 @@ def extract_facts_from_table(
 
             # Emit structure Fact once per structure row (not repeated when vertically merged)
             if row_sid and not sid_merged:
+                struct_attrs: dict[str, Any] = {
+                    "type": stype_raw or None,
+                    "structure_type": stype_raw or None,
+                    "structure_id": row_sid,
+                    "span": span_parsed,
+                    "dimensions": dim_parsed,
+                    "chainage_m": ch_m,
+                    "chainage_raw": ch_raw or None,
+                    "table_id": table_id,
+                    "row": r_rec.row_idx,
+                    "doc_kind": kind.value,
+                }
+                if serial_no:
+                    struct_attrs["serial"] = serial_no
                 facts.append(
                     Fact(
                         id=id_gen.next_ft(),
@@ -371,18 +389,7 @@ def extract_facts_from_table(
                         key=row_sid,
                         value=stype_raw or row_sid,
                         unit=None,
-                        attrs={
-                            "type": stype_raw or None,
-                            "structure_type": stype_raw or None,
-                            "structure_id": row_sid,
-                            "span": span_parsed,
-                            "dimensions": dim_parsed,
-                            "chainage_m": ch_m,
-                            "chainage_raw": ch_raw or None,
-                            "table_id": table_id,
-                            "row": r_rec.row_idx,
-                            "doc_kind": kind.value,
-                        },
+                        attrs=struct_attrs,
                         evidence_ids=[ev_id],
                     )
                 )

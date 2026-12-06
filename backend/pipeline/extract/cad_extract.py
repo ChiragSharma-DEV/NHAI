@@ -93,7 +93,7 @@ def extract_dxf(
             evidence.append(ev)
             row_counter += 1
 
-            sids = extract_structure_ids(text)
+            sids = extract_structure_ids(text, require_context=True)
             chs = extract_chainages_from_text(text)
 
             for sid in sids:

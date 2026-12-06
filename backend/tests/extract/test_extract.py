@@ -496,6 +496,7 @@ def test_plumber_close_error_logs_and_keeps_facts(
     fx: dict[str, Path], monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
 ) -> None:
     import pdfplumber.pdf
+    from pipeline.coverage.tracker import CoverageTracker, build_coverage_units, summarize_coverage
 
     def broken_close(self):
         raise RuntimeError("close failed intentionally")
@@ -507,6 +508,25 @@ def test_plumber_close_error_logs_and_keeps_facts(
     _assert_valid_contract(facts, evs, "DOC-aaaa0020", expect_bbox=True)
     assert any(f.kind == "structure" and f.key == "MJB-01" for f in facts)
     assert any("Failed to close pdfplumber document" in rec.message for rec in caplog.records)
+
+    partial_evs = [e for e in evs if e.attrs.get("partial") is True]
+    partial_facts = [f for f in facts if f.attrs.get("partial") is True]
+    assert len(partial_evs) == 1
+    assert len(partial_facts) == 1
+    assert "close failed intentionally" in partial_evs[0].attrs["warning"]
+    assert "close failed intentionally" in partial_facts[0].attrs["warning"]
+
+    tracker = CoverageTracker()
+    for f in facts:
+        if f.kind != "section":
+            tracker.mark_checked(f.id, "R-TEST")
+    units = build_coverage_units(facts, {e.id: e for e in evs}, run_id="RUN-CLOSE", tracker=tracker)
+    summary = summarize_coverage(units, {"DOC-aaaa0020": "technical_schedule.pdf"})
+    assert summary.percent < 100.0
+    assert any(
+        u.unchecked_reason == "parse_failed" and "partially read" in u.ref
+        for u in summary.unchecked
+    )
 
 
 def test_document_timeout_and_exception_mark_parse_failed_and_continue(
@@ -558,3 +578,71 @@ def test_document_timeout_and_exception_mark_parse_failed_and_continue(
     ok_facts, ok_evs = results[2]
     assert any(f.kind == "structure" and f.key == "VUP-01" for f in ok_facts)
     assert len(ok_evs) == 3
+
+
+def test_serial_header_maps_to_serial_not_item_code(tmp_path: Path) -> None:
+    import openpyxl
+
+    wb_path = tmp_path / "boq_serial.xlsx"
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.title = "Estimate"
+    ws.append(["Sr. No.", "Description", "Unit", "Qty", "Rate", "Amount"])
+    ws.append([1, "Earthwork in excavation", "cum", 100, 200, 20000])
+    ws.append([2, "Granular sub-base", "cum", 50, 1200, 60000])
+
+    ws2 = wb.create_sheet("WithCode")
+    ws2.append(["S. No.", "Item Code", "Description", "Unit", "Qty", "Rate", "Amount"])
+    ws2.append([1, "3.01", "Dense Bituminous Macadam", "cum", 20, 6500, 130000])
+    wb.save(wb_path)
+    wb.close()
+
+    facts, evs = extract_document(wb_path, "DOC-aaaa0024", DocKind.boq)
+    _assert_valid_contract(facts, evs, "DOC-aaaa0024", expect_bbox=False)
+
+    boq_lines = [f for f in facts if f.kind == "boq_line"]
+    assert len(boq_lines) == 3
+
+    # First two lines only had Sr. No. -> serial field set, item_code is None, key is not '1'/'2'
+    assert boq_lines[0].attrs["serial"] == "1"
+    assert boq_lines[0].attrs["item_code"] is None
+    assert boq_lines[0].key == "Estimate:r1"
+    assert boq_lines[1].attrs["serial"] == "2"
+    assert boq_lines[1].attrs["item_code"] is None
+    assert boq_lines[1].key == "Estimate:r2"
+
+    # Third line had both S. No. and Item Code
+    assert boq_lines[2].attrs["serial"] == "1"
+    assert boq_lines[2].attrs["item_code"] == "3.01"
+    assert boq_lines[2].key == "3.01"
+
+
+def test_structure_id_context_title_block_appendix_and_boundaries(tmp_path: Path) -> None:
+    from reportlab.pdfgen import canvas
+    from pipeline.extract.patterns import extract_structure_ids
+
+    # Token-boundary, phrase rejection, and context unit checks
+    assert extract_structure_ids("B-10 KRISHNA IND. ESTATE, OPP.") == []
+    assert extract_structure_ids("Typical Cross Section in Appendix B-1 at KM 12+450") == []
+    assert extract_structure_ids("Culvert details in Annexure B-1 and Schedule C-2 at KM 5+000") == []
+    assert extract_structure_ids("NH-753B-10 bridge at KM 10+000") == []
+    assert extract_structure_ids("Bridge B-10.5 at KM 10+000") == []
+    assert extract_structure_ids("Standalone B-10 without context") == []
+    assert extract_structure_ids("Minor Bridge B-10 proposed") == ["B-10"]
+    assert extract_structure_ids("Culvert C-04 at Ch. 4+200") == ["C-04"]
+    assert extract_structure_ids("Structure VUP-02") == ["VUP-02"]
+
+    # Drawing PDF check: title-block B-10 rejected even when page has valid structures/chainages
+    pdf_path = tmp_path / "drawing_context.pdf"
+    c = canvas.Canvas(str(pdf_path))
+    c.setPageSize((595, 842))
+    c.drawString(50, 760, "Major Bridge MJB-01 at KM 12+450")
+    c.drawString(50, 740, "See Appendix B-1 for culvert details at KM 14+000")
+    c.drawString(50, 120, "B-10 KRISHNA IND. ESTATE, OPP. BRIDGE ROAD")
+    c.showPage()
+    c.save()
+
+    facts, evs = extract_document(pdf_path, "DOC-aaaa0025", DocKind.drawing)
+    _assert_valid_contract(facts, evs, "DOC-aaaa0025", expect_bbox=True)
+    structs = [f.key for f in facts if f.kind == "structure"]
+    assert structs == ["MJB-01"]

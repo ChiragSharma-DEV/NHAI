@@ -22,6 +22,7 @@ from pipeline.extract.patterns import (
     extract_structure_ids,
     extract_structure_ids_with_offsets,
     format_chainage,
+    is_title_block_text,
 )
 from pipeline.extract.tables import (
     TableRowRecord,
@@ -183,9 +184,14 @@ def _emit_text_line_facts(
     seen_section_keys: set[str],
     corridor_end_m: int = 200_000,
     fallback_sid: str | None = None,
+    context_text: str = "",
 ) -> list[Fact]:
     facts: list[Fact] = []
-    sid_hits = extract_structure_ids_with_offsets(text) if kind in (DocKind.dpr_report, DocKind.drawing, DocKind.schedule) else []
+    sid_hits = (
+        extract_structure_ids_with_offsets(text, require_context=True, context_text=context_text)
+        if kind in (DocKind.dpr_report, DocKind.drawing, DocKind.schedule)
+        else []
+    )
     sids: list[str] = []
     for sid_val, _, _ in sid_hits:
         if sid_val not in sids:
@@ -429,6 +435,8 @@ def extract_pdf(
     facts: list[Fact] = []
     evidence: list[Evidence] = []
 
+    num_pages = 0
+    close_errors: list[str] = []
     fitz_doc = None
     plumber_doc = None
     try:
@@ -784,13 +792,40 @@ def extract_pdf(
                         idx_cursor += 1
 
                 pipe_ev_ids = {flat_text_lines[i][1].id for i in pipe_table_indices}
+
+                # Build horizontal row context per text line (so 'VUP-01' beside 'KM 12+450' has context)
+                line_ymid: dict[str, float] = {}
+                for l_txt, l_ev in flat_text_lines:
+                    if l_ev.id not in pipe_ev_ids and l_ev.bbox and not is_title_block_text(l_txt):
+                        line_ymid[l_ev.id] = (l_ev.bbox[1] + l_ev.bbox[3]) * 0.5
+
+                neighbor_ctx_by_id: dict[str, str] = {}
+                for l_txt, l_ev in flat_text_lines:
+                    ym = line_ymid.get(l_ev.id)
+                    if ym is None:
+                        continue
+                    peers = [
+                        o_txt
+                        for o_txt, o_ev in flat_text_lines
+                        if o_ev.id != l_ev.id
+                        and o_ev.id in line_ymid
+                        and abs(line_ymid[o_ev.id] - ym) <= 0.015
+                    ]
+                    if peers:
+                        neighbor_ctx_by_id[l_ev.id] = " ".join(peers)
+
                 for block_line_evs in page_text_blocks:
                     prev_block_sid: str | None = None
                     for line_text, ev in block_line_evs:
                         if ev.id in pipe_ev_ids:
                             prev_block_sid = None
                             continue
-                        line_sids = extract_structure_ids(line_text) if kind in (DocKind.dpr_report, DocKind.drawing, DocKind.schedule) else []
+                        row_ctx = neighbor_ctx_by_id.get(ev.id, "")
+                        line_sids = (
+                            extract_structure_ids(line_text, require_context=True, context_text=row_ctx)
+                            if kind in (DocKind.dpr_report, DocKind.drawing, DocKind.schedule)
+                            else []
+                        )
                         is_sec = bool(extract_dpr_section_heading(line_text)) if kind in (DocKind.dpr_report, DocKind.schedule) else False
                         fallback_sid = None if (line_sids or is_sec) else prev_block_sid
                         facts.extend(
@@ -804,6 +839,7 @@ def extract_pdf(
                                 seen_clause_keys,
                                 seen_section_keys,
                                 fallback_sid=fallback_sid,
+                                context_text=row_ctx,
                             )
                         )
                         if line_text.rstrip().endswith((".", ";", "!", "?")):
@@ -829,7 +865,12 @@ def extract_pdf(
                             head_m = re.match(r"^(\d{1,4}(?:\s*\+\s*\d{1,3}|\.\d+)?(?:\s*(?:m|km))?)\b", next_txt, re.IGNORECASE)
                             if head_m:
                                 seam = f"{tail_m.group(1)} {head_m.group(1)}"
-                                prev_sids = extract_structure_ids(prev_txt) if kind in (DocKind.dpr_report, DocKind.drawing, DocKind.schedule) else []
+                                prev_ctx = neighbor_ctx_by_id.get(prev_ev.id, "")
+                                prev_sids = (
+                                    extract_structure_ids(prev_txt, require_context=True, context_text=prev_ctx)
+                                    if kind in (DocKind.dpr_report, DocKind.drawing, DocKind.schedule)
+                                    else []
+                                )
                                 for ch_m, ch_raw in extract_chainages_from_text(seam):
                                     w_attrs: dict[str, Any] = {
                                         "raw": ch_raw,
@@ -928,14 +969,63 @@ def extract_pdf(
             try:
                 fitz_doc.close()
             except Exception as exc:
-                logger.warning("Failed to close PyMuPDF document %s: %s", path.name, exc)
+                msg = f"Failed to close PyMuPDF document {path.name}: {exc}"
+                logger.warning("%s", msg)
+                close_errors.append(msg)
         if plumber_doc is not None:
             try:
                 try:
                     plumber_doc.close()
                 except Exception as exc:
-                    logger.warning("Failed to close pdfplumber document %s: %s", path.name, exc)
+                    msg = f"Failed to close pdfplumber document {path.name}: {exc}"
+                    logger.warning("%s", msg)
+                    close_errors.append(msg)
             finally:
                 plumber_doc = None
+
+        if close_errors:
+            warning_msg = "; ".join(close_errors)
+            partial_ev = Evidence(
+                id=id_gen.next_ev(),
+                document_id=document_id,
+                page=max(1, num_pages),
+                bbox=None,
+                table_id=None,
+                row=None,
+                raw_text=f"PARTIALLY_READ: {warning_msg}",
+                source="text",
+                attrs={
+                    "doc_kind": kind.value,
+                    "warning": warning_msg,
+                    "warnings": list(close_errors),
+                    "partial": True,
+                    "partially_read": True,
+                    "parse_failed": True,
+                    "close_error": warning_msg,
+                },
+            )
+            evidence.append(partial_ev)
+            facts.append(
+                Fact(
+                    id=id_gen.next_ft(),
+                    document_id=document_id,
+                    kind="section",
+                    key=f"doc:{path.name}",
+                    value=f"{path.name} (partially read)",
+                    unit=None,
+                    attrs={
+                        "section_name": f"doc:{path.name} (partially read: {warning_msg})",
+                        "doc_kind": kind.value,
+                        "warning": warning_msg,
+                        "warnings": list(close_errors),
+                        "partial": True,
+                        "partially_read": True,
+                        "present": False,
+                        "parse_failed": True,
+                        "close_error": warning_msg,
+                    },
+                    evidence_ids=[partial_ev.id],
+                )
+            )
 
     return facts, evidence

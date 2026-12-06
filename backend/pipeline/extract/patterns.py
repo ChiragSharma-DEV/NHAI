@@ -19,14 +19,43 @@ _CHAINAGE_SPAN_RE = re.compile(
 )
 
 # Structure IDs like MJB-1, MNB-02, VUP-1, LVUP-2, ROB-1, RUB-1, HPC-12, BOX-03, CD-14, B-01, C-05
+# Uses strict token boundaries so substrings inside codes/paths/decimals (e.g. NH-753B-01, B-10.5) are ignored.
 _STRUCTURE_ID_RE = re.compile(
-    r"\b("
+    r"(?<![A-Za-z0-9\-_/.])("
     r"(?:MJB|MNB|ROB|RUB|VUP|LVUP|SVUP|PUP|CUP|FOB|HPC|CULV|BOX|STR|FLY)"
-    r"[-_/ ]?\d{1,4}[A-Z]?"
+    r"(?:[-_/ ]?\d{1,4}[A-Z]?)"
     r"|"
     r"(?:BC|SC|CD|BR|CUL|INT|OB|UB|PB|CB|SWD|B|C)"
-    r"[-_/]\d{1,4}[A-Z]?"
+    r"(?:[-_/]\d{1,4}[A-Z]?)"
+    r")(?![A-Za-z0-9\-_/]|\.\d|\.[A-Za-z])",
+    re.IGNORECASE,
+)
+
+_NON_STRUCTURE_PREFIX_RE = re.compile(
+    r"(?:^|[\s(,;:])("
+    r"appendix|appendices|annexure|annex|schedule|sched\.?|table|figure|fig\.?|"
+    r"section|sec\.?|clause|cl\.?|item|part|volume|vol\.?|sheet|plate|"
+    r"exhibit|drawing|drg\.?|dwg\.?|rev\.?|revision|page|pg\.?|ref\.?|"
+    r"nh|sh|mdr|odr|vr|is|irc|morth|plot|house|flat|block|sector|shop|unit"
+    r")\s*[-–:.]?\s*$",
+    re.IGNORECASE,
+)
+
+_TITLE_BLOCK_RE = re.compile(
+    r"\b("
+    r"ind\.?\s*estate|industrial\s+estate|krishna\s+ind\.?|gidc|bidc|midc|"
+    r"pvt\.?\s*ltd\.?|private\s+limited|consultants?|dpr\s+consultant|"
+    r"drawn\s+by|checked\s+by|designed\s+by|approved\s+by|"
+    r"drawing\s+no\.?|drg\.?\s*no\.?|dwg\.?\s*no\.?|sheet\s+no\.?|"
+    r"title\s+block|tcs\s+title|tcs\s+location|scale\s*:|"
+    r"client\s*:|authority\s*:|opp\.|opposite|vadodara|ahmedabad|gujarat|"
+    r"pin\s*[-:]?\s*\d{6}"
     r")\b",
+    re.IGNORECASE,
+)
+
+_STRUCTURE_CONTEXT_KW_RE = re.compile(
+    r"\b(?:structures?|bridges?|culverts?)\b",
     re.IGNORECASE,
 )
 
@@ -246,24 +275,58 @@ def extract_chainages_from_text(text: str) -> list[tuple[int, str]]:
     return [(val, raw) for val, raw, _, _ in extract_chainages_with_offsets(text)]
 
 
-def extract_structure_ids_with_offsets(text: str) -> list[tuple[str, int, int]]:
-    """Find candidate highway structure IDs with character offsets, preserving order."""
+def is_title_block_text(text: str) -> bool:
+    """Return True if text looks like a drawing title block or consultant address block."""
     if not text:
+        return False
+    return bool(_TITLE_BLOCK_RE.search(text))
+
+
+def has_structure_context(text: str, extra_context: str = "") -> bool:
+    """Return True if text (or beside text) mentions structure/bridge/culvert or a chainage."""
+    combined = f"{text} {extra_context}".strip()
+    if not combined:
+        return False
+    return bool(_STRUCTURE_CONTEXT_KW_RE.search(combined) or extract_chainages_from_text(combined))
+
+
+def extract_structure_ids_with_offsets(
+    text: str,
+    *,
+    require_context: bool = True,
+    context_text: str = "",
+) -> list[tuple[str, int, int]]:
+    """Find candidate highway structure IDs with character offsets, preserving order."""
+    if not text or is_title_block_text(text):
+        return []
+    if require_context and not has_structure_context(text, context_text):
         return []
     out: list[tuple[str, int, int]] = []
     for match in _STRUCTURE_ID_RE.finditer(text):
         raw = re.sub(r"\s+", "-", match.group(1).strip().upper())
         if raw.startswith(("IS-", "NH-", "SH-", "IRC-")):
             continue
+        prefix_win = text[max(0, match.start() - 32) : match.start()]
+        if _NON_STRUCTURE_PREFIX_RE.search(prefix_win):
+            continue
         out.append((raw, match.start(), match.end()))
     return out
 
 
-def extract_structure_ids(text: str) -> list[str]:
+def extract_structure_ids(
+    text: str,
+    *,
+    require_context: bool = True,
+    context_text: str = "",
+) -> list[str]:
     """Find candidate highway structure IDs in text, preserving order and deduplicating."""
     seen: set[str] = set()
     out: list[str] = []
-    for raw, _, _ in extract_structure_ids_with_offsets(text):
+    for raw, _, _ in extract_structure_ids_with_offsets(
+        text,
+        require_context=require_context,
+        context_text=context_text,
+    ):
         if raw not in seen:
             seen.add(raw)
             out.append(raw)
@@ -563,7 +626,9 @@ def extract_structure_counts_from_text(text: str) -> list[dict[str, Any]]:
     if not text:
         return []
     out: list[dict[str, Any]] = []
-    used: list[tuple[int, int]] = [(s, e) for _, s, e in extract_structure_ids_with_offsets(text)]
+    used: list[tuple[int, int]] = [
+        (s, e) for _, s, e in extract_structure_ids_with_offsets(text, require_context=False)
+    ]
 
     def _matched_stype(match: re.Match[str]) -> str | None:
         for i, (_, canonical) in enumerate(_STRUCTURE_TYPE_SPECS):
