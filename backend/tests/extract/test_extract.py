@@ -646,3 +646,94 @@ def test_structure_id_context_title_block_appendix_and_boundaries(tmp_path: Path
     _assert_valid_contract(facts, evs, "DOC-aaaa0025", expect_bbox=True)
     structs = [f.key for f in facts if f.kind == "structure"]
     assert structs == ["MJB-01"]
+
+
+def test_malformed_mupdf_warning_marks_page_parse_failed_in_coverage(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import pymupdf
+    from reportlab.pdfgen import canvas
+    from pipeline.coverage.tracker import CoverageTracker, build_coverage_units
+
+    pdf_path = tmp_path / "malformed_clip.pdf"
+    c = canvas.Canvas(str(pdf_path))
+    c.setPageSize((595, 842))
+    c.drawString(50, 760, "Alignment at KM 12+450")
+    c.showPage()
+    c.drawString(50, 760, "SERVICE ROAD PLAN AND PROFILE")
+    c.showPage()
+    c.save()
+
+    warn_buf = {"msg": ""}
+    orig_get_drawings = pymupdf.Page.get_drawings
+
+    def fake_warnings(reset: bool = False) -> str:
+        val = warn_buf["msg"]
+        if reset:
+            warn_buf["msg"] = ""
+        return val
+
+    def fake_get_drawings(self, *args, **kwargs):
+        out = orig_get_drawings(self, *args, **kwargs)
+        if self.number == 0:
+            warn_buf["msg"] = "invalid marked content sequence / clip nesting"
+        return out
+
+    monkeypatch.setattr(pymupdf.TOOLS, "mupdf_warnings", fake_warnings)
+    monkeypatch.setattr(pymupdf.Page, "get_drawings", fake_get_drawings)
+
+    facts, evs = extract_document(pdf_path, "DOC-aaaa0026", DocKind.drawing)
+    _assert_valid_contract(facts, evs, "DOC-aaaa0026", expect_bbox=True)
+    p1_evs = [e for e in evs if e.page == 1]
+    p2_evs = [e for e in evs if e.page == 2]
+    assert p1_evs and all(e.attrs.get("parse_failed") is True for e in p1_evs)
+    assert p2_evs and all(not e.attrs.get("parse_failed") for e in p2_evs)
+
+    units = build_coverage_units(facts, {e.id: e for e in evs}, run_id="RUN-MAL", tracker=CoverageTracker())
+    assert len(units) == 1
+    assert units[0].checked is False
+    assert units[0].unchecked_reason == "parse_failed"
+
+
+def test_malformed_empty_text_blocks_marks_page_parse_failed_in_coverage(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import pymupdf
+    from reportlab.pdfgen import canvas
+    from pipeline.coverage.tracker import CoverageTracker, build_coverage_units
+
+    pdf_path = tmp_path / "exploded_tcs.pdf"
+    c = canvas.Canvas(str(pdf_path))
+    c.setPageSize((595, 842))
+    c.drawString(50, 760, "TYPICAL CROSS SECTION")
+    c.showPage()
+    c.save()
+
+    orig_get_text = pymupdf.Page.get_text
+
+    def fake_get_text(self, option="text", *args, **kwargs):
+        if option == "dict":
+            res = orig_get_text(self, option, *args, **kwargs)
+            res["blocks"].append(
+                {
+                    "type": 0,
+                    "number": 99,
+                    "flags": 0,
+                    "bbox": (2147483520.0, 2147483520.0, -2147483648.0, -2147483648.0),
+                    "lines": [],
+                }
+            )
+            return res
+        return orig_get_text(self, option, *args, **kwargs)
+
+    monkeypatch.setattr(pymupdf.Page, "get_text", fake_get_text)
+
+    facts, evs = extract_document(pdf_path, "DOC-aaaa0027", DocKind.drawing)
+    _assert_valid_contract(facts, evs, "DOC-aaaa0027", expect_bbox=True)
+    assert facts == []
+    assert any(e.attrs.get("parse_failed") is True and e.attrs.get("malformed_text_blocks") == 1 for e in evs)
+
+    units = build_coverage_units(facts, {e.id: e for e in evs}, run_id="RUN-TCS", tracker=CoverageTracker())
+    assert len(units) == 1
+    assert units[0].checked is False
+    assert units[0].unchecked_reason == "parse_failed"

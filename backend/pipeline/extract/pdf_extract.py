@@ -556,6 +556,34 @@ def extract_pdf(
                         )
                     continue
 
+                page_ev_start_idx = len(evidence)
+                page_fact_start_idx = len(facts)
+
+                pymupdf.TOOLS.mupdf_warnings(reset=True)
+                text_dict = fitz_page.get_text("dict", sort=True)
+                mupdf_warn = pymupdf.TOOLS.mupdf_warnings(reset=True).strip()
+                malformed_text_blocks = sum(
+                    1
+                    for b in text_dict.get("blocks", [])
+                    if b.get("type") == 0
+                    and (
+                        not b.get("lines")
+                        or (
+                            b.get("bbox")
+                            and len(b["bbox"]) == 4
+                            and (b["bbox"][0] > b["bbox"][2] or b["bbox"][1] > b["bbox"][3])
+                        )
+                    )
+                )
+                if not mupdf_warn and malformed_text_blocks == 0:
+                    try:
+                        _ = fitz_page.get_drawings()
+                    except Exception as exc:
+                        mupdf_warn = str(exc)
+                    draw_warn = pymupdf.TOOLS.mupdf_warnings(reset=True).strip()
+                    if draw_warn:
+                        mupdf_warn = draw_warn
+
                 # 1. Extract tables using pdfplumber (skip for drawings; extract text only)
                 table_bboxes: list[list[float]] = []
                 table_text_blobs: list[str] = []
@@ -700,8 +728,7 @@ def extract_pdf(
                     )
                     facts.extend(t_facts)
 
-                # 2. Extract non-table text lines using PyMuPDF
-                text_dict = fitz_page.get_text("dict", sort=True)
+                # 2. Extract non-table text lines using PyMuPDF (reuse text_dict from above)
                 combined_table_text = " ".join(table_text_blobs)
                 page_text_blocks: list[list[tuple[str, Evidence]]] = []
                 flat_text_lines: list[tuple[str, Evidence]] = []
@@ -914,6 +941,50 @@ def extract_pdf(
                                             evidence_ids=[prev_ev.id, next_ev.id],
                                         )
                                     )
+
+                if malformed_text_blocks > 0 or mupdf_warn:
+                    malformed_reasons: list[str] = []
+                    if malformed_text_blocks > 0:
+                        malformed_reasons.append(f"{malformed_text_blocks} malformed/empty text blocks")
+                    if mupdf_warn:
+                        malformed_reasons.append(mupdf_warn.splitlines()[0])
+                    reason_str = "; ".join(malformed_reasons)
+                    logger.warning("Page %d of %s has malformed PDF objects: %s", page_no, path.name, reason_str)
+                    page_referenced_eids = {
+                        eid
+                        for ft in facts[page_fact_start_idx:]
+                        for eid in ft.evidence_ids
+                    }
+                    for page_ev in evidence[page_ev_start_idx:]:
+                        page_ev.attrs["malformed_pdf"] = True
+                        page_ev.attrs["parse_failed_reason"] = reason_str
+                        if page_ev.id in page_referenced_eids:
+                            page_ev.attrs["parse_failed"] = True
+                        if malformed_text_blocks > 0:
+                            page_ev.attrs["malformed_text_blocks"] = malformed_text_blocks
+                        if mupdf_warn:
+                            page_ev.attrs["mupdf_warning"] = mupdf_warn.splitlines()[0]
+                    if not page_referenced_eids:
+                        evidence.append(
+                            Evidence(
+                                id=id_gen.next_ev(),
+                                document_id=document_id,
+                                page=page_no,
+                                bbox=[0.0, 0.0, 1.0, 1.0],
+                                table_id=None,
+                                row=None,
+                                raw_text=f"MALFORMED_PDF_PAGE: {reason_str}",
+                                source="text",
+                                attrs={
+                                    "parse_failed": True,
+                                    "malformed_pdf": True,
+                                    "parse_failed_reason": reason_str,
+                                    **({"malformed_text_blocks": malformed_text_blocks} if malformed_text_blocks > 0 else {}),
+                                    **({"mupdf_warning": mupdf_warn.splitlines()[0]} if mupdf_warn else {}),
+                                    "doc_kind": kind.value,
+                                },
+                            )
+                        )
 
             except Exception as exc:
                 logger.warning("Failed to parse page %d of %s: %s", page_no, path.name, exc)
